@@ -92,3 +92,74 @@ CSS = """
   .b1x .a{background:#F4F6F9; border-radius:10px; padding:10px 12px; font-size:15px; font-weight:700; color:#16233A; min-height:46px;}
   @media print{.b1c .q,.b1c .a,.b1c .tg,.b1x .win i,.b1x .a,.b1x .tg,.b1x .lim,.b1p .ln,.b1pn{opacity:1; animation:none}}
 """
+
+
+def agent_loop():
+    """에이전트 루프 — 모델 판단 → 도구 실행 → 결과를 컨텍스트에 붙임 → 다시 판단. 상자는 제자리 · 지금 단계만 주황 테두리.
+    오른쪽 턴 기록이 같은 때 한 칸씩 채워짐 (회의록 예 · Glob → Read → Write → 답). 14초 · 한 번 · 끝 장면 = 답 상자 초록.
+    참고: Claude Code 문서 「How Claude Code works」 (도구 결과가 다음 판단의 재료 · 도구가 필요 없으면 답)."""
+    from anim import K, N, O, OK, W, _D, _t
+    D = 14
+    d = _D("b1l", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    MO = "#FFF3E6"
+    nodes = {"판단": (150, 24, "모델 판단", "다음 행동 고르기", MO, O, "tt"),
+             "실행": (300, 262, "도구 실행", "하네스 · 파일 · 명령", K, K, "tw"),
+             "붙임": (0, 262, "결과 붙이기", "하네스 · 컨텍스트에 추가", K, K, "tw")}
+    s = ""
+    for key, (x, y, h, sub, fill, st, cls) in nodes.items():
+        sc = "ts" if cls == "tt" else "tw"
+        s += (f'<rect x="{x}" y="{y}" width="200" height="82" rx="16" fill="{fill}" stroke="{st}" stroke-width="3"/>'
+              + _t(x + 100, y + 32, h, cls, extra='style="font-size:20px"')
+              + _t(x + 100, y + 58, sub, sc, extra=f'style="font-size:13.5px{";fill:#C9D3E0" if sc == "tw" else ""}"'))
+    # 고리 화살표 · 끝 화살표 (처음부터 그대로)
+    s += (f'<path d="M330 108 Q380 180 392 256" fill="none" stroke="{O}" stroke-width="3.5" marker-end="url(#{d.id("o")})"/>'
+          + _t(400, 170, "도구 필요", "to", "start", 'style="font-size:14px"')
+          + f'<path d="M296 303 H206" stroke="{K}" stroke-width="3.5" marker-end="url(#{d.id("k")})"/>'
+          + f'<path d="M100 258 Q112 180 166 112" fill="none" stroke="{OK}" stroke-width="3.5" marker-end="url(#{d.id("g")})"/>'
+          + _t(58, 170, "다시 판단", "tn", "start", f'style="font-size:14px;fill:{OK}"')
+          + f'<path d="M354 65 H426" stroke="{N}" stroke-width="3.5" marker-end="url(#{d.id("k")})"/>'
+          + _t(390, 48, "도구 불필요", "tn", extra='style="font-size:13px"')
+          + f'<rect x="432" y="30" width="96" height="70" rx="14" fill="{W}" stroke="{N}" stroke-width="2.5"/>'
+          + _t(480, 65, "답", "tt", extra='style="font-size:19px"')
+          + f'<rect x="170" y="160" width="160" height="44" rx="22" fill="{N}"/>'
+          + _t(250, 182, "「회의록 정리해 줘」", "tw", extra='style="font-size:14px"'))
+    # 지금 단계 표시 — 테두리만 켜졌다 꺼짐
+    turns = [0.6 + 3.3 * k for k in range(3)]
+    for t0 in turns:
+        for j, key in enumerate(("판단", "실행", "붙임")):
+            x, y = nodes[key][:2]
+            s += (f'<rect x="{x - 6}" y="{y - 6}" width="212" height="94" rx="20" fill="none" stroke="{O}" stroke-width="5" '
+                  f'{d.show(pc(t0 + 1.1 * j), pc(t0 + 1.1 * (j + 1)) - 3)}/>')
+    t4 = 0.6 + 3.3 * 3
+    x, y = nodes["판단"][:2]
+    s += f'<rect x="{x - 6}" y="{y - 6}" width="212" height="94" rx="20" fill="none" stroke="{O}" stroke-width="5" {d.show(pc(t4), pc(t4 + 1.1) - 3)}/>'
+    s += (f'<g {d.show(pc(t4 + 1.1))}><rect x="432" y="30" width="96" height="70" rx="14" fill="#E8F5E9" stroke="{OK}" stroke-width="3.5"/>'
+          + _t(480, 65, "답", "tt", extra=f'style="font-size:19px;fill:{OK}"') + "</g>")
+    ring = d.svg(540, 360, s).replace('max-height:470px', 'max-height:400px')
+    rows = [("회의록부터 찾기", "Glob 원본/*.md", "파일 3개"),
+            ("11/10 본문 읽기", "Read 11-10 회의록", "회의록 본문"),
+            ("할 일 표 저장", "Write out/11-10_정리.md", "저장됨"),
+            ("할 일 다 모음", "—", "답 → 사용자")]
+    tr = ""
+    for k, (a, b, c) in enumerate(rows):
+        t0 = 0.6 + 3.3 * k
+        tr += (f'<tr><th style="--d:{t0:.1f}s">{k + 1}</th><td style="--d:{t0:.1f}s">{a}</td>'
+               f'<td class="m" style="--d:{t0 + 1.1:.1f}s">{b}</td><td style="--d:{t0 + 2.2 if k < 3 else t0 + 1.1:.1f}s">{c}</td></tr>')
+    log = ('<div class="b1lg"><table><tr><th>턴</th><th>모델 판단</th><th>도구 실행</th><th>붙은 결과</th></tr>'
+           + tr + '</table><p>결과가 쌓일수록 다음 판단이 바뀜 · 도구가 필요 없으면 루프 끝</p></div>')
+    return f'<div class="b1lw">{ring}{log}</div>'
+
+
+CSS += """
+  /* 1장 · 에이전트 루프 (b1lw) */
+  .b1lw{display:grid; grid-template-columns:540px 1fr; gap:28px; align-items:center; margin-top:10px;}
+  .b1lg table{border-collapse:collapse; width:100%; font-size:15.5px;}
+  .b1lg th,.b1lg td{border-bottom:1px solid #D9DDE3; padding:10px 8px; text-align:left; color:#16233A;}
+  .b1lg tr:first-child th{color:#5A6B80; font-size:14px;}
+  .b1lg tr:not(:first-child) th{color:#E07A12; font-size:18px;}
+  .b1lg td.m{font-family:var(--mono,monospace); font-size:14px; color:#1F3A5F;}
+  .b1lg tr:not(:first-child) th,.b1lg tr:not(:first-child) td,.b1lg p{opacity:0; animation:b1in .4s var(--d) forwards;}
+  .b1lg p{--d:12s; font-size:15px; font-weight:700; color:#5A6B80; margin:14px 0 0;}
+  @media print{.b1lg tr th,.b1lg tr td,.b1lg p{opacity:1; animation:none}}
+"""

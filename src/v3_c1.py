@@ -96,7 +96,7 @@ def slides():
             ("팀장의 지시", "사용자 요청", ""), ("다음 할 일을 정함", "모델 판단", ""),
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
-        light("에이전트 루프", anim.agent_loop(), T),
+        light("에이전트 루프", bg1.agent_loop() + src(("Claude Code 문서 · How Claude Code works", "https://code.claude.com/docs/en/how-claude-code-works")), T),
         pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
         light("에이전트만의 한계", flow([("지시 한 번", "사람"), ("도구 수십 번", "AI · 사람은 안 봄"), ("결과 보고", "AI"), ("최종 확인", "사람")], hl=1)
               + viz2.tiles([("규칙을 놓침", "「원본은 고치지 마」"), ("위험한 실행", "원본 덮어쓰기 · 슬랙 발송"),
