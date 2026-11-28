@@ -1,7 +1,8 @@
-"""바이브코딩 온라인 강의 3장 — 하네스 엔지니어링 & 내 업무 에이전트.
+"""하네스 엔지니어링 & 내 업무 에이전트 — 9장.
 
-차시마다 모듈 하나(v3_c1 … v3_c8)가 slides() 를 돌려준다. 공통 도구는 v3kit.
-공통 업무: 회의록 → 할 일 정리 → 공유 초안 (labs/meeting_agent)
+장 모듈(v3_c1 … v3_c8 · v3_dev)이 만든 장을 제목으로 모아 OUTLINE 순서로 다시 엮는다.
+옮겨 간 장은 꼬리표 · 실습 번호 · 「N장」 참조를 새 장 번호로 바꾼다 (옛 2~8장 → 새 번호 OLD).
+실습: 1 ~ 3장 · 팀 업무 협업 툴(labs/team_board) · 4장부터 회의록(labs/meeting_agent)
 """
 import importlib
 import os
@@ -10,7 +11,7 @@ import re
 import v3kit
 from v3kit import agenda, cover
 
-CHAPTERS = [f"v3_c{i}" for i in range(1, 9)]
+CHAPTERS = [f"v3_c{i}" for i in range(1, 9)] + ["v3_dev"]
 # V3_ONLY=v3_c1,v3_c2 → 그 차시만 (병렬 작업 확인용) · build.py 는 V3_OUT 으로 출력 경로를 바꾼다
 ONLY = [x for x in os.environ.get("V3_ONLY", "").split(",") if x]
 
@@ -55,8 +56,61 @@ DROP = {  # 글 · 카드만 있는 장 — 그림 · 애니메이션 장과 같
 }
 
 
+# ── 새 구성 ─────────────────────────────────────────────
+AGENDA = [("1장", "하네스 엔지니어링", "모델을 감싸는 환경"), ("2장", ".claude 폴더", "CLAUDE.md · Skill · Hook · Agent"),
+          ("3장", "직접 만들기", "팀 업무 협업 툴 · 테스트 · Skill · Hook"), ("4장", "업무 분석 · 에이전트 설계", "입력 → 판단 → 처리 → 산출물"),
+          ("5장", "MCP 연결", "노션 · 슬랙 · 드라이브"), ("6장", "내 업무 Skill", "CLAUDE.md · 회의록 Skill"),
+          ("7장", "통제 · 안전장치", "권한 · Hook · 가드레일"), ("8장", "검증 루프", "작업자와 검토자 분리"), ("9장", "운영하며 키우기", "수정 요청 → 하네스")]
+v3kit.AGENDA[:] = AGENDA
+OLD = {"2": "4", "3": "5", "4": "2", "5": "6", "6": "7", "7": "8", "8": "9"}           # 옛 장 → 새 장
+LABS = {"2": "4", "3": "5", "4": "6-1", "5": "6-2", "6": "7", "7": "8"}              # 옛 실습 번호 → 새 번호
+PICKS = ["Claude가 작업할 때 참고하는 것", "프로젝트 폴더 구조 · .claude/", "전역 · 프로젝트 하네스 위치", "부품별 로드 · 실행 시점", "부탁 · 절차 · 강제"]
+CLAUDE_DIR = PICKS + ["컨텍스트의 구성", "CLAUDE.md 적용 범위", "범위가 겹칠 때의 우선순위",
+                      "업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교", "좋은 Skill의 요소",
+                      "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서", "Sub Agent의 흐름", "Sub Agent 정의 파일"]
+MY_SKILL = ["회의록 정리 CLAUDE.md 예", "실습 4 진행", "Skill로 만드는 순서", "[실습 5] 회의록 정리 Skill", "실습 5 진행",
+            "Skill 없이 받은 결과 예", "Skill 결과 예", "SKILL.md 수정 루프"]
+
+
+def _title(s):
+    return re.search(r'data-title="([^"]*)"', s).group(1)
+
+
+def _retag(s, ch, origin):
+    if origin.isdigit() and origin != "1":                                     # 옛 2 ~ 8장에서 온 장
+        s = re.sub(r"실습 ([2-7])(?![\d-])", lambda m: "실습 " + LABS[m.group(1)], s)
+    if origin.isdigit():                                                       # 옛 장 모듈의 「N장」 참조
+        s = re.sub(r"(?<![\d.])([2-8])장", lambda m: OLD[m.group(1)] + "장", s)
+    return re.sub(r'<span class="tag">[^<]*</span>', f'<span class="tag">{ch}장</span>', s, count=1)
+
+
 def slides():
-    out = [cover(), agenda()]
+    from deck import divider
+    from v3kit import pick
+    pool, order = {}, {}
     for mod in _mods():
-        out += [x for x in mod.slides() if re.search(r'data-title="([^"]*)"', x).group(1) not in DROP]
+        origin = mod.__name__.replace("v3_c", "").replace("v3_", "")
+        order[origin] = []
+        for x in mod.slides():
+            t = _title(x)
+            if t in DROP or 'class="slide dk divider"' in x:
+                continue
+            pool[t] = (x, origin)
+            order[origin].append(t)
+    import v3_dev
+    pool["프로젝트 폴더 구조 · .claude/"] = (v3_dev.folder_slide(), "dev")
+    for t in PICKS:
+        pool.setdefault(t, (pick(t, ""), "pick"))
+    moved = set(CLAUDE_DIR) | set(MY_SKILL)
+    rest = lambda o: [t for t in order.get(o, []) if t not in moved]   # noqa: E731
+    outline = [order["1"], CLAUDE_DIR, order["dev"], rest("2"), rest("3"), MY_SKILL, rest("6"), rest("7"), rest("8")]
+    out = [cover(), agenda()]
+    for n, ((_, title, _sub), titles) in enumerate(zip(AGENDA, outline), 1):
+        out.append(divider(f"{n:02d}", title, ""))
+        for t in titles:
+            x, origin = pool.pop(t)
+            out.append(_retag(x, n, origin))
+    left = [t for t, (_, o) in pool.items() if o not in ("4", "5")]
+    if left:
+        print("어느 장에도 안 들어간 장:", left)
     return out

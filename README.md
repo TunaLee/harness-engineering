@@ -8,25 +8,27 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 
 ## 구성
 
-| 차시 | 주제 | 분량 |
+| 장 | 주제 | 실습 |
 |---|---|---|
-| 1장 | 하네스 엔지니어링 — LLM · 도구 · 프롬프트 → 컨텍스트 → 하네스 · 같은 모델 다른 하네스 | 30분 |
-| 2장 | 내 업무 분석 · 에이전트 설계 — 입력 → 판단 → 처리 → 산출물 · 설계서 | 30분 |
-| 3장 | MCP 연결 — 노션 · 슬랙 · 구글 드라이브 · 필요한 도구만 열기 | 20분 |
-| 4장 | CLAUDE.md — Project · User · Local 범위 | 5분 |
-| 5장 | Skill 제작 — SKILL.md · 좋은 Skill 의 네 요소 · 수정 루프 | 35분 |
-| 6장 | 통제 · 안전장치 — 권한 · Hook · 민감정보 가드레일 | 25분 |
-| 7장 | 검증 루프 — 검증 기준 · 검토 Sub Agent | 25분 |
-| 8장 | 마무리 — 완성 에이전트 · 슬랙 공유 · 하네스 갱신 | 10분 |
+| 1 | 하네스 엔지니어링 — LLM · 도구 → 프롬프트 → 컨텍스트 → 에이전트 → 하네스 · 멀티에이전트 · 같은 모델 다른 하네스 | |
+| 2 | .claude 폴더 — 구조 · 위치 · 로드 시점 · CLAUDE.md · Skill · Hook · Sub Agent | |
+| 3 | 직접 만들기 — 빈 기능 개발 → E2E 테스트 → 테스트 Skill → 고칠 때마다 E2E Hook → 검토 Agent | `team_board` |
+| 4 | 업무 분석 · 에이전트 설계 | `meeting_agent` |
+| 5 | MCP 연결 — 노션 · 슬랙 · 드라이브 · 필요한 도구만 | `meeting_agent` |
+| 6 | 내 업무 Skill — CLAUDE.md · 회의록 Skill | `meeting_agent` · `my_skill` |
+| 7 | 통제 · 안전장치 — 권한 · Hook · 가드레일 | `meeting_agent` · `team_board` |
+| 8 | 검증 루프 — 검증 기준 · 검토 Sub Agent | `meeting_agent` · `team_board` |
+| 9 | 운영하며 키우기 — 슬랙 공유 · 하네스 갱신 | |
 
 ## 실습 (`labs/`)
 
 | 폴더 | 내용 |
 |---|---|
+| `team_board/` | 1 ~ 3장 · 업무 협업 툴(할 일 · 회의록 · 캘린더 · 채널 · SQLite) · MCP 서버 · MCP 테스트 · E2E · 강사용 완성본 |
 | `meeting_agent/` | 공통 실습 · 회의록 정리 에이전트 · 원본 회의록 3개 · 강사용 완성본(`solution/`) |
 | `my_skill/` | 5장 「내 업무 Skill」 · 업무 도구별 여섯 가지 (주간 보고 · 슬랙 요약 · 메일 정리 · 회의 준비 · 문서 비교 · 규정 문의) · 폴더마다 함정 · 강사용 정답 |
 
-수강생용 묶음: `docs/dl/meeting_agent.zip` · `docs/dl/my_skill.zip` (solution 제외).
+수강생용 묶음: `docs/dl/team_board.zip` · `docs/dl/meeting_agent.zip` · `docs/dl/my_skill.zip` (solution 제외).
 
 ## 출처
 
