@@ -1,6 +1,6 @@
 """vibe3 공통 도구 — pick · brief · how_to_ask · CSS. 차시 모듈(v3_c1 … v3_c8)이 가져다 쓴다.
 
-하네스 엔지니어링 & 내 업무 에이전트 (180분).
+하네스 엔지니어링 & 내 업무 에이전트.
 
 하네스 덱(hx)의 장 · 그림을 그대로 꺼내 쓰고(pick), 회의록 업무에 맞춰야 하는 장만 같은 그림 함수로 새로 만든다.
 공통 업무: 회의록 → 할 일 정리 → 공유 초안 (labs/meeting_agent)
@@ -114,7 +114,7 @@ def logo(img, name, url):
 def cover():
     return '''<section class="slide dk cover-dk active" data-title="표지">
   <div class="glow"></div>
-  <div class="kick">Claude Code · MCP · 180분</div>
+  <div class="kick">Claude Code · MCP</div>
   <h1>하네스 엔지니어링<br/>· 내 업무 에이전트</h1>
 </section>'''
 

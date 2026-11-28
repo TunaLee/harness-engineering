@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""하네스 엔지니어링 강의 덱 (180분) → docs/index.html
+"""하네스 엔지니어링 강의 덱 → docs/index.html
 
 사용: python3 src/build.py
   docs/index.html   표지 · 목차 · 차시 간지(3-1 ~ 3-8) · 본문
