@@ -9,8 +9,9 @@ from deck import ba, divider, flow, light
 from hx import code, esc, note, two
 from v3kit import phmap, pick
 import ptu
+import bg1
 
-CSS = ptu.CSS
+CSS = ptu.CSS + bg1.CSS
 
 T = "1장"
 
@@ -73,10 +74,15 @@ def slides():
         pick("채팅 → 에이전트 → 하네스", T),
         light("AI 활용 방식의 변화", pbgu.shift(), T),
         light("LLM", ptu.llm(), T),
-        light("프롬프트 엔지니어링", two(code("채팅창에 보내는 요청 한 번", esc(prompt)), code("채팅 답 예", esc(answer)))
-              + note("2022.11 ChatGPT 이후", "질문 문장 · 역할 · 형식을 다듬어 답을 바꿈"), T),
+        # 프롬프트 — 배경(같은 업무 · 다른 질문) → 개념(네 부분) → 한계
+        light("같은 업무 · 다른 질문", bg1.ask_diff()
+              + note("2022.11 ChatGPT 이후", "질문 문장에 따라 답이 달라짐"), T),
+        light("프롬프트 엔지니어링", bg1.prompt_parts(), T),
         light("프롬프트만의 한계", flow([("회의록 열기", "사람"), ("복사 · 붙여 넣기", "사람"), ("형식 다시 설명", "사람"), ("답 받기", "모델"),
                                      ("표로 옮겨 저장", "사람")], hl=3), T),
+        # 컨텍스트 — 배경(보여 준 자료와 답) → 비유(책상) → 개념(고르기) → 한계
+        light("보여 준 자료와 답", bg1.shown_only()
+              + note("2025 · 에이전트", "파일 · 도구 결과를 수십 개 읽음 → 무엇을 올릴지 고르는 일이 답을 좌우"), T),
         light("컨텍스트", phmap("office_desk.webp", "사무실 책상", "사진 · Abbie Rowe (NARA) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Photograph_of_a_desk_in_a_White_House_office_-_NARA_-_199463.jpg", viz2.maprows([
             ("책상", "컨텍스트 창", "모델이 한 번에 읽는 글 전부"), ("책상 크기", "컨텍스트 한도", "넘치면 못 올림"),
             ("맨 위 지시 메모", "프롬프트", "질문 · 역할 · 형식"), ("펼쳐 둔 서류", "보여 준 자료", "회의록 · 규칙 메모"),
@@ -99,6 +105,13 @@ def slides():
         pick("Harness = 마구(馬具)", T),
         pick("마구와 하네스 부품", T, drop_notes=True),
         light("모델과 하네스", anatomy(), T),
+        # 멀티에이전트 오케스트레이션 — 배경(단일 Agent 한계) → 비유(여러 말 · 한 마차) → 동작(패턴 · 위임 · 타임라인) → 효과
+        pick("단일 Agent의 한계", T),
+        pick("여러 말, 한 마차", T),
+        pick("오케스트레이션 패턴", T),
+        pick("Sub Agent 위임 구조", T),
+        pick("실행 타임라인", T),
+        pick("멀티에이전트의 효과와 한계", T),
         # D. 같은 모델, 다른 하네스
         pick("같은 모델의 하네스별 점수", T),
         pick("같은 문제 · 하네스별 작업량", T, repl=[("남의 점수 대신 우리 과제로 직접 잰다 (Ch8)", "남의 점수 대신 내 업무로 직접 확인")]),
