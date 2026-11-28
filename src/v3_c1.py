@@ -85,23 +85,23 @@ def slides():
         light("대화와 컨텍스트", bg1.chat_context()
               + note("턴마다", "대화가 컨텍스트에 쌓이고 모델은 처음부터 다시 읽음 · 기억이 아니라 다시 읽기"), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
-        light("컨텍스트와 메모리", bg1.kv_memory() + src(("TrendForce · AI Inference Rewriting the Memory Market (2026.7.7)", "https://www.trendforce.com/insights/ai-inference-drives-memory-demand")), T),
+        light("컨텍스트와 메모리", bg1.kv_memory() + src(("TrendForce · 2026.7.7", "https://www.trendforce.com/insights/ai-inference-drives-memory-demand"),
+                                                       ("TrendForce · 2026.7.21", "https://www.trendforce.com/presscenter/news/20260721-13148.html"),
+                                                       ("TrendForce · 2026.9.30", "https://www.trendforce.com/presscenter/news/20260930-13258.html")), T),
         light("컨텍스트만의 한계 · 가운데를 놓침", bg1.lost_middle()
               + src(("Liu et al. · Lost in the Middle (TACL)", "https://arxiv.org/abs/2307.03172")), T),
         light("컨텍스트만의 한계 · 토큰 사용량", bg1.token_grow(), T),
-        light("컨텍스트만의 한계 · 한 번에 한 단계", bg1.ctx_limit(), T),
-        # ④ 에이전트 — 등장 계기(모델 · 컨텍스트 창 · 도구 연결) → 근거 두 장 → 채팅과 차이 → 비유 → 루프 → 비용
-        light("에이전트가 가능해진 이유", bg1.agent_rise(), T),
-        pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
-        pick("주요 3사 컨텍스트 창 크기", T),
-        light("채팅과 에이전트", bg1.chat_agent(), T),
+        # ④ 에이전트 — 채팅의 한계 → 정의 → LLM과 차이 → 가능해진 이유(작업 길이 · 컨텍스트 창) → 비유 → 루프
+        light("채팅의 한계", bg1.chat_steps(), T),
+        light("에이전트", bg1.agent_def() + src(("Anthropic · Building effective agents (2024.12)", "https://www.anthropic.com/engineering/building-effective-agents")), T),
+        light("LLM과 에이전트", bg1.llm_vs_agent(), T),
+        pick("AI가 맡을 수 있는 작업 길이 (METR)", T, repl=[("AI가 맡을 수 있는 작업 길이 (METR)", "에이전트가 가능해진 이유 · 작업 길이")]),
+        pick("주요 3사 컨텍스트 창 크기", T, repl=[("주요 3사 컨텍스트 창 크기", "에이전트가 가능해진 이유 · 컨텍스트 창")]),
         light("신입 인턴 비유", phmap("office_worker.webp", "지시를 받아 일하는 신입", "사진 · Bill Branson (NCI) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Young_woman_working.jpg", viz2.maprows([
             ("팀장의 지시", "사용자 요청", ""), ("다음 할 일을 정함", "모델 판단", ""),
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
         light("에이전트 루프", bg1.agent_loop() + src(("Claude Code 문서 · How Claude Code works", "https://code.claude.com/docs/en/how-claude-code-works")), T),
-        light("컨텍스트와 메모리값", bg1.memory_chain() + src(("TrendForce · 2026.7.21", "https://www.trendforce.com/presscenter/news/20260721-13148.html"),
-                                                          ("TrendForce · 4Q26 계약가 전망 (2026.9.30)", "https://www.trendforce.com/presscenter/news/20260930-13258.html")), T),
         # ⑤ 하네스 — 등장 계기(사람이 안 보는 구간의 사고) → 연표 → 비유 → 정의 → 멀티에이전트 → 사례
         light("에이전트만의 한계", bg1.agent_limit(), T),
         pick("채팅 → 에이전트 → 하네스", T),

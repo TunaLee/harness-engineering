@@ -187,7 +187,7 @@ def kv_memory():
     s = (_t(0, 20, "GPU 메모리 필요량 · 계산 예", "tn", "start", 'style="font-size:16px"')
          + _t(1150, 20, "70B급 모델 · FP16", "ts", "end", 'style="font-size:13.5px"'))
     for i, (lab, ctx, bat, t) in enumerate(rows):
-        y = 56 + i * 104
+        y = 50 + i * 88
         kv = 2 * L * H * Dh * ctx * bat * 2 / 1e9
         ww, wk = WGT * sc, kv * sc
         s += f'<g {d.show(pc(t))}>' + _t(0, y + 26, lab, "tn", "start", 'style="font-size:16px"') + "</g>"
@@ -201,9 +201,12 @@ def kv_memory():
         lx = X0 + ww + wk - 16 if inside else X0 + ww + wk + 10
         s += (f'<g {d.show(pc(t + 2.2))}>' + _t(lx, y + 26, f"KV 캐시 {kv:.0f}GB", "to", "end" if inside else "start",
                                                f'style="font-size:15px{";fill:#fff" if inside else ""}"') + "</g>")
-    s += (f'<g {d.show(pc(9.4))}><rect x="0" y="372" width="1150" height="46" rx="23" fill="{N}"/>'
-          + _t(575, 395, "KV 캐시 = 모델이 읽은 글의 중간 계산 · 컨텍스트 길이 × 동시 요청 수에 비례", "tw", extra='style="font-size:16px"') + "</g>")
-    return d.svg(1160, 424, s)
+    s += (f'<g {d.show(pc(8.6))}><rect x="0" y="318" width="1150" height="42" rx="21" fill="{N}"/>'
+          + _t(575, 339, "KV 캐시 = 모델이 읽은 글의 중간 계산 · 컨텍스트 길이 × 동시 요청 수에 비례", "tw", extra='style="font-size:16px"') + "</g>")
+    s += (f'<g {d.show(pc(9.6))}><rect x="0" y="372" width="1150" height="52" rx="14" fill="#FFF3E6" stroke="{O}" stroke-width="2.5"/>'
+          + _t(24, 398, "2026 상반기 KV 캐시 수요 급증 → 메모리 공급 부족", "tn", "start", 'style="font-size:17px"')
+          + _t(1126, 398, "4Q26 일반 DRAM 계약가 +10~15% (전 분기 대비 · 전망)", "to", "end", 'style="font-size:18px"') + "</g>")
+    return d.svg(1160, 430, s)
 
 
 def memory_chain():
@@ -678,4 +681,108 @@ CSS += """
   .b1pr .nums b{position:absolute; left:0; right:0; font-size:56px; color:#C0392B; opacity:0;}
   @keyframes b1out{to{opacity:0}}
   @media print{.b1pr .pn:last-child,.b1pr .nums b:last-child{opacity:1; animation:none}}
+"""
+
+
+def _term(lines, sp, head="Claude Code · meeting_agent", req="11/10 회의록 정리해서 out/ 에 저장해 줘"):
+    """Claude Code 터미널 화면 — 요청 한 줄 뒤에 줄이 차례로 뜸. lines: (시각, 종류 dot|tool|done, 글, 꼬리표)."""
+    body = f'<div class="rq">&gt; {req}</div>'
+    for t, kind, txt, tag in lines:
+        tg = f'<u>{tag}</u>' if tag else ""
+        body += f'<div class="l {kind}" style="animation-delay:{sp(t)}">{txt}{tg}</div>'
+    return f'<div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>{head}</span></div><div class="tx">{body}</div></div>'
+
+
+def _chatwin(msgs, sp, title="Claude", h=None):
+    """채팅 앱 화면 — msgs: (시각, u|a, 글)."""
+    body = ""
+    for t, who, txt in msgs:
+        if who == "u":
+            body += f'<div class="mu" style="animation-delay:{sp(t)}">{txt}</div>'
+        else:
+            body += f'<div class="ma" style="animation-delay:{sp(t)}"><i>C</i><p>{txt}</p></div>'
+    st = f' style="height:{h}px"' if h else ""
+    return (f'<div class="b1ch"{st}><div class="bar"><i>C</i><b>{title}</b></div><div class="msgs">{body}</div>'
+            '<div class="inp"><span>메시지 입력</span><em>↑</em></div></div>')
+
+
+def _sp():
+    from anim import SPEED
+    return lambda x: f"{x * SPEED:.2f}s"
+
+
+def chat_steps():
+    """채팅의 한계 — 채팅 앱에 내가 다섯 번 시킴 · 오른쪽 숫자 「내가 보낸 메시지」. 화면 그대로 · 말풍선만 쌓임."""
+    sp = _sp()
+    pairs = [("회의록 읽어 줘", "읽었어. 다음은?"), ("할 일 뽑아 줘", "두 개 뽑았어."), ("표로 저장해 줘", "파일 저장은 못 해. 표는 여기 있어."),
+             ("원본이랑 맞는지 보고 고쳐 줘", "회의록을 다시 붙여 주면 볼게.")]
+    msgs, cnt = [], ""
+    for k, (u, a) in enumerate(pairs):
+        t = .2 + .7 * k
+        msgs += [(t, "u", u), (t + .3, "a", a)]
+        out = f", b1out .1s {sp(t + .7)} forwards" if k < 3 else ""
+        cnt += f'<b style="animation:b1in .15s {sp(t)} forwards{out}">{k + 1}</b>'
+    return (f'<div class="b1cs2">{_chatwin(msgs, sp, h=420)}<div class="cn"><small>내가 보낸 메시지</small>'
+            f'<div class="nums">{cnt}</div><p>다음 단계 · 확인 · 저장은<br/>매번 내가 시킴</p></div></div>')
+
+
+def agent_def():
+    """에이전트 — 요청 한 줄 → 스스로 판단 · 도구 · 확인을 이어 가다 끝냄. 줄 옆 꼬리표(판단 · 도구 · 확인).
+    오른쪽 정의 · Anthropic 「Building effective agents」(2024.12) 「LLM이 스스로 과정과 도구 사용을 정하는 시스템」."""
+    sp = _sp()
+    lines = [(.4, "dot", "● 원본 회의록부터 찾을게", "판단"), (.8, "tool", "  ⎿ Glob 원본/*.md → 3개", "도구"),
+             (1.2, "tool", "  ⎿ Read 2026-11-10_주간회의.md", "도구"), (1.6, "dot", "● 할 일 두 개 · 기한 없는 것 하나", "판단"),
+             (2.0, "tool", "  ⎿ Write out/11-10_정리.md", "도구"), (2.4, "dot", "● 원본과 다시 대조 · 빠진 것 없음", "확인"),
+             (2.8, "done", "✓ 저장했어. 할 일 2 · 기한 미정 1", "")]
+    return (f'<div class="b1ad">{_term(lines, sp)}<div class="df" style="animation-delay:{sp(3.2)}">'
+            '<b>에이전트</b><p>목표 하나를 받아<br/>스스로 판단하고 · 도구를 쓰고 · 확인하며<br/>끝날 때까지 이어 가는 LLM</p>'
+            '<small>Anthropic · LLM이 스스로 과정과 도구 사용을 정하는 시스템</small></div></div>')
+
+
+def llm_vs_agent():
+    """LLM과 에이전트 — 같은 요청을 채팅(LLM)과 Claude Code(에이전트)에 동시에. 아래 한 줄씩 차이."""
+    sp = _sp()
+    left = _chatwin([(.2, "u", "11/10 회의록 정리해서 파일로 저장해 줘"),
+                     (.8, "a", "파일을 열거나 저장할 수는 없어. 회의록을 붙여 주면 표로 정리해 줄게.")], sp, h=300)
+    right = _term([(.6, "tool", "  ⎿ Glob 원본/*.md", ""), (1.0, "tool", "  ⎿ Read 2026-11-10_주간회의.md", ""),
+                   (1.4, "tool", "  ⎿ Write out/11-10_정리.md", ""), (1.8, "done", "✓ 저장했어. 할 일 2 · 기한 미정 1", "")], sp,
+                  req="11/10 회의록 정리해서 파일로 저장해 줘")
+    return (f'<div class="b1lv"><div><h4>LLM · 채팅</h4>{left}<p class="ng" style="animation-delay:{sp(2.2)}">글로 답하고 끝 · 일은 사람이</p></div>'
+            f'<div><h4>에이전트 · Claude Code</h4>{right}<p class="ok" style="animation-delay:{sp(2.2)}">도구로 직접 · 끝날 때까지 이어 감</p></div></div>')
+
+
+CSS += """
+  /* 1장 · 공용 채팅 창 (b1ch) · 터미널 (b1tm) */
+  .b1ch{border:1px solid #E2E5EA; border-radius:18px; background:#FAFAF8; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 6px 18px rgba(22,35,58,.08);}
+  .b1ch .bar,.b1tm .tb{display:flex; align-items:center; gap:10px; padding:10px 16px; background:#fff; border-bottom:1px solid #ECEEF2;}
+  .b1ch i,.b1ad i{font-style:normal; width:24px; height:24px; border-radius:7px; background:#D97757; color:#fff; font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex:none;}
+  .b1ch .bar b{font-size:15px;}
+  .b1ch .msgs{flex:1; padding:12px 14px; display:flex; flex-direction:column; gap:7px; overflow:hidden;}
+  .b1ch .mu{align-self:flex-end; max-width:80%; background:#EFEDE8; font-size:14.5px; color:#1F1F1F; padding:8px 13px; border-radius:16px; opacity:0; animation:b1in .25s forwards;}
+  .b1ch .ma{display:flex; gap:9px; max-width:92%; opacity:0; animation:b1in .25s forwards;} .b1ch .ma p{margin:0; font-size:14.5px; line-height:1.5; color:#1F1F1F;}
+  .b1ch .inp{margin:0 12px 12px; display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #E2E5EA; border-radius:14px; padding:8px 12px;}
+  .b1ch .inp span{font-size:13.5px; color:#9A9A9A;} .b1ch .inp em{font-style:normal; width:26px; height:26px; border-radius:8px; background:#D97757; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;}
+  .b1tm{border-radius:14px; overflow:hidden; background:#1C1B19; box-shadow:0 6px 18px rgba(22,35,58,.15);}
+  .b1tm .tb{background:#2A2926; border-bottom:none;} .b1tm .tb s{width:11px; height:11px; border-radius:50%; background:#5A5853;} .b1tm .tb span{font-size:13px; color:#B9B5AC; margin-left:6px;}
+  .b1tm .tx{padding:16px 18px; font-family:var(--mono,monospace); font-size:15px; line-height:1.9; color:#E8E4DA; min-height:260px;}
+  .b1tm .rq{color:#fff; font-weight:700; margin-bottom:6px;}
+  .b1tm .l{opacity:0; animation:b1in .25s forwards; display:flex; justify-content:space-between; gap:12px;}
+  .b1tm .l.dot{color:#F2A97E;} .b1tm .l.tool{color:#A9A49A;} .b1tm .l.done{color:#8FD19E; font-weight:700;}
+  .b1tm .l u{text-decoration:none; font-family:var(--sans,sans-serif); font-size:12.5px; font-weight:800; color:#1C1B19; background:#F28C28; border-radius:6px; padding:0 8px; height:22px; line-height:22px; align-self:center;}
+  /* 채팅의 한계 (b1cs2) */
+  .b1cs2{display:grid; grid-template-columns:1fr 220px; gap:24px; align-items:center;}
+  .b1cs2 .cn{text-align:center;} .b1cs2 .cn small{font-size:16px; font-weight:700; color:#5A6B80;}
+  .b1cs2 .nums{position:relative; height:96px;} .b1cs2 .nums b{position:absolute; left:0; right:0; font-size:80px; color:#C0392B; opacity:0;}
+  .b1cs2 .cn p{font-size:16px; font-weight:700; color:#16233A; line-height:1.5;}
+  /* 에이전트 정의 (b1ad) */
+  .b1ad{display:grid; grid-template-columns:1fr 340px; gap:26px; align-items:center; margin-top:6px;}
+  .b1ad .df{border:3px solid #F28C28; background:#FFF3E6; border-radius:18px; padding:24px; opacity:0; animation:b1in .35s forwards;}
+  .b1ad .df b{font-size:30px; color:#E07A12;} .b1ad .df p{font-size:20px; font-weight:700; line-height:1.55; color:#16233A; margin:12px 0;}
+  .b1ad .df small{font-size:13.5px; color:#5A6B80;}
+  /* LLM과 에이전트 (b1lv) */
+  .b1lv{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:4px;}
+  .b1lv h4{margin:0 0 8px; font-size:19px; color:#16233A;} .b1lv .b1tm .tx{min-height:252px;}
+  .b1lv > div > p{margin:12px 0 0; font-size:17px; font-weight:800; padding:9px 14px; border-radius:10px; border-left:5px solid; opacity:0; animation:b1in .3s forwards;}
+  .b1lv > div > p.ng{background:#FDECEA; color:#C0392B; border-color:#C0392B;} .b1lv > div > p.ok{background:#E6F4EC; color:#1E7B45; border-color:#2E8B57;}
+  @media print{.b1ch .mu,.b1ch .ma,.b1tm .l,.b1ad .df,.b1lv p{opacity:1; animation:none}}
 """
