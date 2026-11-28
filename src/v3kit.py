@@ -16,7 +16,7 @@ from deck import divider, flow, lab, light
 from hx import code, esc, labdir, note
 from stats_hx import stat
 
-F = labdir("meeting_agent")
+F = labdir("meeting_agent.zip")
 FOLDER = "labs/meeting_agent"
 SOL = Path(__file__).resolve().parent.parent / "labs" / "meeting_agent" / "solution"
 _ALL = {}

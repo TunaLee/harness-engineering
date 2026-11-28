@@ -1651,7 +1651,7 @@ meeting_agent/
   <div class="eyebrow"><span class="tag">3장</span></div>
   <h2 class="s-title sm">실습 앱 · 팀 업무 협업 툴</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dA"><figure class="v3dS "><img src="img/team_board_start.webp" alt="http://127.0.0.1:8800 · 시작 버전"/><figcaption>http://127.0.0.1:8800 · 시작 버전</figcaption></figure><div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span><b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span><b>순서</b><span>MCP → Skill → Hook → Sub Agent → 빈 기능 · 테스트</span></div></div><div class="dbnote"><span>mock 데이터</span> 회의록 3 · 일정 6 · 채널 메시지 9 · 할 일 6 · 회의록 실습과 같은 팀</div></div></div>
+  <div class="body"><div class="mid"><div class="v3dA"><figure class="v3dS "><img src="img/team_board_start.webp" alt="http://127.0.0.1:8800 · 시작 버전"/><figcaption>http://127.0.0.1:8800 · 시작 버전</figcaption></figure><div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span><b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span><b>순서</b><span>MCP → Skill → Hook → Sub Agent → 빈 기능 · 테스트</span></div></div><div class="dbnote"><span>내려받기</span> <a class="dl" href="dl/team_board.zip" download>team_board.zip</a> · 압축 풀고 VS Code 로 폴더 열기 · mock 데이터 회의록 3 · 일정 6 · 메시지 9 · 할 일 6</div></div></div>
 </section>
 
 <section class="slide lt" data-title="실습 앱 폴더">
@@ -1733,7 +1733,7 @@ meeting_agent/
   <h2 class="s-title sm">MCP 연결 · DB 보기</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다</p><div class="lf">사용 파일 · labs/team_board</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다</p><div class="lf">사용 파일 · <a class="dl" href="dl/team_board.zip" download>team_board.zip</a></div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>Claude Code 켜기 · team-board 승인</li><li>/mcp 에서 도구 11개 확인</li><li>할 일 · 일정 · 회의록 물어보기</li><li>MCP 서버 테스트 실행</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>대화로 DB 내용이 나옴</li><li>MCP 테스트 10개 OK</li></ul></div>
   </div></div>
@@ -1837,7 +1837,7 @@ description: 회의록을 할 일 · 결정 · 공유 초안으로 정리할 때
   <h2 class="s-title sm">반복 업무 → Skill</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다</p><div class="lf">사용 파일 · labs/team_board</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다</p><div class="lf">사용 파일 · 실습 3 의 team_board 폴더 그대로</div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>Skill 없이 11/3 회의 할 일 등록 시켜 보기</li><li>매번 붙인 설명 · 판단 기준 정리</li><li>「방금 방식을 Skill 로」 요청</li><li>새 대화에서 한 줄로 다시</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>skills/meeting-to-tasks/SKILL.md</li><li>한 줄 요청에 Skill 이 호출됨</li></ul></div>
   </div></div>
@@ -1952,7 +1952,7 @@ description: 회의록에서 할 일을 뽑아 팀 보드에 등록할 때. 「�
   <h2 class="s-title sm">DB 쓰기 막기 → Hook</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다</p><div class="lf">사용 파일 · labs/team_board</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다</p><div class="lf">사용 파일 · 실습 3 의 team_board 폴더 그대로</div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>막을 도구 정하기 · update_meeting · delete_task</li><li>막혔을 때 Claude 에게 돌려줄 이유</li><li>Hook 요청 · settings.json 에 등록</li><li>새 대화에서 일부러 시켜 보기</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>회의록 수정이 거부됨 · 이유 한 줄</li><li>삭제는 확인 창</li></ul></div>
   </div></div>
@@ -2018,7 +2018,7 @@ tools: Read, Grep, Glob
   <h2 class="s-title sm">동시에 여러 일 → Sub Agent</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다</p><div class="lf">사용 파일 · labs/team_board</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다</p><div class="lf">사용 파일 · 실습 3 의 team_board 폴더 그대로</div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>회의록 하나 읽는 Agent 정의 · 읽기 도구만</li><li>「회의록 3개 동시에」 요청</li><li>메인 컨텍스트에 남은 것 보기</li><li>합친 목록 확인 뒤 등록</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>agents/meeting-reader.md</li><li>Task 셋이 동시에 실행</li></ul></div>
   </div></div>
@@ -2069,7 +2069,7 @@ tools: Read, Grep, Glob
   <h2 class="s-title sm">빈 기능 개발 · E2E 테스트</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다</p><div class="lf">사용 파일 · labs/team_board</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다</p><div class="lf">사용 파일 · 실습 3 의 team_board 폴더 그대로</div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>F4 · F5 개발 요청</li><li>완료 기준을 E2E 테스트로</li><li>테스트 절차를 Skill 로</li><li>고칠 때마다 E2E · Hook</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>E2E 8개 통과</li><li>고치면 테스트가 자동으로 돎</li></ul></div>
   </div></div>
@@ -2147,7 +2147,7 @@ tools: Read, Grep, Glob
   <div class="eyebrow"><span class="tag">8장</span></div>
   <h2 class="s-title sm">업무 도구별 반복 업무 예</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v2ms"><div class="v2mh"><span>도구</span><i></i><span>반복 업무 → Skill 예</span></div><div class="v2m" style="--d:0.00s"><div class="a">노션 · 슬랙</div><i>→</i><div class="b"><b>한 주 기록 → 주간 보고 초안</b><small>weekly-report</small></div></div><div class="v2m" style="--d:0.07s"><div class="a">슬랙</div><i>→</i><div class="b"><b>채널 하루치 → 결정 · 질문 · 내게 온 요청</b><small>slack-digest</small></div></div><div class="v2m" style="--d:0.14s"><div class="a">메일</div><i>→</i><div class="b"><b>받은 메일 분류 · 답장 초안</b><small>inbox-triage · 발송은 사람</small></div></div><div class="v2m" style="--d:0.22s"><div class="a">캘린더 · 드라이브</div><i>→</i><div class="b"><b>내일 회의 → 지난 회의록 · 자료 모아 준비 메모</b><small>meeting-prep</small></div></div><div class="v2m" style="--d:0.29s"><div class="a">구글 드라이브</div><i>→</i><div class="b"><b>문서 두 버전 → 바뀐 곳 목록</b><small>doc-diff</small></div></div><div class="v2m" style="--d:0.36s"><div class="a">드라이브 · 노션</div><i>→</i><div class="b"><b>팀원 규정 문의 → 근거 조항 답변 초안</b><small>faq-answer</small></div></div></div><div class="dbnote"><span>4장</span> <code>labs/my_skill/</code></div></div></div>
+  <div class="body"><div class="mid"><div class="v2ms"><div class="v2mh"><span>도구</span><i></i><span>반복 업무 → Skill 예</span></div><div class="v2m" style="--d:0.00s"><div class="a">노션 · 슬랙</div><i>→</i><div class="b"><b>한 주 기록 → 주간 보고 초안</b><small>weekly-report</small></div></div><div class="v2m" style="--d:0.07s"><div class="a">슬랙</div><i>→</i><div class="b"><b>채널 하루치 → 결정 · 질문 · 내게 온 요청</b><small>slack-digest</small></div></div><div class="v2m" style="--d:0.14s"><div class="a">메일</div><i>→</i><div class="b"><b>받은 메일 분류 · 답장 초안</b><small>inbox-triage · 발송은 사람</small></div></div><div class="v2m" style="--d:0.22s"><div class="a">캘린더 · 드라이브</div><i>→</i><div class="b"><b>내일 회의 → 지난 회의록 · 자료 모아 준비 메모</b><small>meeting-prep</small></div></div><div class="v2m" style="--d:0.29s"><div class="a">구글 드라이브</div><i>→</i><div class="b"><b>문서 두 버전 → 바뀐 곳 목록</b><small>doc-diff</small></div></div><div class="v2m" style="--d:0.36s"><div class="a">드라이브 · 노션</div><i>→</i><div class="b"><b>팀원 규정 문의 → 근거 조항 답변 초안</b><small>faq-answer</small></div></div></div><div class="dbnote"><span>실습 자료</span> <a class="dl" href="dl/my_skill.zip" download>my_skill.zip</a></div></div></div>
 </section>
 
 <section class="slide lt" data-title="Agent에게 맡길 일 · 사람이 할 일">
@@ -2188,7 +2188,7 @@ tools: Read, Grep, Glob
   <h2 class="s-title sm">회의록 정리 에이전트 설계서</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>업무 하나를 입력 · 판단 · 산출물 · 막을 것으로 쪼개 설계서로</p><div class="lf">사용 파일 · <code class="lfold">labs/meeting_agent</code></div><div class="mine"><span>내 업무 적용</span>내 반복 업무 하나로 같은 설계서</div></div>
+    <div class="lc goal"><div class="lh">목표</div><p>업무 하나를 입력 · 판단 · 산출물 · 막을 것으로 쪼개 설계서로</p><div class="lf">사용 파일 · <a class="dl" href="dl/meeting_agent.zip" download>meeting_agent.zip</a></div><div class="mine"><span>내 업무 적용</span>내 반복 업무 하나로 같은 설계서</div></div>
     <div class="lc steps"><div class="lh">단계</div><ol><li>설계 질문 7칸을 내가 먼저 채우기</li><li>빈 칸만 Claude에게 묻기</li><li>설계서로 정리</li><li>내 업무로 한 번 더</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li><code>out/설계서.md</code></li><li>막을 것 1개 이상</li></ul></div>
   </div></div>

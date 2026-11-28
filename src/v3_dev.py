@@ -118,13 +118,13 @@ def slides():
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
                 '<b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span>'
                 '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 빈 기능 · 테스트</span></div></div>'
-              + note("mock 데이터", "회의록 3 · 일정 6 · 채널 메시지 9 · 할 일 6 · 회의록 실습과 같은 팀"), T),
+              + note("내려받기", '<a class="dl" href="dl/team_board.zip" download>team_board.zip</a> · 압축 풀고 VS Code 로 폴더 열기 · mock 데이터 회의록 3 · 일정 6 · 메시지 9 · 할 일 6'), T),
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
               + note("실행", "<code>python3 server.py</code> → 브라우저 · Claude Code 를 이 폴더에서 켜면 MCP 서버 연결을 묻는다"), T),
         # 3-1 MCP
         lab("3", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
             ["Claude Code 켜기 · team-board 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
-            ["대화로 DB 내용이 나옴", "MCP 테스트 10개 OK"], files="labs/team_board"),
+            ["대화로 DB 내용이 나옴", "MCP 테스트 10개 OK"], files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
         light("MCP로 DB 보기", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>읽기 7</b><span>list_tasks · get_task · overdue_tasks<br/>'
               'list_meetings · get_meeting<br/>list_events · list_messages</span><b>쓰기 4</b><span>add_task · update_task_status<br/>'
               '<em>delete_task · update_meeting</em> ← 5장 Hook 으로 막을 도구</span></div></div>', T),
@@ -133,28 +133,28 @@ def slides():
         # 3-2 Skill
         lab("4", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
             ["Skill 없이 11/3 회의 할 일 등록 시켜 보기", "매번 붙인 설명 · 판단 기준 정리", "「방금 방식을 Skill 로」 요청", "새 대화에서 한 줄로 다시"],
-            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="labs/team_board"),
+            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 3 의 team_board 폴더 그대로"),
         light("반복 업무 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
               + note("Skill 이 기억하는 것", "할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인"), T),
         light("meeting-to-tasks Skill", code(".claude/skills/meeting-to-tasks/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-to-tasks/SKILL.md", 0, 10))), T),
         # 3-3 Hook
         lab("5", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
             ["막을 도구 정하기 · update_meeting · delete_task", "막혔을 때 Claude 에게 돌려줄 이유", "Hook 요청 · settings.json 에 등록", "새 대화에서 일부러 시켜 보기"],
-            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="labs/team_board"),
+            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 3 의 team_board 폴더 그대로"),
         light("DB 쓰기 막기 · Hook", f'<div class="v3dB">{hook_db}'
               + code(".claude/hooks/guard.py · 일부", esc(_read("dot_claude/hooks/guard.py", 22, 31))) + "</div>"
               + note("CLAUDE.md 와 차이", "「고치지 마」는 부탁 · Hook 은 도구가 실행되기 전에 코드로 막음"), T),
         # 3-4 Sub Agent
         lab("6", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
             ["회의록 하나 읽는 Agent 정의 · 읽기 도구만", "「회의록 3개 동시에」 요청", "메인 컨텍스트에 남은 것 보기", "합친 목록 확인 뒤 등록"],
-            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="labs/team_board"),
+            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 3 의 team_board 폴더 그대로"),
         light("동시에 여러 일 · Sub Agent", '<div class="v3dT">' + sub
               + '<div class="v3dK"><b>meeting-reader</b><span>회의록 한 개만 · 읽기 도구만</span><b>메인 에이전트</b><span>나눠 맡기고 · 표 셋만 받아 합침</span>'
                 '<b>등록</b><span>확인 뒤 add_task · 4장 Skill 과 같은 규칙</span></div></div>', T),
         # 3-5 빈 기능 · E2E
         lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
             ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
-            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="labs/team_board"),
+            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 3 의 team_board 폴더 그대로"),
         light("빈 기능 · F4 · F5", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "F4 · F5 만든 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>"
               + note("요청에 들어갈 것", "개발계획.md F4 · F5 · 완료 기준 · 서버 PATCH · DELETE 도 함께"), T),
