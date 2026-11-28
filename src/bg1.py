@@ -234,3 +234,110 @@ CSS += """
   .b1m .st,.b1m .row i,.b1m .bg,.b1m .fx em,.b1m .fx span{opacity:0; animation:b1in .45s var(--d) forwards;}
   @media print{.b1m .st,.b1m .row i,.b1m .bg,.b1m .fx em,.b1m .fx span{opacity:1; animation:none}}
 """
+
+
+def turn_reread():
+    """대화와 컨텍스트 — 턴마다 ① 요청이 대화창 · 컨텍스트에 붙음 ② 모델이 컨텍스트를 처음부터 끝까지 다시 읽음(주황 훑기)
+    ③ 답이 양쪽에 붙음. 3턴의 「그거」는 앞 턴 기록을 읽어야 풀림. 상자는 제자리 · 칸이 하나씩 쌓임. 16초 · 한 번.
+    참고: Claude Code 문서 Best practices (요청마다 대화 전체를 보냄) · 평택대 교안 ctx_why 의 「처음부터 다시 읽음」 훑기."""
+    from anim import K, N, O, OK, S, W, _D, _t
+    D = 16
+    d = _D("b1t", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    BL, GR = "#EEF4FD", "#F4F6F9"
+    turns = [("「11/10 회의록 정리해 줘」 + 회의록 첨부", "할 일 2 · 기한 미정 1 표", 58),
+             ("「준호 할 일만 다시」", "보안팀 미팅 잡기 · 기한 미정", 34),
+             ("「그거 슬랙 초안으로」", "준호 · 보안팀 미팅 · 기한 미정 세 줄", 34)]
+    # 틀 — 대화창 · 모델 · 컨텍스트 창
+    s = (_t(0, 16, "대화창 · 사람이 보는 것", "tn", "start", 'style="font-size:15px"')
+         + f'<rect x="0" y="30" width="470" height="392" rx="14" fill="{W}" stroke="#D9DDE3" stroke-width="2"/>'
+         + _t(820, 16, "컨텍스트 창 · 모델이 매번 읽는 것", "tn", "middle", 'style="font-size:15px"')
+         + f'<rect x="640" y="30" width="360" height="392" rx="14" fill="#FBFCFE" stroke="{N}" stroke-width="2.5" stroke-dasharray="9 6"/>'
+         + f'<circle cx="560" cy="200" r="44" fill="{N}"/>' + _t(560, 200, "LLM", "tw", extra='style="font-size:19px"'))
+    s += (f'<rect x="652" y="42" width="336" height="30" rx="7" fill="#E8EEFF" stroke="#4A86E8" stroke-width="1.8"/>'
+          + _t(664, 57, "지시 · 너는 회의록 정리 담당", "tn", "start", 'style="font-size:13.5px"'))
+    cy, chat_y = 78, 44
+    for k, (q, a, qh) in enumerate(turns):
+        t = 0.6 + 5 * k
+        # ① 요청
+        s += (f'<g {d.show(pc(t))}><rect x="130" y="{chat_y}" width="326" height="40" rx="12" fill="{N}"/>'
+              + _t(444, chat_y + 20, q, "tw", "end", 'style="font-size:13.5px"') + "</g>")
+        s += (f'<g {d.show(pc(t))}><rect x="652" y="{cy}" width="336" height="{qh}" rx="7" fill="{BL}" stroke="#4A86E8" stroke-width="1.8"/>'
+              + _t(664, cy + qh / 2, f"사람 {k + 1} · {q.split('」')[0]}」" + (" + 회의록 본문" if k == 0 else ""), "tn", "start", 'style="font-size:13px"')
+              + "</g>")
+        cy += qh + 6
+        # ② 처음부터 다시 읽기 — 주황 훑기 (지시부터 지금 칸까지)
+        h = cy - 42
+        s += (f'<rect x="646" y="38" width="348" rx="9" fill="{O}" fill-opacity=".22" stroke="{O}" stroke-width="2" '
+              + d.a([(0, "height:0px;opacity:0"), (pc(t + .7), "height:0px;opacity:1"), (pc(t + 2.1), f"height:{h}px;opacity:1"),
+                     (pc(t + 2.6), f"height:{h}px;opacity:0"), (100, f"height:{h}px;opacity:0")]) + "/>")
+        s += f'<g {d.show(pc(t + .7), pc(t + 2.6))}>' + _t(820, 412 if cy < 380 else 30, f"{k + 1}번째 · 처음부터 전부 읽음", "to", extra='style="font-size:14px"') + "</g>"
+        s += f'<circle cx="560" cy="200" r="50" fill="none" stroke="{O}" stroke-width="5" {d.show(pc(t + 1.6), pc(t + 2.8))}/>'
+        s += f'<path d="M636 200 H608" stroke="{O}" stroke-width="3" marker-end="url(#{d.id("o")})" {d.show(pc(t + .7), pc(t + 2.8))}/>'
+        # ③ 답
+        ty = chat_y + 48
+        s += (f'<g {d.show(pc(t + 2.8))}><rect x="14" y="{ty}" width="326" height="40" rx="12" fill="{GR}" stroke="#C9CFD8" stroke-width="1.5"/>'
+              + _t(26, ty + 20, a, "tn", "start", 'style="font-size:13.5px"') + "</g>")
+        s += (f'<g {d.show(pc(t + 2.8))}><rect x="652" y="{cy}" width="336" height="30" rx="7" fill="{GR}" stroke="#8A94A3" stroke-width="1.8"/>'
+              + _t(664, cy + 15, f"답 {k + 1} · {a}", "tn", "start", 'style="font-size:13px"') + "</g>")
+        cy += 36
+        chat_y += 124
+    s += (f'<g {d.show(pc(15.2))}><rect x="1012" y="150" width="148" height="100" rx="12" fill="#FFF3E6" stroke="{O}" stroke-width="2"/>'
+          + _t(1086, 182, "3턴의 「그거」", "tn", extra='style="font-size:14px"')
+          + _t(1086, 206, "= 앞 턴 기록을", "ts", extra='style="font-size:13px"') + _t(1086, 226, "다시 읽어서 앎", "ts", extra='style="font-size:13px"') + "</g>")
+    return d.svg(1160, 430, s)
+
+
+def chat_agent():
+    """채팅과 에이전트 — 같은 요청 · 같은 네 단계를 좌우로 나란히. 채팅은 단계마다 사람 손(빨강) · 에이전트는 도구(초록).
+    줄마다 양쪽이 동시에 켜짐. 끝 줄 = 결과. 참고: Claude Code 문서 「How Claude Code works」."""
+    rows = [("파일 찾기", "회의록 폴더를 사람이 엶", "Glob 원본/*.md"),
+            ("내용 읽기", "복사 · 붙여 넣기", "Read 11-10 회의록"),
+            ("표 만들기", "답을 보고 사람이 옮김", "모델이 표 작성"),
+            ("저장", "사람이 파일로 저장", "Write out/11-10_정리.md")]
+    body = ""
+    for i, (step, c, a) in enumerate(rows):
+        dd = .5 + .45 * i
+        body += (f'<span class="c" style="--d:{dd:.2f}s"><i>사람</i>{c}</span><b style="--d:{dd:.2f}s">{step}</b>'
+                 f'<span class="a" style="--d:{dd:.2f}s"><i>도구</i>{a}</span>')
+    end = (f'<span class="c e" style="--d:2.4s">방법 안내만 · 일은 사람 손</span><b style="--d:2.4s">결과</b>'
+           f'<span class="a e" style="--d:2.4s">out/11-10_정리.md 저장됨</span>')
+    return ('<div class="b1ca"><div class="rq">「11/10 회의록 정리해 줘」</div>'
+            '<div class="g"><em class="b1hc">채팅</em><em></em><em class="b1ha">에이전트</em>' + body + end + '</div></div>')
+
+
+def ctx_limit():
+    """컨텍스트만의 한계 — 자료를 다 넣어 줘도 요청 한 번에 한 단계. 다섯 단계마다 사람 요청이 하나씩 켜지고 끝에 「사람 요청 5번」."""
+    steps = [("회의록 읽기", "「읽어 줘」"), ("할 일 뽑기", "「뽑아 줘」"), ("표로 저장", "「저장해 줘」"),
+             ("원본 대조", "「맞는지 봐 줘」"), ("틀린 곳 고치기", "「고쳐 줘」")]
+    c = "".join(f'<div class="s" style="--d:{.4 + .4 * i:.1f}s"><u>사람 요청 {i + 1}</u><small>{q}</small><b>{n}</b><em>멈춤</em></div>'
+                for i, (n, q) in enumerate(steps))
+    return ('<div class="b1cl"><div class="top">컨텍스트 · 회의록 · 규칙 메모 · 정리 형식 모두 넣어 둠</div>'
+            f'<div class="row">{c}</div><div class="end" style="--d:2.6s"><b>사람 요청 5번</b>'
+            '<span>모델은 요청 한 번에 한 단계 · 다음 단계 · 확인은 사람이 다시 요청</span></div></div>')
+
+
+CSS += """
+  /* 1장 · 채팅과 에이전트 (b1ca) */
+  .b1ca .rq{width:max-content; margin:4px auto 14px; background:#16233A; color:#fff; font-size:18px; font-weight:800; padding:10px 22px; border-radius:24px;}
+  .b1ca .g{display:grid; grid-template-columns:1fr 150px 1fr; gap:10px 14px;}
+  .b1ca em{font-style:normal; font-size:21px; font-weight:900; text-align:center;} .b1ca .b1hc{color:#C0392B;} .b1ca .b1ha{color:#1E7B45;}
+  .b1ca b{display:flex; align-items:center; justify-content:center; font-size:17px; color:#5A6B80; opacity:0; animation:b1in .35s var(--d) forwards;}
+  .b1ca span{display:flex; align-items:center; gap:12px; font-size:17px; font-weight:700; border-radius:12px; padding:12px 16px; opacity:0; animation:b1in .35s var(--d) forwards;}
+  .b1ca span i{font-style:normal; font-size:13px; font-weight:800; color:#fff; border-radius:6px; padding:3px 8px;}
+  .b1ca .c{background:#FDECEA; color:#16233A;} .b1ca .c i{background:#C0392B;}
+  .b1ca .a{background:#E6F4EC; color:#16233A; font-family:var(--mono,monospace); font-size:16px;} .b1ca .a i{background:#2E8B57; font-family:inherit;}
+  .b1ca .e{justify-content:center; font-size:18px; font-weight:900; border:2.5px solid; font-family:inherit;}
+  .b1ca .c.e{border-color:#C0392B; color:#C0392B;} .b1ca .a.e{border-color:#2E8B57; color:#1E7B45;}
+  /* 1장 · 컨텍스트만의 한계 (b1cl) */
+  .b1cl .top{background:#EAF5EB; border:2px solid #2E8B57; color:#1E7B45; font-size:17px; font-weight:800; border-radius:12px; padding:10px 16px; text-align:center; margin:6px 0 18px;}
+  .b1cl .row{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .b1cl .s{display:flex; flex-direction:column; align-items:center; gap:6px; opacity:0; animation:b1in .35s var(--d) forwards;}
+  .b1cl .s u{text-decoration:none; background:#EEF4FD; border:1.5px solid #4A86E8; color:#1F3A9F; font-size:14px; font-weight:800; border-radius:8px; padding:4px 10px;}
+  .b1cl .s small{font-size:14px; color:#5A6B80;}
+  .b1cl .s b{width:100%; text-align:center; background:#1F3A5F; color:#fff; font-size:18px; border-radius:12px; padding:20px 6px;}
+  .b1cl .s em{font-style:normal; font-size:14px; font-weight:800; color:#C0392B;}
+  .b1cl .end{display:flex; align-items:center; gap:18px; margin-top:22px; background:#FDECEA; border:2.5px solid #C0392B; border-radius:14px; padding:14px 22px; opacity:0; animation:b1in .4s var(--d) forwards;}
+  .b1cl .end b{font-size:26px; color:#C0392B; white-space:nowrap;} .b1cl .end span{font-size:17px; font-weight:700; color:#16233A;}
+  @media print{.b1ca b,.b1ca span,.b1cl .s,.b1cl .end{opacity:1; animation:none}}
+"""

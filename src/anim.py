@@ -11,6 +11,9 @@ N, G, O, W, S = "#16233A", "#D9DDE3", "#F28C28", "#FFFFFF", "#6B7785"
 K, R, OK, BG = "#1F3A5F", "#C62828", "#2E7D32", "#F4F6F9"
 
 
+SPEED = .6   # 덱 전체 애니메이션 속도 — _D 길이에 곱함 · build.py 가 --d 지연에도 같이 곱함 (2026-11-29 「너무 늦게 띄우지 말고」)
+
+
 class _D:
     """도해 하나: 접두어 · 길이(초) · keyframes 모음."""
 
@@ -23,7 +26,7 @@ class _D:
         name = f"an{self.p}{self.n}"
         body = "".join(f"{p:g}%{{{d}}}" for p, d in stops)
         self.kfs.append(f"@keyframes {name}{{{body}}}")
-        return f'style="animation:{name} {self.dur}s {ease} {self.rep};{extra}"'
+        return f'style="animation:{name} {self.dur * SPEED:g}s {ease} {self.rep};{extra}"'
 
     def show(self, t, end=None):
         """t% 에 나타나서 끝까지 (end 를 주면 그때 사라짐)."""

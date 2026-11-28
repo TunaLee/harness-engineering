@@ -88,11 +88,13 @@ def slides():
             ("책상", "컨텍스트 창", "모델이 한 번에 읽는 글 전부"), ("책상 크기", "컨텍스트 한도", "넘치면 못 올림"),
             ("맨 위 지시 메모", "프롬프트", "질문 · 역할 · 형식"), ("펼쳐 둔 서류", "보여 준 자료", "회의록 · 규칙 메모"),
             ("책상 밖 서류", "모름", "보여 주지 않으면 추측")], "책상", "컨텍스트")), T),
+        light("대화와 컨텍스트", bg1.turn_reread()
+              + note("턴마다", "요청 · 답이 컨텍스트에 쌓이고 모델은 처음부터 전부 다시 읽음 · 기억이 아니라 다시 읽기"), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
         light("컨텍스트와 메모리", bg1.kv_memory() + src(("TrendForce · AI Inference Rewriting the Memory Market (2026.7.7)", "https://www.trendforce.com/insights/ai-inference-drives-memory-demand")), T),
-        light("컨텍스트만의 한계", pbgu.ctx_limit(), T),
+        light("컨텍스트만의 한계", bg1.ctx_limit(), T),
         # 컨텍스트로도 안 되는 이유 → 에이전트 (도구는 LLM 바로 뒤)
-        light("채팅과 에이전트", anim.chat_vs_agent(), T),
+        light("채팅과 에이전트", bg1.chat_agent(), T),
         light("신입 인턴 비유", phmap("office_worker.webp", "지시를 받아 일하는 신입", "사진 · Bill Branson (NCI) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Young_woman_working.jpg", viz2.maprows([
             ("팀장의 지시", "사용자 요청", ""), ("다음 할 일을 정함", "모델 판단", ""),
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),

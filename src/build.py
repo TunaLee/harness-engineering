@@ -47,7 +47,11 @@ def build():
             k += 1
     tpl = (ROOT / "src" / "template.html").read_text().replace("</style>", BASE_CSS + vibe3.CSS + "</style>", 1)
     out = ROOT / "docs" / "index.html"
-    out.write_text(tpl.replace("{{DECK_TITLE}}", "하네스 엔지니어링").replace("{{SLIDES}}", "\n\n".join([art.DEFS] + p)))
+    import re
+    import anim
+    html = tpl.replace("{{DECK_TITLE}}", "하네스 엔지니어링").replace("{{SLIDES}}", "\n\n".join([art.DEFS] + p))
+    html = re.sub(r"--d:\s*([\d.]+)s", lambda m: f"--d:{float(m.group(1)) * anim.SPEED:.2f}s", html)   # 카드 지연도 같은 속도로
+    out.write_text(html)
     print("index.html", len(p), "장")
 
 
