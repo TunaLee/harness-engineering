@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "team-board": {
+      "command": "python3",
+      "args": ["mcp_server.py"]
+    }
+  }
+}

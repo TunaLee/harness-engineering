@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__team-board__list_tasks", "mcp__team-board__get_task", "mcp__team-board__overdue_tasks",
+      "mcp__team-board__list_meetings", "mcp__team-board__get_meeting", "mcp__team-board__list_events", "mcp__team-board__list_messages",
+      "Bash(npx playwright test*)", "Bash(python3 tests/mcp/test_mcp_server.py)"
+    ],
+    "ask": ["mcp__team-board__add_task", "mcp__team-board__update_task_status"],
+    "deny": ["Read(./.env)", "Bash(rm *)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|mcp__team-board__update_meeting|mcp__team-board__delete_task",
+        "hooks": [{"type": "command", "command": "python3 .claude/hooks/guard.py"}]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{"type": "command", "command": "python3 .claude/hooks/run_e2e.py", "timeout": 200}]
+      }
+    ]
+  }
+}
