@@ -163,3 +163,70 @@ CSS += """
   .b1lg p{--d:12s; font-size:15px; font-weight:700; color:#5A6B80; margin:14px 0 0;}
   @media print{.b1lg tr th,.b1lg tr td,.b1lg p{opacity:1; animation:none}}
 """
+
+
+def kv_memory():
+    """컨텍스트와 메모리 — GPU 메모리 필요량 막대 세 줄이 차례로 자람(제자리). 남색 = 모델 가중치(고정) · 주황 = KV 캐시.
+    KV 캐시 = 2 × 층 × KV 헤드 × 헤드 크기 × 컨텍스트 길이 × 동시 요청 × 2바이트 (TrendForce 2026.7.7 식).
+    계산 예 모델: 70B급 · 80층 · KV 헤드 8 · 헤드 크기 128 · FP16 · 가중치 140GB. 12초 · 한 번."""
+    from anim import K, N, O, S, W, _D, _t
+    D = 12
+    d = _D("b1k", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    L, H, Dh = 80, 8, 128
+    WGT = 140
+    rows = [("컨텍스트 3만 2천 토큰 · 요청 1개", 32000, 1, .6), ("컨텍스트 12만 8천 토큰 · 요청 1개", 128000, 1, 3.4),
+            ("컨텍스트 12만 8천 토큰 · 동시 요청 8개", 128000, 8, 6.2)]
+    X0, W0 = 330, 780
+    tot_max = WGT + 2 * L * H * Dh * 128000 * 8 * 2 / 1e9
+    sc = W0 / tot_max
+    s = (_t(0, 20, "GPU 메모리 필요량 · 계산 예", "tn", "start", 'style="font-size:16px"')
+         + _t(1150, 20, "70B급 모델 · FP16", "ts", "end", 'style="font-size:13.5px"'))
+    for i, (lab, ctx, bat, t) in enumerate(rows):
+        y = 56 + i * 104
+        kv = 2 * L * H * Dh * ctx * bat * 2 / 1e9
+        ww, wk = WGT * sc, kv * sc
+        s += f'<g {d.show(pc(t))}>' + _t(0, y + 26, lab, "tn", "start", 'style="font-size:16px"') + "</g>"
+        s += f'<rect x="{X0}" y="{y}" width="{W0}" height="52" rx="8" fill="#F4F6F9"/>'
+        s += (f'<rect x="{X0}" y="{y}" height="52" rx="8" fill="{N}" '
+              + d.a([(0, "width:0px"), (pc(t), "width:0px"), (pc(t + .6), f"width:{ww:.0f}px"), (100, f"width:{ww:.0f}px")]) + "/>")
+        s += f'<g {d.show(pc(t + .5))}>' + _t(X0 + ww / 2, y + 26, "가중치 140GB", "tw", extra='style="font-size:14px"') + "</g>"
+        s += (f'<rect x="{X0 + ww:.0f}" y="{y}" height="52" rx="8" fill="{O}" '
+              + d.a([(0, "width:0px"), (pc(t + .8), "width:0px"), (pc(t + 2.2), f"width:{wk:.0f}px"), (100, f"width:{wk:.0f}px")]) + "/>")
+        inside = wk > 200
+        lx = X0 + ww + wk - 16 if inside else X0 + ww + wk + 10
+        s += (f'<g {d.show(pc(t + 2.2))}>' + _t(lx, y + 26, f"KV 캐시 {kv:.0f}GB", "to", "end" if inside else "start",
+                                               f'style="font-size:15px{";fill:#fff" if inside else ""}"') + "</g>")
+    s += (f'<g {d.show(pc(9.4))}><rect x="0" y="372" width="1150" height="46" rx="23" fill="{N}"/>'
+          + _t(575, 395, "KV 캐시 = 모델이 읽은 글의 중간 계산 · 컨텍스트 길이 × 동시 요청 수에 비례", "tw", extra='style="font-size:16px"') + "</g>")
+    return d.svg(1160, 424, s)
+
+
+def memory_chain():
+    """컨텍스트 → 메모리값 — 네 칸이 차례로 켜지고 끝에 큰 숫자. 아래 줄은 대응(압축 · SSD 로 내리기 · 골라 넣기).
+    출처: TrendForce 2026.7.7 · 7.21 · 9.30."""
+    steps = [("에이전트 루프", "긴 컨텍스트로 수십 번 반복", .3), ("KV 캐시 수요 급증", "2026 상반기", 1.1),
+             ("메모리 공급 제약과 충돌", "AI 서버 · 에이전틱 AI 서버", 1.9)]
+    c = "".join(f'<div class="st" style="--d:{t}s"><b>{h}</b><span>{x}</span></div><i style="--d:{t + .4:.1f}s">→</i>' for h, x, t in steps)
+    big = ('<div class="bg" style="--d:2.7s"><small>4Q26 일반 DRAM 계약가</small><b>+10~15%</b><span>전 분기 대비 · 전망</span></div>')
+    fix = "".join(f'<span style="--d:{3.6 + .3 * k:.1f}s"><b>{a}</b>{b}</span>' for k, (a, b) in enumerate([
+        ("압축", "KV 캐시 줄이기 · NVIDIA KVTC · Google TurboQuant"), ("내리기", "덜 쓰는 캐시를 CXL · SSD 로"),
+        ("골라 넣기", "컨텍스트 엔지니어링 · 필요한 것만")]))
+    return f'<div class="b1m"><div class="row">{c}{big}</div><div class="fx"><em style="--d:3.3s">대응</em>{fix}</div></div>'
+
+
+CSS += """
+  /* 1장 · 컨텍스트 → 메모리값 (b1m) */
+  .b1m .row{display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1.1fr; align-items:stretch; margin-top:18px;}
+  .b1m .st{background:#fff; border:2px solid #1F3A5F; border-radius:16px; padding:22px 16px; text-align:center; display:flex; flex-direction:column; gap:8px; justify-content:center;}
+  .b1m .st b{font-size:21px; color:#16233A;} .b1m .st span{font-size:15px; color:#5A6B80;}
+  .b1m .row i{font-style:normal; font-size:26px; font-weight:900; color:#F28C28; align-self:center; text-align:center;}
+  .b1m .bg{background:#FFF3E6; border:3px solid #F28C28; border-radius:16px; padding:18px; text-align:center; display:flex; flex-direction:column; justify-content:center;}
+  .b1m .bg small{font-size:15px; font-weight:700; color:#B85A00;} .b1m .bg b{font-size:46px; color:#E07A12; line-height:1.15;} .b1m .bg span{font-size:14px; color:#5A6B80;}
+  .b1m .fx{display:grid; grid-template-columns:70px repeat(3,1fr); gap:14px; margin-top:28px; align-items:stretch;}
+  .b1m .fx em{font-style:normal; font-size:17px; font-weight:800; color:#fff; background:#16233A; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+  .b1m .fx span{background:#F4F6F9; border-radius:12px; padding:14px 16px; font-size:15px; color:#16233A; display:flex; flex-direction:column; gap:4px;}
+  .b1m .fx span b{font-size:18px;} .b1m .fx span:last-child{background:#E6F4EC; border:2px solid #2E8B57;}
+  .b1m .st,.b1m .row i,.b1m .bg,.b1m .fx em,.b1m .fx span{opacity:0; animation:b1in .45s var(--d) forwards;}
+  @media print{.b1m .st,.b1m .row i,.b1m .bg,.b1m .fx em,.b1m .fx span{opacity:1; animation:none}}
+"""

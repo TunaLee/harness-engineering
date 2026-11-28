@@ -89,6 +89,7 @@ def slides():
             ("맨 위 지시 메모", "프롬프트", "질문 · 역할 · 형식"), ("펼쳐 둔 서류", "보여 준 자료", "회의록 · 규칙 메모"),
             ("책상 밖 서류", "모름", "보여 주지 않으면 추측")], "책상", "컨텍스트")), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
+        light("컨텍스트와 메모리", bg1.kv_memory() + src(("TrendForce · AI Inference Rewriting the Memory Market (2026.7.7)", "https://www.trendforce.com/insights/ai-inference-drives-memory-demand")), T),
         light("컨텍스트만의 한계", pbgu.ctx_limit(), T),
         # 컨텍스트로도 안 되는 이유 → 에이전트 (도구는 LLM 바로 뒤)
         light("채팅과 에이전트", anim.chat_vs_agent(), T),
@@ -97,6 +98,8 @@ def slides():
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
         light("에이전트 루프", bg1.agent_loop() + src(("Claude Code 문서 · How Claude Code works", "https://code.claude.com/docs/en/how-claude-code-works")), T),
+        light("컨텍스트와 메모리값", bg1.memory_chain() + src(("TrendForce · 2026.7.21", "https://www.trendforce.com/presscenter/news/20260721-13148.html"),
+                                                          ("TrendForce · 4Q26 계약가 전망 (2026.9.30)", "https://www.trendforce.com/presscenter/news/20260930-13258.html")), T),
         pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
         light("에이전트만의 한계", flow([("지시 한 번", "사람"), ("도구 수십 번", "AI · 사람은 안 봄"), ("결과 보고", "AI"), ("최종 확인", "사람")], hl=1)
               + viz2.tiles([("규칙을 놓침", "「원본은 고치지 마」"), ("위험한 실행", "원본 덮어쓰기 · 슬랙 발송"),
