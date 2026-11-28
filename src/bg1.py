@@ -1017,3 +1017,17 @@ CSS += """
   .b1og p{margin:0; font-size:14.5px; font-weight:700; color:#16233A; line-height:1.5; opacity:0; animation:b1in .3s forwards;}
   @media print{.b1ot .ok,.b1og p{opacity:1; animation:none} .b1og .g i{height:var(--h); animation:none}}
 """
+
+
+def orchestra_term(tasks, req, tail=(), head="Claude Code · 메인 에이전트 · 예"):
+    """메인 에이전트 터미널 — tasks: (시작, 끝, 이름, 완료 글) · 동시에 「실행 중 → 완료」 · tail: (시각, 종류, 글)."""
+    sp = _sp()
+    body = f'<div class="rq">&gt; {req}</div>'
+    body += f'<div class="l dot" style="animation-delay:{sp(.2)}">● Sub Agent {len(tasks)}개에 나눠 맡김</div>'
+    for t0, t1, name, done in tasks:
+        body += (f'<div class="l tool b1ot"><span class="run" style="animation:b1in .15s {sp(t0)} forwards, b1out .1s {sp(t1)} forwards">'
+                 f'● Task({name}) · 실행 중…</span><span class="ok" style="animation:b1in .2s {sp(t1)} forwards">● Task({name}) ⎿ {done}</span></div>')
+    for t, kind, txt in tail:
+        body += f'<div class="l {kind}" style="animation-delay:{sp(t)}">{txt}</div>'
+    return (f'<div class="b1tm b1or"><div class="tb"><s></s><s></s><s></s><span>{head}</span></div>'
+            f'<div class="tx">{body}</div></div>')

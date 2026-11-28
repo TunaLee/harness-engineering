@@ -56,20 +56,31 @@ DROP = {  # 글 · 카드만 있는 장 — 그림 · 애니메이션 장과 같
 }
 
 
-# ── 새 구성 ─────────────────────────────────────────────
-AGENDA = [("1장", "하네스 엔지니어링", "모델을 감싸는 환경"), ("2장", ".claude 폴더", "CLAUDE.md · Skill · Hook · Agent"),
-          ("3장", "직접 만들기", "팀 업무 협업 툴 · 테스트 · Skill · Hook"), ("4장", "업무 분석 · 에이전트 설계", "입력 → 판단 → 처리 → 산출물"),
-          ("5장", "MCP 연결", "노션 · 슬랙 · 드라이브"), ("6장", "내 업무 Skill", "CLAUDE.md · 회의록 Skill"),
-          ("7장", "통제 · 안전장치", "권한 · Hook · 가드레일"), ("8장", "검증 루프", "작업자와 검토자 분리"), ("9장", "운영하며 키우기", "수정 요청 → 하네스")]
+# ── 새 구성 — 개념마다 「설명 → 바로 그 실습」 한 번씩 (2026-11-29 「계속 중복」 정리) ──────────────
+AGENDA = [("1장", "하네스 엔지니어링", "모델을 감싸는 환경"), ("2장", ".claude 폴더", "구조 · 위치 · CLAUDE.md"),
+          ("3장", "MCP 연결", "협업 툴 DB 보기 · 테스트"), ("4장", "Skill", "반복 업무 · 절차 고정"),
+          ("5장", "통제 · Hook", "DB 쓰기 막기"), ("6장", "Sub Agent · 검증", "동시에 여러 일"),
+          ("7장", "빈 기능 · E2E 테스트", "고칠 때마다 자동 확인"), ("8장", "업무 분석 · 내 업무 하네스", "입력 → 판단 → 처리 → 산출물"),
+          ("9장", "운영하며 키우기", "수정 요청 → 하네스")]
 v3kit.AGENDA[:] = AGENDA
-OLD = {"2": "4", "3": "5", "4": "2", "5": "6", "6": "7", "7": "8", "8": "9"}           # 옛 장 → 새 장
-LABS = {"2": "4", "3": "5", "4": "6-1", "5": "6-2", "6": "7", "7": "8"}              # 옛 실습 번호 → 새 번호
+OLD = {"2": "8", "3": "3", "4": "2", "5": "4", "6": "5", "7": "6", "8": "9"}           # 옛 장 → 새 장
+LABS = {"2": "8"}                                                                     # 옛 실습 번호 → 새 번호 (설계서만 남음)
 PICKS = ["Claude가 작업할 때 참고하는 것", "프로젝트 폴더 구조 · .claude/", "전역 · 프로젝트 하네스 위치", "부품별 로드 · 실행 시점", "부탁 · 절차 · 강제"]
-CLAUDE_DIR = PICKS + ["컨텍스트의 구성", "CLAUDE.md 적용 범위", "범위가 겹칠 때의 우선순위",
-                      "업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교", "좋은 Skill의 요소",
-                      "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서", "Sub Agent의 흐름", "Sub Agent 정의 파일"]
-MY_SKILL = ["회의록 정리 CLAUDE.md 예", "실습 4 진행", "Skill로 만드는 순서", "[실습 5] 회의록 정리 Skill", "실습 5 진행",
-            "Skill 없이 받은 결과 예", "Skill 결과 예", "SKILL.md 수정 루프"]
+OUTLINE = [
+    None,                                                                            # 1장 = v3_c1 그대로
+    PICKS + ["컨텍스트의 구성", "CLAUDE.md 적용 범위", "범위가 겹칠 때의 우선순위"],
+    ["실습 앱 · 팀 업무 협업 툴", "실습 앱 폴더", "연결 규격의 부재", "USB-C 비유", "MCP 호출 순서", "노션 MCP", "슬랙 MCP", "구글 드라이브 MCP",
+     "필요한 도구만 열기", "[실습 3] MCP 연결 · DB 보기", "MCP로 DB 보기", "MCP 서버 테스트"],
+    ["업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교", "좋은 Skill의 요소",
+     "[실습 4] 반복 업무 → Skill", "반복 업무 → Skill", "meeting-to-tasks Skill", "SKILL.md 수정 루프"],
+    ["Replit 운영 DB 삭제 사고", "프롬프트 주입", "3중 차단 장치", "허용 · 확인 · 차단 목록", "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서",
+     "[실습 5] DB 쓰기 막기 → Hook", "DB 쓰기 막기 · Hook", "민감정보 · 외부 공유 가드레일"],
+    ["Sub Agent의 흐름", "Sub Agent 정의 파일", "[실습 6] 동시에 여러 일 → Sub Agent", "동시에 여러 일 · Sub Agent",
+     "기자와 데스크 비유", "검증 루프", "검증 기준"],
+    ["[실습 7] 빈 기능 개발 · E2E 테스트", "빈 기능 · F4 · F5", "E2E 테스트", "고칠 때마다 E2E · Hook", "완성된 .claude 폴더"],
+    "2",                                                                             # 8장 = 옛 2장(업무 분석 · 설계서) 그대로
+    "8",                                                                             # 9장 = 옛 8장(운영) 그대로
+]
 
 
 def _title(s):
@@ -78,7 +89,7 @@ def _title(s):
 
 def _retag(s, ch, origin):
     if origin.isdigit() and origin != "1":                                     # 옛 2 ~ 8장에서 온 장
-        s = re.sub(r"실습 ([2-7])(?![\d-])", lambda m: "실습 " + LABS[m.group(1)], s)
+        s = re.sub(r"실습 ([2-7])(?![\d-])", lambda m: "실습 " + LABS.get(m.group(1), m.group(1)), s)
     if origin.isdigit():                                                       # 옛 장 모듈의 「N장」 참조
         s = re.sub(r"(?<![\d.])([2-8])장", lambda m: OLD[m.group(1)] + "장", s)
     return re.sub(r'<span class="tag">[^<]*</span>', f'<span class="tag">{ch}장</span>', s, count=1)
@@ -101,16 +112,13 @@ def slides():
     pool["프로젝트 폴더 구조 · .claude/"] = (v3_dev.folder_slide(), "dev")
     for t in PICKS:
         pool.setdefault(t, (pick(t, ""), "pick"))
-    moved = set(CLAUDE_DIR) | set(MY_SKILL)
-    rest = lambda o: [t for t in order.get(o, []) if t not in moved]   # noqa: E731
-    outline = [order["1"], CLAUDE_DIR, order["dev"], rest("2"), rest("3"), MY_SKILL, rest("6"), rest("7"), rest("8")]
+    outline = [order["1"] if o is None else (order[o] if isinstance(o, str) else o) for o in OUTLINE]
     out = [cover(), agenda()]
     for n, ((_, title, _sub), titles) in enumerate(zip(AGENDA, outline), 1):
         out.append(divider(f"{n:02d}", title, ""))
         for t in titles:
-            x, origin = pool.pop(t)
+            x, origin = pool.pop(t)                                              # 없는 제목이면 KeyError — 목록 오타
             out.append(_retag(x, n, origin))
-    left = [t for t, (_, o) in pool.items() if o not in ("4", "5")]
-    if left:
-        print("어느 장에도 안 들어간 장:", left)
+    if pool:
+        print("뺀 장 (중복 · 옛 회의록 실습):", len(pool))
     return out

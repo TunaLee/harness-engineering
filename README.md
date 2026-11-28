@@ -6,19 +6,19 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 - 슬라이드: https://tunalee.github.io/harness-engineering/ (← → 이동 · PDF 버튼)
 - 다시 만들기: `python3 src/build.py` → `docs/index.html`
 
-## 구성
+## 구성 — 개념마다 「설명 → 바로 그 실습」
 
-| 장 | 주제 | 실습 |
+| 장 | 주제 | 실습 (`labs/team_board`) |
 |---|---|---|
-| 1 | 하네스 엔지니어링 — LLM · 도구 → 프롬프트 → 컨텍스트 → 에이전트 → 하네스 · 멀티에이전트 · 같은 모델 다른 하네스 | |
-| 2 | .claude 폴더 — 구조 · 위치 · 로드 시점 · CLAUDE.md · Skill · Hook · Sub Agent | |
-| 3 | 직접 만들기 — 빈 기능 개발 → E2E 테스트 → 테스트 Skill → 고칠 때마다 E2E Hook → 검토 Agent | `team_board` |
-| 4 | 업무 분석 · 에이전트 설계 | `meeting_agent` |
-| 5 | MCP 연결 — 노션 · 슬랙 · 드라이브 · 필요한 도구만 | `meeting_agent` |
-| 6 | 내 업무 Skill — CLAUDE.md · 회의록 Skill | `meeting_agent` · `my_skill` |
-| 7 | 통제 · 안전장치 — 권한 · Hook · 가드레일 | `meeting_agent` · `team_board` |
-| 8 | 검증 루프 — 검증 기준 · 검토 Sub Agent | `meeting_agent` · `team_board` |
-| 9 | 운영하며 키우기 — 슬랙 공유 · 하네스 갱신 | |
+| 1 | 하네스 엔지니어링 — LLM · 도구 → 프롬프트 → 컨텍스트 → 에이전트 → 하네스 · 멀티에이전트 | |
+| 2 | .claude 폴더 — 구조 · 위치 · 로드 시점 · CLAUDE.md | |
+| 3 | MCP 연결 | 3 · MCP 로 협업 툴 DB 보기 · MCP 서버 테스트 |
+| 4 | Skill | 4 · 반복 업무(회의록 → 할 일) → Skill |
+| 5 | 통제 · Hook | 5 · DB 쓰기 막기 → Hook |
+| 6 | Sub Agent · 검증 | 6 · 회의록 셋을 동시에 → Sub Agent |
+| 7 | 빈 기능 · E2E 테스트 | 7 · F4 · F5 개발 → E2E → 테스트 Skill → 자동 E2E Hook |
+| 8 | 업무 분석 · 내 업무 하네스 | 8 · 설계서 (`meeting_agent`) · 내 업무 Skill (`my_skill`) |
+| 9 | 운영하며 키우기 | |
 
 ## 실습 (`labs/`)
 

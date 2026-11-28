@@ -13,25 +13,17 @@
 3. Claude Code 를 이 폴더에서 켜면 `.mcp.json` 의 `team-board` 서버를 쓸지 묻는다 → 승인 → `/mcp` 에 보이면 연결됨
 4. E2E 테스트용: `npm install` · `npx playwright install chromium`
 
-## 실습 A · 직접 만들기 (3장)
+## 실습 — 덱 3 ~ 7장 · 한 단계씩
 
-| 순서 | 내가 정할 것 | 생기는 것 |
+| 실습 | 무엇을 | 생기는 것 |
 |---|---|---|
-| A-1 둘러보기 | 네 탭 확인 · MCP 테스트 실행 `python3 tests/mcp/test_mcp_server.py` | 「OK」 10개 |
-| A-2 빈 기능 개발 | 개발계획.md F4 · F5 를 만들게 요청 | `app/app.js` · `server.py` |
-| A-3 E2E 테스트 | 완료 기준을 브라우저 테스트로 · 실패하면 원인부터 | `tests/e2e/*.spec.js` |
-| A-4 테스트 Skill | 「테스트 돌리는 절차를 Skill 로」 · 하지 말 것 (기대 결과 바꾸기) | `.claude/skills/e2e-test/` |
-| A-5 자동 실행 Hook | 고칠 때마다 E2E · 실패하면 Claude 에게 돌려줌 | `.claude/settings.json` · `hooks/` |
-| A-6 검토 Agent | 고치지 않고 개발계획과 대조만 | `.claude/agents/code-reviewer.md` |
+| 3 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
+| 4 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
+| 5 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
+| 6 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
+| 7 · 빈 기능 · E2E | F4 · F5 개발 → 완료 기준을 E2E 로 → 테스트 Skill → 고칠 때마다 E2E Hook | `tests/e2e/` · `skills/e2e-test/` · `hooks/run_e2e.py` |
 
-## 실습 B · 업무에 쓰기 (6 ~ 8장)
-
-| 실습 | 반복 · 보호 · 검토 | 생기는 것 |
-|---|---|---|
-| 회의록 → 할 일 | 반복 → Skill · 확인 뒤 add_task | `skills/meeting-to-tasks/` |
-| 회의록 원본 보호 | 중요한 것 → Hook · update_meeting 거부 · 삭제는 확인 | `hooks/guard.py` |
-| 등록 결과 대조 | 검토 → Agent · 원본과 할 일 대조 | `agents/notes-checker.md` |
-| 주간 보고 · 회의 준비 | 반복 → Skill · 채널 속 숨은 지시 · 전화번호 함정 | `skills/weekly-report/` · `skills/meeting-prep/` |
+더 해 볼 것 (solution 에 있음) — `weekly-report` · `meeting-prep` Skill, `notes-checker` · `code-reviewer` Agent
 
 ## 일부러 심은 함정
 
