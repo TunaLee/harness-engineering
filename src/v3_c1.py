@@ -74,6 +74,7 @@ def slides():
         pick("채팅 → 에이전트 → 하네스", T),
         light("AI 활용 방식의 변화", pbgu.shift(), T),
         light("LLM", ptu.llm(), T),
+        light("도구가 필요한 이유", ptu.token_pick() + note("역할", "무엇을 부를지는 LLM · 실행은 도구"), T),
         # 프롬프트 — 배경(같은 업무 · 다른 질문) → 개념(네 부분) → 한계
         light("같은 업무 · 다른 질문", bg1.ask_diff()
               + note("2022.11 ChatGPT 이후", "질문 문장에 따라 답이 달라짐"), T),
@@ -89,8 +90,7 @@ def slides():
             ("책상 밖 서류", "모름", "보여 주지 않으면 추측")], "책상", "컨텍스트")), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
         light("컨텍스트만의 한계", pbgu.ctx_limit(), T),
-        # 컨텍스트로도 안 되는 이유 → 실행은 도구 → 에이전트
-        light("도구가 필요한 이유", ptu.token_pick() + note("역할", "무엇을 부를지는 LLM · 실행은 도구"), T),
+        # 컨텍스트로도 안 되는 이유 → 에이전트 (도구는 LLM 바로 뒤)
         light("채팅과 에이전트", anim.chat_vs_agent(), T),
         light("신입 인턴 비유", phmap("office_worker.webp", "지시를 받아 일하는 신입", "사진 · Bill Branson (NCI) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Young_woman_working.jpg", viz2.maprows([
             ("팀장의 지시", "사용자 요청", ""), ("다음 할 일을 정함", "모델 판단", ""),
