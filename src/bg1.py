@@ -971,3 +971,49 @@ CSS += """
   .b1alb{margin-top:14px; background:#F28C28; color:#fff; font-size:17px; font-weight:800; text-align:center; border-radius:24px; padding:11px; opacity:0; animation:b1in .35s var(--d) forwards;}
   @media print{.b1lf .r,.b1lf p,.b1gg .g i,.b1gg b,.b1alb{opacity:1; animation:none}}
 """
+
+
+def orchestra():
+    """멀티에이전트 오케스트레이션 — 왼쪽 메인 에이전트 터미널: Task 셋을 한꺼번에 보내고 줄마다 「실행 중 → 완료」로 바뀜 → 검토 Agent → 결과.
+    오른쪽 에이전트별 컨텍스트 계기판이 같은 때 차오름(조사 셋은 동시에 · 메인은 요약만 · 검토는 원본 + 결과만).
+    도구 횟수 · 토큰 수는 예 (화면 제목 줄에 표시)."""
+    sp = _sp()
+    def task(t0, t1, name, done):
+        return (f'<div class="l tool b1ot"><span class="run" style="animation:b1in .15s {sp(t0)} forwards, b1out .1s {sp(t1)} forwards">'
+                f'● Task({name}) · 실행 중…</span><span class="ok" style="animation:b1in .2s {sp(t1)} forwards">● Task({name}) ⎿ {done}</span></div>')
+    body = ('<div class="rq">&gt; 11/3 · 11/5 · 11/10 회의록 정리하고 검토까지 해 줘</div>'
+            f'<div class="l dot" style="animation-delay:{sp(.2)}">● 회의록 3개를 Sub Agent 셋에 나눠 맡김</div>'
+            + task(.5, 1.6, "11/3 회의록 정리", "완료 · 도구 4번 · 9.8k") + task(.5, 1.9, "11/5 회의록 정리", "완료 · 도구 3번 · 8.1k")
+            + task(.5, 2.1, "11/10 회의록 정리", "완료 · 도구 4번 · 9.2k")
+            + f'<div class="l dot" style="animation-delay:{sp(2.3)}">● 요약 3개를 합쳐 할 일 표 작성</div>'
+            + task(2.6, 3.3, "검토 · notes-checker", "통과 · 원본과 대조 7건")
+            + f'<div class="l done" style="animation-delay:{sp(3.5)}">✓ 할 일 7개 · 기한 미정 2 · 검토 통과</div>')
+    term = (f'<div class="b1tm b1or"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 메인 에이전트 · 예</span></div>'
+            f'<div class="tx">{body}</div></div>')
+    def gauge(name, h, t0, t1, col):
+        return (f'<div class="gg"><div class="g"><i style="background:{col}; --h:{h}%; animation:b1fill {sp(t1 - t0)} {sp(t0)} ease-out forwards"></i></div>'
+                f'<b>{name}</b></div>')
+    gs = (gauge("메인", 22, 2.1, 2.6, "#1F3A5F") + gauge("조사 1", 58, .5, 1.6, "#4A86E8") + gauge("조사 2", 50, .5, 1.9, "#4A86E8")
+          + gauge("조사 3", 55, .5, 2.1, "#4A86E8") + gauge("검토", 40, 2.6, 3.3, "#F28C28"))
+    side = (f'<div class="b1og"><small>에이전트마다 따로 가진 컨텍스트</small><div class="gs">{gs}</div>'
+            f'<p style="animation-delay:{sp(3.6)}">메인은 요약만 받음 · 조사 셋은 동시에 · 검토는 다른 머리</p></div>')
+    return f'<div class="b1oc">{term}{side}</div>'
+
+
+CSS += """
+  /* 1장 · 멀티에이전트 오케스트레이션 (b1oc) */
+  .b1oc{display:grid; grid-template-columns:1fr 380px; gap:24px; align-items:stretch; margin-top:4px;}
+  .b1or .tx{font-size:15px; line-height:2; min-height:330px;}
+  .b1ot{position:relative; height:30px; opacity:1 !important; animation:none !important;}
+  .b1ot span{position:absolute; left:0; top:0; opacity:0;} .b1ot .run{color:#A9A49A;} .b1ot .ok{color:#8FD19E;}
+  .b1og{border:1px solid #E2E5EA; border-radius:14px; background:#fff; padding:16px; display:flex; flex-direction:column; gap:12px;}
+  .b1og small{font-size:14px; font-weight:800; color:#5A6B80;}
+  .b1og .gs{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; flex:1;}
+  .b1og .gg{display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .b1og .g{position:relative; width:46px; flex:1; min-height:210px; border:2px solid #16233A; border-radius:10px; background:#F4F6F9; overflow:hidden;}
+  .b1og .g i{position:absolute; left:0; right:0; bottom:0; height:0;}
+  @keyframes b1fill{to{height:var(--h)}}
+  .b1og .gg b{font-size:13.5px; color:#16233A;}
+  .b1og p{margin:0; font-size:14.5px; font-weight:700; color:#16233A; line-height:1.5; opacity:0; animation:b1in .3s forwards;}
+  @media print{.b1ot .ok,.b1og p{opacity:1; animation:none} .b1og .g i{height:var(--h); animation:none}}
+"""
