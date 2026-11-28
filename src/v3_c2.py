@@ -53,6 +53,36 @@ M1110 = """# 주간 회의 (11/10 월)
   11/12 수정 배포 예정."""
 
 
+
+def split_grid():
+    """업무 쪼개기 예 — 세 업무를 입력 → 판단 → 처리 → 산출물 네 칸으로. 줄마다 차례로 켜지고 판단 칸만 주황.
+    회의록은 labs/meeting_agent · 설비 · LOT 는 posco-dx labs/samples (equipment · battery)."""
+    rows = [("회의록 정리", ["회의록 3개", "기한이 있나", "담당 · 기한 뽑기", "할 일 표"]),
+            ("설비 점검 보고", ["진동 측정값", "7.1 초과 · 이틀 연속", "경고 · 정비 요청", "주간 점검 보고"]),
+            ("LOT 판정 재확인", ["LOT 품질 · 기준표", "기준 범위 안인가", "이탈 표시", "확인 필요 목록"])]
+    head = "".join(f"<b>{h}</b>" for h in ["", "입력", "판단", "처리", "산출물"])
+    body = ""
+    for i, (name, cells) in enumerate(rows):
+        d = .4 + i * 1.0
+        body += f'<em style="--d:{d}s">{name}</em>' + "".join(
+            f'<span class="{"j" if k == 1 else ""}" style="--d:{d + .15 * (k + 1):.2f}s">{c}</span>' for k, c in enumerate(cells))
+    return f'<div class="v32g"><div class="hd">{head}</div><div class="bd">{body}</div></div>'
+
+
+CSS = """
+  /* 3-2 · 업무 쪼개기 예 (v32g) */
+  .v32g{display:flex; flex-direction:column; gap:12px; margin-top:18px;}
+  .v32g .hd,.v32g .bd{display:grid; grid-template-columns:200px repeat(4,1fr); gap:12px 14px;}
+  .v32g .hd b{font-size:19px; color:#5A6B80; text-align:center;} .v32g .hd b:nth-child(3){color:#E07A12;}
+  .v32g .bd em{font-style:normal; font-size:21px; font-weight:800; color:#16233A; display:flex; align-items:center; opacity:0; animation:v32in .4s var(--d) forwards;}
+  .v32g .bd span{position:relative; font-size:20px; font-weight:700; color:#16233A; background:#fff; border:2px solid #D9DDE3; border-radius:14px;
+    padding:20px 10px; text-align:center; opacity:0; animation:v32in .4s var(--d) forwards;}
+  .v32g .bd span.j{border-color:#F28C28; background:#FFF3E6; color:#B85A00;}
+  .v32g .bd span:not(:nth-child(5n)):after{content:"→"; position:absolute; right:-14px; top:50%; transform:translateY(-50%); color:#9AA5B1; font-weight:900;}
+  @keyframes v32in{to{opacity:1}}
+  @media print{.v32g .bd em,.v32g .bd span{opacity:1; animation:none}}
+"""
+
 def slides():
     return [divider("02", "업무 분석 · 에이전트 설계", "")] + [
         # ── 어떤 업무를 맡기나
@@ -63,6 +93,7 @@ def slides():
             ("정리 · 작성", "회의록 → 할 일 · 공지 초안"), ("취합", "팀원 일정 · 자료 모으기")], 3)
             + note("공통", "자주 반복 · 기준을 글로 쓸 수 있음 · 결과를 확인할 수 있음"), T),
         # ── 업무 쪼개기
+        light("업무 쪼개기 예", split_grid() + note("판단 칸", "기준은 사람이 정함 · 기한이 없으면? · 몇부터 경고? · 판정 변경은 누가?"), T),
         light("업무 쪼개기 틀", flow([("입력", "무엇을 읽나"), ("판단", "판단 기준"), ("처리", "무엇을 만들나"), ("산출물", "어디에 · 어떤 형식")], hl=1)
               + viz2.tiles([("입력", "파일 · 페이지 · 메일"), ("판단", "사내 규칙 · 예외 처리"), ("처리", "정리 · 계산 · 작성"), ("산출물", "표 · 초안 · 보고서")], 4), T),
         _split("회의록 정리 쪼개기", [("입력", "원본/ 회의록 3개"), ("판단", "할 일인가 · 기한이 있나"), ("처리", "담당 · 기한 · 근거 뽑기"), ("산출물", "할 일 표 · out/")],
