@@ -906,3 +906,68 @@ CSS += """
   .b1hb td.ng u{color:#C0392B;} .b1hb td.ok u{color:#1E7B45;}
   @media print{.b1hb td u{opacity:1; animation:none}}
 """
+
+
+def lost_middle_fig():
+    """Lost in the Middle — 논문 Figure 1(CC BY 4.0) + 오른쪽 읽는 법 세 줄. 숫자: 그림에서 읽은 값(약) · 56.1% 는 본문 수치."""
+    rows = [("맨 앞에 정답", "약 76%", "ok"), ("가운데(10번째)에 정답", "약 54%", "ng"), ("맨 끝에 정답", "약 63%", "ok"),
+            ("자료 없이 답할 때 (빨간 점선)", "56.1%", "mu")]
+    r = "".join(f'<div class="r {c}" style="--d:{.4 + .35 * i:.2f}s"><span>{a}</span><b>{b}</b></div>' for i, (a, b, c) in enumerate(rows))
+    return ('<div class="b1lf"><figure><img src="img/lost_in_middle_fig1.webp" alt="Lost in the Middle Figure 1 · 정답 문서 위치별 정확도"/>'
+            '<figcaption>문서 20개(약 4천 토큰) 중 정답 문서의 위치 → 정확도 · GPT-3.5-Turbo</figcaption></figure>'
+            f'<div class="rt"><h4>정답 문서 위치별 정확도</h4>{r}'
+            '<p style="--d:2.0s">가운데에 두면 자료를 안 준 것보다 못함 · 중요한 것은 앞이나 끝에</p></div></div>')
+
+
+def agent_limit2():
+    """에이전트만의 한계 — Claude Code 터미널이 긴 작업을 이어 가는 동안 오른쪽 컨텍스트 사용량이 차오르고(제자리 단계),
+    한도 근처 자동 요약에서 「원본은 고치지 마」가 빠짐 → 원본 수정 · 지어낸 기한 · 대조 없는 완료. 사람이 본 줄은 첫 줄 · 마지막 줄뿐.
+    사고 예는 labs/meeting_agent 원본의 실제 함정(휴대촌 오타 · 보안팀 미팅 기한 없음)."""
+    sp = _sp()
+    lines = [(.3, "tool", "● Read 2026-11-03_주간회의.md", ""), (.55, "tool", "● Read 2026-11-05_프로모션회의.md", ""),
+             (.8, "tool", "● Read 2026-11-10_주간회의.md", ""), (1.05, "dot", "● 세 회의록 할 일 표 작성", ""),
+             (1.3, "sys", "  컨텍스트 거의 참 · 앞 대화를 자동 요약", "과부하"),
+             (1.6, "tool", "● Grep 휴대촌 → 오타 발견", ""), (1.85, "bad", "● Edit 원본/2026-11-03_주간회의.md", "원본을 고침"),
+             (2.1, "bad", "● 보안팀 미팅 기한 11/17 로 적음", "지어낸 기한"), (2.35, "tool", "● Write out/정리.md", ""),
+             (2.6, "seen", "✓ 다 했어. 할 일 5개 정리 완료", "대조 없이 완료")]
+    body = '<div class="rq seen">&gt; 11/3 · 11/5 · 11/10 회의록 다 정리해 줘</div>'
+    for t, kind, txt, tag in lines:
+        tg = f'<u>{tag}</u>' if tag else ""
+        body += f'<div class="l {kind}" style="animation-delay:{sp(t)}">{txt}{tg}</div>'
+    term = f'<div class="b1tm b1al2"><div class="tb"><s></s><s></s><s></s><span>Claude Code · meeting_agent</span></div><div class="tx">{body}</div></div>'
+    lv = "".join(f'<i style="height:{h}%; animation:b1in .2s {sp(t)} forwards, b1out .2s {sp(1.75)} forwards"></i>' for h, t in ((18, .3), (34, .55), (52, .8), (68, 1.05)))
+    lv += f'<i style="height:94%; animation:b1in .2s {sp(1.3)} forwards, b1out .2s {sp(1.75)} forwards"></i>'   # 한도 근처
+    lv += f'<i style="height:56%; animation-delay:{sp(1.75)}"></i>'                                            # 요약 뒤
+    gauge = (f'<div class="b1gg"><small>컨텍스트 사용량</small><div class="g">{lv}<em>한도</em></div>'
+             f'<b style="animation-delay:{sp(1.3)}">자동 요약<br/>앞 지시가 빠짐</b></div>')
+    eye = '<div class="b1ey"><span>사람이 본 줄</span><b>첫 줄 · 마지막 줄</b></div>'
+    return (f'<div class="b1al"><div class="lft">{term}</div><div class="rgt">{gauge}{eye}</div></div>'
+            f'<div class="b1alb" style="--d:3.0s">모델 밖에서 규칙 · 막기 · 확인을 설계 = 하네스 엔지니어링</div>')
+
+
+CSS += """
+  /* 1장 · Lost in the Middle (b1lf) */
+  .b1lf{display:grid; grid-template-columns:470px 1fr; gap:34px; align-items:center;}
+  .b1lf figure{margin:0; border:1px solid #E2E5EA; border-radius:14px; background:#fff; padding:12px;}
+  .b1lf img{width:100%; display:block;} .b1lf figcaption{font-size:13px; color:#5A6B80; margin-top:6px;}
+  .b1lf h4{margin:0 0 12px; font-size:20px; color:#16233A;}
+  .b1lf .r{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-radius:12px; margin-bottom:8px; font-size:17px; font-weight:700; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1lf .r b{font-size:24px;} .b1lf .r.ok{background:#E6F4EC; color:#1E7B45;} .b1lf .r.ng{background:#FDECEA; color:#C0392B;} .b1lf .r.mu{background:#F4F6F9; color:#5A6B80;}
+  .b1lf p{margin:14px 0 0; font-size:17px; font-weight:800; color:#C0392B; opacity:0; animation:b1in .3s var(--d) forwards;}
+  /* 1장 · 에이전트만의 한계 (b1al) */
+  .b1al{display:grid; grid-template-columns:1fr 230px; gap:22px; align-items:stretch;}
+  .b1al2 .tx{font-size:14.5px; line-height:1.75; min-height:0;}
+  .b1al2 .l.sys{color:#7FB2F0;} .b1al2 .l.bad{color:#FF8A80;} .b1al2 .l.seen,.b1al2 .rq.seen{outline:2px solid #4A86E8; outline-offset:2px; border-radius:4px;}
+  .b1al2 .l u{background:#F28C28;} .b1al2 .l.bad u,.b1al2 .l.seen u{background:#FF8A80;} .b1al2 .l.sys u{background:#7FB2F0;}
+  .b1gg{display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .b1gg small{font-size:14px; font-weight:800; color:#5A6B80;}
+  .b1gg .g{position:relative; width:90px; height:230px; border:2px solid #16233A; border-radius:12px; background:#F4F6F9; overflow:hidden;}
+  .b1gg .g i{position:absolute; left:0; right:0; bottom:0; background:#1F3A5F; opacity:0; animation:b1in .2s forwards;}
+  .b1gg .g i:nth-child(5){background:#C0392B;} .b1gg .g i:nth-child(6){background:#7FB2F0;}
+  .b1gg .g em{position:absolute; left:0; right:0; top:8px; border-top:3px dashed #C0392B; font-style:normal; font-size:11px; font-weight:800; color:#C0392B; text-align:center;}
+  .b1gg b{font-size:14px; color:#C0392B; text-align:center; line-height:1.4; opacity:0; animation:b1in .3s forwards;}
+  .b1ey{margin-top:18px; border:2px solid #4A86E8; border-radius:12px; padding:10px; text-align:center;}
+  .b1ey span{display:block; font-size:13px; font-weight:800; color:#2F5FB3;} .b1ey b{font-size:16px; color:#16233A;}
+  .b1alb{margin-top:14px; background:#F28C28; color:#fff; font-size:17px; font-weight:800; text-align:center; border-radius:24px; padding:11px; opacity:0; animation:b1in .35s var(--d) forwards;}
+  @media print{.b1lf .r,.b1lf p,.b1gg .g i,.b1gg b,.b1alb{opacity:1; animation:none}}
+"""
