@@ -61,7 +61,7 @@ AGENDA = [("1장", "하네스 엔지니어링", "모델을 감싸는 환경"), (
           ("3장", "MCP 연결", "협업 툴 DB 보기 · 테스트"), ("4장", "Skill", "반복 업무 · 절차 고정"),
           ("5장", "통제 · Hook", "DB 쓰기 막기"), ("6장", "Sub Agent · 검증", "동시에 여러 일"),
           ("7장", "빈 기능 · E2E 테스트", "고칠 때마다 자동 확인"), ("8장", "업무 분석 · 내 업무 하네스", "입력 → 판단 → 처리 → 산출물"),
-          ("9장", "운영하며 키우기", "수정 요청 → 하네스")]
+          ("9장", "오픈소스 하네스", "남이 만든 하네스 · 플러그인"), ("10장", "하네스 키우기", "피드백 → 하네스 한 줄")]
 v3kit.AGENDA[:] = AGENDA
 OLD = {"2": "8", "3": "3", "4": "2", "5": "4", "6": "5", "7": "6", "8": "9"}           # 옛 장 → 새 장
 LABS = {"2": "8"}                                                                     # 옛 실습 번호 → 새 번호 (설계서만 남음)
@@ -79,7 +79,9 @@ OUTLINE = [
      "기자와 데스크 비유", "검증 루프", "검증 기준"],
     ["[실습 7] 빈 기능 개발 · E2E 테스트", "빈 기능 · F4 · F5", "E2E 테스트", "고칠 때마다 E2E · Hook", "완성된 .claude 폴더"],
     "2",                                                                             # 8장 = 옛 2장(업무 분석 · 설계서) 그대로
-    "8",                                                                             # 9장 = 옛 8장(운영) 그대로
+    ["개발팀의 방식 = 개발 하네스", "플러그인 · 하네스 묶음", "많이 쓰는 공개 하네스", "Superpowers 설치와 Skill", "gstack 설치와 명령",
+     "설치 전 점검 항목"],
+    ["수정 요청 반영 루프", "수정 요청별 반영 위치", "하네스 운영", "마무리"],
 ]
 
 
@@ -108,10 +110,16 @@ def slides():
                 continue
             pool[t] = (x, origin)
             order[origin].append(t)
+    import bg1
+    import pbgu
     import v3_dev
+    from deck import light
     pool["프로젝트 폴더 구조 · .claude/"] = (v3_dev.folder_slide(), "dev")
-    for t in PICKS:
-        pool.setdefault(t, (pick(t, ""), "pick"))
+    pool["플러그인 · 하네스 묶음"] = (light("플러그인 · 하네스 묶음", pbgu.plugin_pack(), ""), "dev")
+    pool["마무리"] = (light("마무리", bg1.closing(), ""), "dev")
+    for t in PICKS + [t for o in OUTLINE if isinstance(o, list) for t in o]:   # 목록에 있는데 장 모듈에 없으면 posco-dx 장에서
+        if t not in pool:
+            pool[t] = (pick(t, ""), "pick")
     outline = [order["1"] if o is None else (order[o] if isinstance(o, str) else o) for o in OUTLINE]
     out = [cover(), agenda()]
     for n, ((_, title, _sub), titles) in enumerate(zip(AGENDA, outline), 1):

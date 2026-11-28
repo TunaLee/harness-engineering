@@ -158,3 +158,22 @@ def ctx_limit():
     return d.svg(1160, 430, s)
 
 
+def plugin_pack():
+    """마켓플레이스의 플러그인 하나 = Skill · Agent · Hook · MCP 서버 묶음 → /plugin install 한 번 → 내 Claude Code 에 그대로. 10초."""
+    d = _D("hbp", 10)
+    pc = lambda t: t / 10 * 100  # noqa: E731
+    chips = [("skills/", "Skill · 절차"), ("agents/", "Sub Agent · 역할"), ("hooks/", "Hook · 자동 검사"), (".mcp.json", "MCP 서버 · 외부 연결")]
+    s = (f'<g {d.show(pc(.2))}><rect x="30" y="30" width="380" height="340" rx="16" fill="#FFF8F1" stroke="{O}" stroke-width="2.5"/>'
+         + _t(56, 64, "플러그인", "tt", "start", 'style="font-size:22px"') + _t(56, 94, "하네스 묶음 · 마켓플레이스에서 받음", "ts", "start") + "</g>")
+    s += (f'<g {d.show(pc(.2))}><rect x="660" y="30" width="470" height="340" rx="16" fill="{W}" stroke="{K}" stroke-width="2.5"/>'
+          + _t(686, 64, "내 Claude Code", "tt", "start", 'style="font-size:22px"') + _t(686, 94, "~/.claude/plugins/", "tm", "start") + "</g>")
+    for i, (a, b) in enumerate(chips):
+        y = 118 + i * 60
+        for x0, w, t in [(56, 330, .6 + i * .6), (686, 420, 4.6 + i * .5)]:
+            s += (f'<g {d.show(pc(t))}><rect x="{x0}" y="{y}" width="{w}" height="46" rx="10" fill="{W}" stroke="{K}" stroke-width="2"/>'
+                  + _t(x0 + 16, y + 23, a, "tm", "start", 'style="font-size:15px"') + _t(x0 + w - 16, y + 23, b, "ts", "end", 'style="font-size:14.5px"') + "</g>")
+    s += (f'<g {d.show(pc(3.6))}><path d="M424 200 H640" stroke="{O}" stroke-width="4" marker-end="url(#{d.id("o")})"/>'
+          + _t(532, 178, "/plugin install", "tm", extra=f'style="font-size:15px;fill:#EF6C00"') + _t(532, 224, "한 번에 설치", "ts") + "</g>")
+    s += (f'<g {d.show(pc(7.4))}><rect x="300" y="388" width="560" height="38" rx="19" fill="{N}"/>'
+          + _t(580, 407, "「/플러그인:Skill」 로 호출 · 예 /commit-commands:commit", "tw", extra='style="font-size:14.5px"') + "</g>")
+    return d.svg(1160, 432, s)

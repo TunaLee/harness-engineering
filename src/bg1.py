@@ -1031,3 +1031,33 @@ def orchestra_term(tasks, req, tail=(), head="Claude Code · 메인 에이전트
         body += f'<div class="l {kind}" style="animation-delay:{sp(t)}">{txt}</div>'
     return (f'<div class="b1tm b1or"><div class="tb"><s></s><s></s><s></s><span>{head}</span></div>'
             f'<div class="tx">{body}</div></div>')
+
+
+def closing():
+    """마무리 — 한 번에 잘 만들 수도 있지만 결국 피드백으로 키운다. 아래 고리 셋 + 주마다 줄어드는 수정 요청 막대(모양만 · 숫자 없음)."""
+    steps = [("결과를 본다", "할 일 표 · 화면 · 테스트"), ("고칠 것을 말한다", "「기한 지어내지 마」"), ("하네스에 한 줄", "CLAUDE.md · Skill · Hook · Agent")]
+    st = "".join(f'<div class="s" style="--d:{.9 + .3 * i:.1f}s"><b>{a}</b><span>{b}</span></div>' + ('<i style="--d:{:.1f}s">→</i>'.format(1.05 + .3 * i) if i < 2 else "")
+                 for i, (a, b) in enumerate(steps))
+    bars = "".join(f'<u style="--h:{h}%; --d:{1.9 + .12 * k:.2f}s"></u>' for k, h in enumerate((92, 74, 60, 44, 32, 22, 16)))
+    return ('<div class="b1end"><p class="a" style="--d:.2s">하네스는 한 번에 잘 만들어질 수도 있다</p>'
+            '<p class="b" style="--d:.5s">그래도 결국 피드백으로 계속 키운다</p>'
+            f'<div class="loop">{st}<em style="--d:1.7s">↺ 다음 실행</em></div>'
+            f'<div class="gr"><div class="bars">{bars}</div><small>주마다 사람이 하는 수정 요청 · 하네스가 늘수록 줄어듦</small></div></div>')
+
+
+CSS += """
+  /* 마무리 (b1end) */
+  .b1end{display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:6px;}
+  .b1end p{margin:0; text-align:center; opacity:0; animation:b1in .4s var(--d) forwards;}
+  .b1end .a{font-size:24px; font-weight:700; color:#8A94A3;} .b1end .b{font-size:40px; font-weight:900; color:#E07A12;}
+  .b1end .loop{display:flex; align-items:center; gap:12px; margin-top:16px;}
+  .b1end .s{background:#fff; border:2px solid #1F3A5F; border-radius:14px; padding:12px 20px; text-align:center; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1end .s b{display:block; font-size:19px; color:#16233A;} .b1end .s span{font-size:14px; color:#5A6B80;}
+  .b1end .loop i{font-style:normal; font-size:24px; font-weight:900; color:#F28C28; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1end .loop em{font-style:normal; font-size:16px; font-weight:800; color:#1E7B45; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1end .gr{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:10px;}
+  .b1end .bars{display:flex; align-items:flex-end; gap:10px; height:90px;}
+  .b1end .bars u{width:34px; height:var(--h); background:#C0392B; opacity:0; border-radius:5px 5px 0 0; animation:b1in .3s var(--d) forwards;}
+  .b1end .gr small{font-size:14px; font-weight:700; color:#5A6B80;}
+  @media print{.b1end p,.b1end .s,.b1end .loop i,.b1end .loop em,.b1end .bars u{opacity:1; animation:none}}
+"""

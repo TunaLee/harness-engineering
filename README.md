@@ -18,7 +18,8 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 6 | Sub Agent · 검증 | 6 · 회의록 셋을 동시에 → Sub Agent |
 | 7 | 빈 기능 · E2E 테스트 | 7 · F4 · F5 개발 → E2E → 테스트 Skill → 자동 E2E Hook |
 | 8 | 업무 분석 · 내 업무 하네스 | 8 · 설계서 (`meeting_agent`) · 내 업무 Skill (`my_skill`) |
-| 9 | 운영하며 키우기 | |
+| 9 | 오픈소스 하네스 — 개발 하네스 · 플러그인 · Superpowers · gstack · 설치 전 점검 | |
+| 10 | 하네스 키우기 — 수정 요청 → 하네스 한 줄 · 마무리 | |
 
 ## 실습 (`labs/`)
 
