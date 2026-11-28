@@ -1,4 +1,4 @@
-"""3-4 CLAUDE.md (5분).
+"""4장 CLAUDE.md (5분).
 
 배경(긴 작업) → 비유(책상) → 애니메이션(컨텍스트) → CLAUDE.md 정의 · 범위 · 예 · 쓰는 법 → 실습.
 사실 출처: code.claude.com/docs/en/memory · code.claude.com/docs/en/context-window
@@ -9,7 +9,7 @@ from deck import ba, divider, flow, light
 from hx import code, esc, note
 from v3kit import phmap, SOL, brief
 
-T = "3-4"
+T = "4장"
 
 
 def slides():
@@ -21,10 +21,6 @@ def slides():
             ("파일을 많이 읽으면", "금방 차고 느려짐")], 3)
               + flow([("대화 시작", "규칙을 말로 설명"), ("회의록 3개 읽기", "파일 내용이 쌓임"), ("정리 · 수정 반복", "대화가 길어짐"),
                       ("한도 근처", "자동 요약"), ("말로 한 규칙", "요약에 섞여 줄어듦")], hl=4), T),
-        light("책상 비유", phmap("office_desk.webp", "사무실 책상", "사진 · Abbie Rowe (NARA) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Photograph_of_a_desk_in_a_White_House_office_-_NARA_-_199463.jpg", viz2.maprows([
-            ("책상 크기", "컨텍스트 한도", "한 번에 읽는 양"), ("늘 펴 둔 메모", "시스템 프롬프트 · CLAUDE.md", "입력 전부터"),
-            ("서랍 속 책 목록", "MCP 도구 이름 · Skill 설명", "이름 · 설명만"), ("꺼내 펼친 자료", "읽은 파일 · 도구 결과", "가장 많이 차지"),
-            ("책상이 차면 메모 한 장으로 정리", "자동 요약", "한도 근처에서")], "책상", "컨텍스트")), T),
         light("컨텍스트의 구성", anim.context_fill()
               + note("참고", "Claude Code 문서 「Explore the context window」 · NetworkChuck 「Why LLMs get dumb」 · IBM Technology 「What is a Context Window?」"), T),
         # ── CLAUDE.md
@@ -68,7 +64,7 @@ def slides():
            "지켰는지 확인할 수 있게 · 공식 문서 권장"),
         light("포함 · 제외 항목", viz2.fit(
             [("폴더 규칙", "원본/ 읽기만 · 결과 out/"), ("판단 기준", "기한 없으면 「기한 미정」"), ("금지", "외부 전달 · 개인정보")],
-            [("여러 단계 절차", "Skill (3-5)"), ("한 번만 쓰는 지시", "그 대화의 요청"), ("반드시 막을 동작", "Hook (3-6)")],
+            [("여러 단계 절차", "Skill (5장)"), ("한 번만 쓰는 지시", "그 대화의 요청"), ("반드시 막을 동작", "Hook (6장)")],
             gt="CLAUDE.md 포함 항목", bt="다른 위치")
               + note("길이", "공식 권장 200줄 이내 · 길수록 컨텍스트를 차지하고 덜 지킴"), T),
         light("생성 · 확인 명령", viz2.tiles([
@@ -77,7 +73,7 @@ def slides():
                       ("새 대화", "규칙이 올라간 채 시작"), ("/context all", "올라갔는지 확인")], hl=2)
               + note("초안 다음", "Claude가 모르는 규칙은 사람이 덧붙임"), T),
         # ── 실습
-        brief(T, T,
+        brief("4", T,
               ["넣을 규칙 3줄을 메모에 직접 쓰기", "CLAUDE.md 만들기 요청 쓰기", "새 대화에서 11/3 회의록 정리 요청", "결과 위치 · 표시 확인"],
               [("목표", "새 대화마다 같은 규칙으로 시작"), ("입력", "내가 쓴 규칙 3줄"), ("산출물", "폴더 맨 위 CLAUDE.md · 짧게"), ("하지 말 것", "절차 넣기 · 내가 안 쓴 규칙 추가")],
               ["CLAUDE.md", "원본/ 읽기만", "out/", "기한 미정"],

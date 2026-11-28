@@ -1,4 +1,4 @@
-"""3-7 검증 루프 (25분) — 배경 → 비유 → 루프 애니메이션 → 검증 기준 → Sub Agent 검토자 → 실습.
+"""7장 검증 루프 (25분) — 배경 → 비유 → 루프 애니메이션 → 검증 기준 → Sub Agent 검토자 → 실습.
 
 레퍼런스
 - Claude Code 「Best practices」 · Give Claude a check to run — https://code.claude.com/docs/en/best-practices
@@ -12,7 +12,7 @@ from deck import divider, flow, lab, light
 from hx import code, esc, table
 from v3kit import phmap, F, brief, note
 
-T = "3-7"
+T = "7장"
 BP = "Claude Code 문서 「Best practices」 · Give Claude a check to run"
 SA = "Claude Code 문서 「Subagents」"
 
@@ -200,10 +200,10 @@ def slides():
                   "찾은 것마다 정리 파일 줄 · 원본 근거 한 줄. 없으면 「검토 통과」  ← 근거와 함께"))
               + note("공식 문서", "문제를 찾으라고 하면 무엇이든 찾음 · 볼 범위를 정해 두기"), T),
         # 실습
-        lab("3-7", "검토 Agent 분리", T, "정리하는 Agent와 검토하는 Agent를 나눠 원본과 대조",
+        lab("7", "검토 Agent 분리", T, "정리하는 Agent와 검토하는 Agent를 나눠 원본과 대조",
             ["검토 기준 3개 정하기", "검토 Sub Agent 요청", "정리 + 검토 요청", "검토 결과 반영"],
             ["<code>.claude/agents/notes-checker.md</code>", "검토가 잡은 것"], files=F, mine="내 업무 결과를 확인할 기준 하나"),
-        brief("3-7", T,
+        brief("7", T,
               ["검토 기준 3개를 내가 정하기", "Sub Agent 요청 쓰기", "11/5 · 11/10 정리 + 검토 요청", "검토가 잡은 것 반영"],
               [("역할", "검토만 · 고치지 않음"), ("입력", "원본 회의록 + 정리 결과"), ("검토 기준", "내가 정한 3개"), ("돌려줄 것", "문제 줄 · 원문 근거")],
               ["Sub Agent", "읽기 도구만", "원본 대조", "notes-checker"],

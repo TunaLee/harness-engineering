@@ -1,6 +1,6 @@
-"""vibe3 3-8 마무리 · 운영하며 키우기 (10분).
+"""vibe3 8장 마무리 · 운영하며 키우기 (10분).
 
-앞 차시(3-3 ~ 3-7)가 만든 파일을 모아 완성 에이전트로 보여 주고, 정리 결과를 슬랙 초안으로 공유(발송은 사람)한 뒤,
+앞 차시(3장 ~ 7장)가 만든 파일을 모아 완성 에이전트로 보여 주고, 정리 결과를 슬랙 초안으로 공유(발송은 사람)한 뒤,
 결과 → 사람의 수정 요청 → 하네스 반영 루프로 닫는다.
 파일 내용은 labs/meeting_agent/solution 에서 그대로 읽는다.
 """
@@ -11,16 +11,16 @@ from deck import divider, flow, light
 from hx import code, esc, note, table
 from v3kit import pick
 
-T = "3-8"
+T = "8장"
 
 
 def run_anim():
     """요청 한 줄이 하네스 부품을 차례로 지나는 모습. 12초 · 한 번. 접두어 fin."""
     d = _D("fin", 12)
     MO = "#FFF3E6"
-    steps = [("규칙 읽기", "원본은 읽기만", "CLAUDE.md", "3-4"), ("절차 고르기", "meeting-notes", "Skill", "3-5"),
-             ("회의록 읽기", "notion-fetch", "노션 MCP", "3-3"), ("결과 저장", "out/ · Hook 통과", "Hook", "3-6"),
-             ("검토", "원본과 대조", "검토 Agent", "3-7"), ("슬랙 공유", "초안 · 확인 후 발송", "사람 확인 · MCP", "3-6")]
+    steps = [("규칙 읽기", "원본은 읽기만", "CLAUDE.md", "4장"), ("절차 고르기", "meeting-notes", "Skill", "5장"),
+             ("회의록 읽기", "notion-fetch", "노션 MCP", "3장"), ("결과 저장", "out/ · Hook 통과", "Hook", "6장"),
+             ("검토", "원본과 대조", "검토 Agent", "7장"), ("슬랙 공유", "초안 · 확인 후 발송", "사람 확인 · MCP", "6장")]
     s = (f'<g {d.show(1)}><rect x="330" y="8" width="500" height="44" rx="22" fill="{N}"/>'
          + _t(580, 31, "「11/10 회의록 정리 · 검토 뒤 슬랙 초안 써 줘」", "tw", extra='style="font-size:16px"') + "</g>")
     xs = [8 + i * 192 for i in range(6)]
@@ -58,15 +58,15 @@ def _ba(title, ch, before, after, nlabel, ntext):
 def slides():
     t = T
     tree = ("meeting_agent/\n"
-            "├── CLAUDE.md                          공통 원칙   3-4\n"
+            "├── CLAUDE.md                          공통 원칙   4장\n"
             "├── .claude/\n"
-            "│   ├── skills/meeting-notes/SKILL.md  정리 절차   3-5\n"
-            "│   ├── settings.json · hooks/guard.py 원본 보호   3-6\n"
-            "│   └── agents/notes-checker.md        검토        3-7\n"
+            "│   ├── skills/meeting-notes/SKILL.md  정리 절차   5장\n"
+            "│   ├── settings.json · hooks/guard.py 원본 보호   6장\n"
+            "│   └── agents/notes-checker.md        검토        7장\n"
             "├── 원본/                              회의록 3개\n"
             "└── out/                               정리 결과\n"
-            "\n+ 연결: 노션 MCP                       회의록 읽기 3-3"
-            "\n+ 연결: 슬랙 MCP                      초안 공유 · 발송은 ask 3-6")
+            "\n+ 연결: 노션 MCP                       회의록 읽기 3장"
+            "\n+ 연결: 슬랙 MCP                      초안 공유 · 발송은 ask 6장")
     out_md = ("# 11/10 주간 회의 정리\n"
               "결정 2 · 할 일 2 · 기한 미정 1\n"
               "| 할 일 | 담당 | 기한 | 상태 | 근거 |\n"
@@ -81,12 +81,12 @@ def slides():
         light("완성 에이전트 구성", '<div class="ctree">' + code("meeting_agent 하네스", esc(tree)) + "</div>"
               + note("같은 모델", "모델은 그대로 · 바뀐 것은 모델을 감싼 파일과 연결"), t),
         light("파일별 역할", viz2.maprows([
-            ("CLAUDE.md", "원본은 읽기만 · 기한이 없으면 「기한 미정」", "3-4 · 지시"),
-            ("skills/meeting-notes", "결정 · 할 일 · 열린 질문 → 표 · 슬랙 초안 세 줄", "3-5 · 절차"),
-            ("settings.json · guard.py", "Edit · Write 직전 · 원본/ 이면 거부", "3-6 · 통제"),
-            ("agents/notes-checker", "원본과 대조 · 읽기 도구만 · 고치지 않음", "3-7 · 검증"),
-            ("노션 MCP", "찾기 · 읽기 도구만 · 쓰기 도구는 deny", "3-3 · 도구"),
-            ("슬랙 MCP", "초안 공유 · 보내기 도구는 매번 확인(ask)", "3-6 · 공유")], "파일", "하는 일"), t),
+            ("CLAUDE.md", "원본은 읽기만 · 기한이 없으면 「기한 미정」", "4장 · 지시"),
+            ("skills/meeting-notes", "결정 · 할 일 · 열린 질문 → 표 · 슬랙 초안 세 줄", "5장 · 절차"),
+            ("settings.json · guard.py", "Edit · Write 직전 · 원본/ 이면 거부", "6장 · 통제"),
+            ("agents/notes-checker", "원본과 대조 · 읽기 도구만 · 고치지 않음", "7장 · 검증"),
+            ("노션 MCP", "찾기 · 읽기 도구만 · 쓰기 도구는 deny", "3장 · 도구"),
+            ("슬랙 MCP", "초안 공유 · 보내기 도구는 매번 확인(ask)", "6장 · 공유")], "파일", "하는 일"), t),
         light("요청 처리 흐름", run_anim()
               + note("부품마다 한 가지", "규칙 · 절차 · 연결 · 막기 · 검토는 파일이 · 판단은 모델이 · 발송 승인은 사람이"), t),
         light("11/10 완성 에이전트 결과", code("out/2026-11-10_정리.md · 예", esc(out_md))
@@ -95,7 +95,7 @@ def slides():
                                  ("사람 확인", "읽고 고침"), ("발송", "보내기 도구 · ask")], hl=3)
               + viz2.tiles([("초안까지", "Skill · 슬랙 초안 세 줄"), ("보내기 전", "권한 ask · 확인 창"),
                             ("보내지 않음", "개인정보 · 외부 채널")], 3)
-              + note("3-6 과 같음", "발송은 되돌릴 수 없는 행동 · 에이전트는 초안 · 사람이 보냄"), t),
+              + note("6장 과 같음", "발송은 되돌릴 수 없는 행동 · 에이전트는 초안 · 사람이 보냄"), t),
         light("발송 확인 예시", '<div class="twocol"><div>' + viz2.maprows([
             ("「첫 달 무료」 법무 검토 완료", "#마케팅", "보냄"),
             ("휴대폰 인증 42% 이탈", "#마케팅", "보냄"),
@@ -125,8 +125,8 @@ def slides():
         light("하네스 변경 기록 예", code("git log --oneline -- CLAUDE.md .claude · 예", esc(
             "7d2a913 Skill: 담당자를 맨 앞 열로 (11/17 회의 수정 요청)\n"
             "4c81e0b CLAUDE.md: 금액은 원문 그대로 (11/10 회의 수정 요청)\n"
-            "2f9b6d4 Hook: 원본/ 수정 차단 (실습 3-6)\n"
-            "a03c5e7 Skill: meeting-notes 첫 버전 (실습 3-5)"))
+            "2f9b6d4 Hook: 원본/ 수정 차단 (실습 6)\n"
+            "a03c5e7 Skill: meeting-notes 첫 버전 (실습 5)"))
               + viz2.tiles([("왜 바뀌었나", "커밋 메시지에 수정 요청 출처"), ("나빠지면", "그 커밋만 되돌리기")], 2), t),
         light("업무 루프 예시", viz2.loop_cases([
             ("주간 회의록 정리", "매주 월요일 회의 뒤", "회의록 하나씩 정리 · 검토", "모든 회의록 끝", "공유 초안 확인 · 발송"),

@@ -1,4 +1,4 @@
-"""vibe3 3-3 MCP 연결 (20분).
+"""vibe3 3장 MCP 연결 (20분).
 
 배경(도구 없이 노션 회의록) → 비유(USB-C) → 구조 · 호출 순서(애니메이션) → 서비스별 MCP → 등록 · 확인 → 권한 → 실습.
 사실 출처
@@ -16,7 +16,7 @@ from deck import divider, flow, lab, light
 from hx import code, esc, note, table
 from v3kit import logo, phmap, F, brief, pick
 
-T = "3-3"
+T = "3장"
 
 
 def _perm(deny=(), ask=()):
@@ -141,18 +141,18 @@ def slides():
               + note("기준", "실습 업무에 필요 없는 쓰기 도구는 처음부터 닫기"), t),
         light("쓰기 도구 막기 예", code(".claude/settings.json", esc(_perm(
             deny=("mcp__notion__notion-update-page", "mcp__notion__notion-delete-pages", "mcp__notion__notion-create-pages"))))
-              + note("이름 규칙", "<code>mcp__서버이름__도구이름</code> · <code>mcp__notion__*</code> = 노션 도구 전부 · 판단 순서는 3-6"), t),
+              + note("이름 규칙", "<code>mcp__서버이름__도구이름</code> · <code>mcp__notion__*</code> = 노션 도구 전부 · 판단 순서는 6장"), t),
         # ── 실습 ──
-        lab("3-3", "노션 MCP 붙이기", t, "노션을 Claude Code에 붙여 회의록을 직접 읽게",
+        lab("3", "노션 MCP 붙이기", t, "노션을 Claude Code에 붙여 회의록을 직접 읽게",
             ["회의록 하나를 내 노션에 붙여 넣기", "노션 MCP 연결 · 로그인", "회의록 페이지 읽기", "쓰기 도구 막기"],
             ["답 위 노션 도구 호출", "쓰기 도구 막힘"], files=F, mine="내 업무에 붙일 도구 하나"),
-        brief("3-3", t,
+        brief("3", t,
               ["11/10 회의록을 내 노션에 붙여 넣기", "연결 요청 쓰기 → <code>/mcp</code> 로그인", "새 대화 · 읽기 요청 쓰기", "막을 도구 정해 요청"],
               [("목표", "노션의 회의록을 읽어 할 일 뽑기"), ("입력", "어느 페이지인지 · 제목 · 날짜"), ("산출물", "할 일 · 담당 · 기한"), ("하지 말 것", "노션에 쓰기 · 페이지 수정")],
               ["노션 MCP", "읽기만", "쓰기 도구 막기", "/mcp"],
               ["<code>/mcp</code> 에 notion 연결 표시", "답 위 노션 호출 표시", "쓰기 도구가 막혔는가", "페이지를 바꾸지 않았는가"],
               "회사 노션이 막혔으면 <code>labs/meeting_agent/원본/</code> 으로 계속"),
-        _ba("실습 3-3 결과 비교", t,
+        _ba("실습 3 결과 비교", t,
            "회의록 내용을 복사해 대화창에 붙여 넣음\n노션 쓰기 도구도 열려 있음",
            "「11/10 회의록 정리해 줘」 → notion-search · notion-fetch 호출\n쓰기 요청 → deny 규칙으로 거부",
            "볼 곳", "답 위 도구 호출 표시 · <code>.claude/settings.json</code> 의 deny 세 줄"),

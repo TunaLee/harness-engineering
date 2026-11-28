@@ -2,7 +2,7 @@
 """하네스 엔지니어링 강의 덱 → docs/index.html
 
 사용: python3 src/build.py
-  docs/index.html   표지 · 목차 · 차시 간지(3-1 ~ 3-8) · 본문
+  docs/index.html   표지 · 목차 · 차시 간지(1장 ~ 8장) · 본문
   docs/dl/meeting_agent.zip · my_skill.zip   실습 자료 (solution 제외)
 차시마다 모듈 하나(v3_c1 … v3_c8)가 slides() 를 돌려준다 · 공통 도구 v3kit · 묶음 vibe3.
 """

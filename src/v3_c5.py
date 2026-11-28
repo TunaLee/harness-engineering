@@ -1,4 +1,4 @@
-"""3-5 Skill 제작 (35분) — 배경 → 비유 → 구조 → 호출 → 좋은 Skill 네 요소 → 실습 → 고치기.
+"""5장 Skill 제작 (35분) — 배경 → 비유 → 구조 → 호출 → 좋은 Skill 네 요소 → 실습 → 고치기.
 
 사실 출처: code.claude.com/docs/en/skills · github.com/anthropics/skills · Anthropic 엔지니어링 블로그(매뉴얼 비유).
 예시는 labs/meeting_agent 의 원본 회의록 · solution SKILL.md 에서만 가져온다.
@@ -9,7 +9,7 @@ from deck import ba, divider, flow, lab, light
 from hx import code, esc, note
 from v3kit import phmap, F, SOL, brief, pick
 
-T = "3-5"
+T = "5장"
 SK = (SOL / "dot_claude" / "skills" / "meeting-notes" / "SKILL.md").read_text(encoding="utf-8").strip()
 FRONT = "\n".join(SK.split("\n")[:4])
 STEPS = SK[SK.index("1. "):SK.index("## 형식")].strip()
@@ -160,10 +160,10 @@ def practice():
               + viz2.pair(
                   "사람이 정함", [("바꿀 것", "결과에서 고를 3개"), ("판단 기준", "기한이 없으면 「기한 미정」"), ("하지 않을 것", "발송 · 원본 수정")],
                   "Claude가 씀", [("폴더 · 파일", ".claude/skills/meeting-notes/SKILL.md"), ("description 문장", "하는 일 + 요청 예문"), ("절차 · 형식 줄", "번호 · 표 머리")], hl="l"), T),
-        lab("3-5", "회의록 정리 Skill", T, "Skill 없이 받은 결과를 보고 말로 다듬어 Skill로 고정",
+        lab("5", "회의록 정리 Skill", T, "Skill 없이 받은 결과를 보고 말로 다듬어 Skill로 고정",
             ["Skill 없이 정리 요청", "바꿀 것 · 규칙을 내가 정하기", "Skill로 만들게 요청", "새 대화에서 비교"],
             ["<code>.claude/skills/meeting-notes/</code>", "매번 같은 형식"], files=F, mine="내 반복 업무 절차 하나"),
-        brief("3-5", T,
+        brief("5", T,
               ["Skill 없이 11/10 정리 요청", "결과에서 바꿀 것 3개 고르기", "Skill 요청 쓰기", "새 대화 · 짧은 요청으로 비교"],
               [("목표", "매번 같은 형식으로 정리"), ("내가 정한 규칙", "기한 없는 할 일 · 지난 할 일 확인 · 공유 초안"),
                ("산출물", "회의록 정리 Skill"), ("하지 말 것", "내가 정하지 않은 규칙 추가")],

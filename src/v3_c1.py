@@ -1,4 +1,4 @@
-"""3-1 하네스 엔지니어링 (30분).
+"""1장 하네스 엔지니어링 (30분).
 
 LLM · 도구가 필요한 이유(평택대 교안) → 에이전트 다시 보기 → 프롬프트 · 컨텍스트 · 하네스 → 하네스 개념(마구 비유 · 정의 · 부품) → 같은 모델 · 다른 하네스.
 """
@@ -12,7 +12,7 @@ import ptu
 
 CSS = ptu.CSS
 
-T = "3-1"
+T = "1장"
 
 
 # ── 그림: 모델 + 하네스 = 에이전트 ─────────────────────
@@ -24,8 +24,8 @@ def anatomy():
          + _t(40, 34, "에이전트 = 모델 + 하네스", "tt", "start", 'style="font-size:21px"') + "</g>")
     s += (f'<g {d.show(12)}><rect x="60" y="56" width="1040" height="346" rx="18" fill="#EEF2F7" stroke="{K}" stroke-width="2.5"/>'
           + _t(1080, 80, "하네스 · 모델을 감싼 나머지 전부", "tn", "end", f'style="fill:{K}"') + "</g>")
-    parts = [(110, 110, "내장 도구", "Claude Code 기본 · 읽기 · 쓰기 · 실행"), (110, 210, "지시", "CLAUDE.md · 3-4"), (110, 310, "절차", "Skill · 3-5"),
-             (820, 110, "외부 도구", "MCP · 3-3"), (820, 210, "통제", "권한 · Hook · 3-6"), (820, 310, "검증", "검토 Agent · 3-7")]
+    parts = [(110, 110, "내장 도구", "Claude Code 기본 · 읽기 · 쓰기 · 실행"), (110, 210, "지시", "CLAUDE.md · 4장"), (110, 310, "절차", "Skill · 5장"),
+             (820, 110, "외부 도구", "MCP · 3장"), (820, 210, "통제", "권한 · Hook · 6장"), (820, 310, "검증", "검토 Agent · 7장")]
     for i, (x, y, h, sub) in enumerate(parts):
         t = 22 + i * 8
         cx = x + 230 if x < 500 else x
@@ -49,7 +49,7 @@ def part(title, without, piece, example, ch, file, text):
 
 
 def slides():
-    """평택대 교안 도입 흐름 — AI 활용 방식의 변화 → 프롬프트 → 컨텍스트(한 단계만 하고 멈춤) → LLM(읽고 쓰기만) → 도구 → 에이전트 → 에이전트만의 한계 → 마구 · 하네스
+    """평택대 교안 도입 흐름 — 연표 → AI 활용 방식의 변화 → LLM(가운데 모델) → 프롬프트 → 컨텍스트(책상) → 컨텍스트 엔지니어링 · 한계 → 도구 → 에이전트 → 에이전트만의 한계 → 마구 · 하네스
     → 같은 모델 · 다른 하네스."""
     from stats_hx import src
     import pbgu
@@ -70,14 +70,20 @@ def slides():
     return [
         divider("01", "하네스 엔지니어링", ""),
         # B. AI 활용 방식의 변화 — 프롬프트 → 컨텍스트 → 에이전트 → 하네스
+        pick("채팅 → 에이전트 → 하네스", T),
         light("AI 활용 방식의 변화", pbgu.shift(), T),
-        light("프롬프트 엔지니어링", two(code("채팅창에 보내는 요청 한 번", esc(prompt)), code("채팅 답 예", esc(answer))), T),
+        light("LLM", ptu.llm(), T),
+        light("프롬프트 엔지니어링", two(code("채팅창에 보내는 요청 한 번", esc(prompt)), code("채팅 답 예", esc(answer)))
+              + note("2022.11 ChatGPT 이후", "질문 문장 · 역할 · 형식을 다듬어 답을 바꿈"), T),
         light("프롬프트만의 한계", flow([("회의록 열기", "사람"), ("복사 · 붙여 넣기", "사람"), ("형식 다시 설명", "사람"), ("답 받기", "모델"),
                                      ("표로 옮겨 저장", "사람")], hl=3), T),
+        light("컨텍스트", phmap("office_desk.webp", "사무실 책상", "사진 · Abbie Rowe (NARA) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Photograph_of_a_desk_in_a_White_House_office_-_NARA_-_199463.jpg", viz2.maprows([
+            ("책상", "컨텍스트 창", "모델이 한 번에 읽는 글 전부"), ("책상 크기", "컨텍스트 한도", "넘치면 못 올림"),
+            ("맨 위 지시 메모", "프롬프트", "질문 · 역할 · 형식"), ("펼쳐 둔 서류", "보여 준 자료", "회의록 · 규칙 메모"),
+            ("책상 밖 서류", "모름", "보여 주지 않으면 추측")], "책상", "컨텍스트")), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
         light("컨텍스트만의 한계", pbgu.ctx_limit(), T),
-        # 컨텍스트로도 안 되는 이유 → LLM 은 읽고 쓰기만 함 → 도구 → 에이전트
-        light("LLM", ptu.llm(), T),
+        # 컨텍스트로도 안 되는 이유 → 실행은 도구 → 에이전트
         light("도구가 필요한 이유", ptu.token_pick() + note("역할", "무엇을 부를지는 LLM · 실행은 도구"), T),
         light("채팅과 에이전트", anim.chat_vs_agent(), T),
         light("신입 인턴 비유", phmap("office_worker.webp", "지시를 받아 일하는 신입", "사진 · Bill Branson (NCI) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Young_woman_working.jpg", viz2.maprows([
@@ -85,7 +91,6 @@ def slides():
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
         light("에이전트 루프", anim.agent_loop(), T),
-        pick("채팅 → 에이전트 → 하네스", T),
         pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
         light("에이전트만의 한계", flow([("지시 한 번", "사람"), ("도구 수십 번", "AI · 사람은 안 봄"), ("결과 보고", "AI"), ("최종 확인", "사람")], hl=1)
               + viz2.tiles([("규칙을 놓침", "「원본은 고치지 마」"), ("위험한 실행", "원본 덮어쓰기 · 슬랙 발송"),

@@ -1,4 +1,4 @@
-"""PreToolUse Hook — 원본/ 회의록은 고치지 못하게 막는다 (실습 3-6 완성본).
+"""PreToolUse Hook — 원본/ 회의록은 고치지 못하게 막는다 (실습 6 완성본).
 
 .claude/settings.json 의 hooks.PreToolUse 에 matcher "Edit|Write" 로 건다.
 """

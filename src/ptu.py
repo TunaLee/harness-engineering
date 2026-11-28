@@ -1,4 +1,4 @@
-"""평택대 교안(pyeongtaek-univ src/pnew.py)에서 가져온 장 — LLM · 도구가 필요한 이유(토큰 고르기). 3-1 맨 앞."""
+"""평택대 교안(pyeongtaek-univ src/pnew.py)에서 가져온 장 — LLM · 도구가 필요한 이유(토큰 고르기). 1장 맨 앞."""
 from anim import K, N, O, OK, R, W, _D, _t
 
 
