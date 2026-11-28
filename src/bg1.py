@@ -490,3 +490,72 @@ CSS += """
   @keyframes b1gl{0%{opacity:0} 30%{opacity:1} 100%{opacity:0}}
   @media print{.b1cc .mu,.b1cc .ma,.b1cc .ln{opacity:1; animation:none}}
 """
+
+
+def prompt_limit2():
+    """프롬프트만의 한계 — 상자 셋(노션 회의록 · 채팅창 · 내 파일) 사이 사람 손 두 번이 회의마다 깜빡 · 위 숫자 1 → 2 → 3.
+    상자는 제자리 · 손 칩만 켜졌다 꺼짐. 6초 × SPEED · 한 번."""
+    from anim import K, N, O, R, W, _D, _t
+    D = 6.4
+    d = _D("b1p2", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    boxes = [(20, "노션 회의록"), (440, "채팅창"), (860, "내 파일")]
+    s = ""
+    for x, name in boxes:
+        s += (f'<rect x="{x}" y="120" width="280" height="140" rx="18" fill="{W}" stroke="{N}" stroke-width="3"/>'
+              + _t(x + 140, 190, name, "tt", extra='style="font-size:26px"'))
+    for x in (310, 730):
+        s += f'<path d="M{x} 190 H{x + 120}" stroke="#C9CFD8" stroke-width="4" marker-end="url(#{d.id("k")})"/>'
+    hands = [(310, "복사 · 붙여 넣기"), (730, "표 옮겨 저장")]
+    for r, day in enumerate(("11/3 회의", "11/5 회의", "11/10 회의")):
+        t0 = .3 + 2 * r
+        end = t0 + 2 if r < 2 else None
+        s += f'<g {d.show(pc(t0), pc(end) - 2 if end else None)}>' + _t(580, 50, day, "tt", extra='style="font-size:30px"') + "</g>"
+        for j, (x, lab) in enumerate(hands):
+            ta, tb = t0 + .3 + .7 * j, t0 + 1.0 + .7 * j
+            s += (f'<g {d.show(pc(ta), pc(tb))}><rect x="{x + 6}" y="276" width="108" height="44" rx="12" fill="{R}"/>'
+                  + _t(x + 60, 298, "사람 손", "tw", extra='style="font-size:16px"')
+                  + f'<path d="M{x} 190 H{x + 120}" stroke="{R}" stroke-width="5" marker-end="url(#{d.id("r")})"/>'
+                  + _t(x + 60, 344, lab, "tn", extra=f'style="font-size:15px;fill:{R}"') + "</g>")
+    s += (f'<g {d.show(pc(6.0))}><rect x="230" y="370" width="700" height="52" rx="26" fill="#FDECEA" stroke="{R}" stroke-width="2.5"/>'
+          + _t(580, 396, "회의마다 사람이 옮기고 · 형식도 다시 설명", "tn", extra=f'style="fill:{R};font-size:19px"') + "</g>")
+    return d.svg(1160, 430, s)
+
+
+def context_size():
+    """컨텍스트 — 왼쪽 「모델의 기억」(안 = 지금 읽는 글 · 밖 = 모름) · 오른쪽 100만 토큰의 분량.
+    A4 칸 720개가 열 단위로 차오르고 → 책 세 권 → 회의록 환산. 숫자: posco-dx 1M 토큰의 분량
+    (한국어 129만 자 · 실측 0.77토큰/자 · A4 1,800자 → 약 720쪽 · 책 2~3권) · 회의록 하나 약 300자(labs 원본 3개 평균)."""
+    from anim import K, N, O, OK, S, W, _D, _t
+    D = 7
+    d = _D("b1cs", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    # 왼쪽 · 모델의 기억
+    s = (_t(0, 18, "컨텍스트 = 모델의 기억", "tt", "start", 'style="font-size:20px"')
+         + f'<rect x="0" y="40" width="380" height="250" rx="20" fill="#FFF3E6" stroke="{O}" stroke-width="3"/>'
+         + _t(20, 66, "지금 기억하고 있는 글", "to", "start", 'style="font-size:15px"'))
+    for i, (txt, t) in enumerate([("지시 · 역할", .2), ("지금까지의 대화", .45), ("붙여 넣은 회의록", .7), ("도구 결과", .95)]):
+        y = 86 + i * 48
+        s += f'<g {d.show(pc(t))}><rect x="24" y="{y}" width="332" height="38" rx="10" fill="{W}" stroke="#E6B98C" stroke-width="2"/>' + _t(40, y + 19, txt, "tn", "start", 'style="font-size:16px"') + "</g>"
+    s += (f'<g {d.show(pc(1.3))}><rect x="0" y="306" width="380" height="54" rx="14" fill="#F4F6F9" stroke="#C9CFD8" stroke-width="2" stroke-dasharray="6 5"/>'
+          + _t(20, 333, "기억 밖 · 어제 대화 · 안 보여 준 파일 = 모름", "ts", "start", 'style="font-size:14.5px"') + "</g>")
+    # 오른쪽 · 100만 토큰
+    X = 430
+    s += _t(X, 18, "2026 주요 모델 · 100만 토큰을 한 번에 기억", "tt", "start", 'style="font-size:20px"')
+    cols, rows, cw = 72, 10, 9
+    for c in range(cols):
+        t = 1.5 + c * .03
+        s += f'<g {d.show(pc(t))}>' + "".join(f'<rect x="{X + c * cw}" y="{48 + r * 12}" width="7" height="10" rx="1.5" fill="{K}"/>' for r in range(rows)) + "</g>"
+    s += f'<g {d.show(pc(3.7))}>' + _t(X, 186, "A4 약 720쪽 · 한국어 약 129만 자", "tn", "start", 'style="font-size:17px"') + "</g>"
+    # 책 세 권 (셋째는 반쯤)
+    for i in range(3):
+        bx = X + i * 74
+        h = 120 if i < 2 else 70
+        s += (f'<g {d.show(pc(4.1 + i * .3))}><rect x="{bx}" y="{330 - h}" width="60" height="{h}" rx="6" fill="{O if i < 2 else "#F6C99A"}"/>'
+              f'<rect x="{bx + 8}" y="{330 - h + 14}" width="44" height="6" rx="3" fill="{W}" fill-opacity=".7"/></g>')
+    s += f'<g {d.show(pc(5.0))}>' + _t(X + 230, 280, "책 2~3권", "tt", "start", f'style="font-size:24px;fill:{O}"') + "</g>"
+    s += (f'<g {d.show(pc(5.6))}><rect x="{X + 380}" y="214" width="350" height="116" rx="16" fill="#EAF5EB" stroke="{OK}" stroke-width="2.5"/>'
+          + _t(X + 400, 244, "실습 회의록으로 치면", "ts", "start", 'style="font-size:14.5px"')
+          + _t(X + 400, 280, "약 4,300개", "tt", "start", f'style="font-size:28px;fill:{OK}"')
+          + _t(X + 400, 312, "매주 하나씩 약 80년치", "tn", "start", 'style="font-size:16px"') + "</g>")
+    return d.svg(1160, 364, s)

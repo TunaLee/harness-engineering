@@ -78,12 +78,10 @@ def slides():
         light("같은 업무 · 다른 질문", bg1.ask_diff()
               + note("2022.11 ChatGPT 이후", "질문 문장에 따라 답이 달라짐"), T),
         light("프롬프트 엔지니어링", bg1.prompt_parts(), T),
-        light("프롬프트만의 한계", bg1.prompt_limit(), T),
+        light("프롬프트만의 한계", bg1.prompt_limit2(), T),
         # ③ 컨텍스트 — 비유(책상) → 동작(대화마다 다시 읽음) → 개념(고르기) → 비용 → 한계
-        light("컨텍스트", phmap("office_desk.webp", "사무실 책상", "사진 · Abbie Rowe (NARA) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Photograph_of_a_desk_in_a_White_House_office_-_NARA_-_199463.jpg", viz2.maprows([
-            ("책상", "컨텍스트 창", "모델이 한 번에 읽는 글 전부"), ("책상 크기", "컨텍스트 한도", "넘치면 못 올림"),
-            ("맨 위 지시 메모", "프롬프트", "질문 · 역할 · 형식"), ("펼쳐 둔 서류", "보여 준 자료", "회의록 · 규칙 메모"),
-            ("책상 밖 서류", "모름", "보여 주지 않으면 추측")], "책상", "컨텍스트")), T),
+        light("컨텍스트", bg1.context_size()
+              + src(("Claude 모델 문서", "https://platform.claude.com/docs/en/about-claude/models/overview")), T),
         light("대화와 컨텍스트", bg1.chat_context()
               + note("턴마다", "대화가 컨텍스트에 쌓이고 모델은 처음부터 다시 읽음 · 기억이 아니라 다시 읽기"), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
