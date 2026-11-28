@@ -559,3 +559,123 @@ def context_size():
           + _t(X + 400, 280, "약 4,300개", "tt", "start", f'style="font-size:28px;fill:{OK}"')
           + _t(X + 400, 312, "매주 하나씩 약 80년치", "tn", "start", 'style="font-size:16px"') + "</g>")
     return d.svg(1160, 364, s)
+
+
+def lost_middle():
+    """가운데를 놓침 — 정답 문장 위치(앞 · 가운데 · 끝)별 정확도 U자 곡선. 모양만 · 숫자 없음.
+    위 띠 = 긴 컨텍스트(회의록 20개)에서 정답 칸이 앞 → 가운데 → 끝으로 자리만 바뀌며 켜지고, 곡선 위 점이 같은 때 켜짐.
+    출처: Liu et al. 「Lost in the Middle」 (TACL · arXiv 2307.03172) — 정답이 앞 · 끝에 있을 때 성능이 가장 높음."""
+    from anim import K, N, O, OK, R, S, W, _D, _t
+    D = 6
+    d = _D("b1lm", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    X0, W0 = 120, 900
+    s = _t(X0, 18, "컨텍스트 · 회의록 20개를 한 번에", "tn", "start", 'style="font-size:15px"')
+    for i in range(20):
+        s += f'<rect x="{X0 + i * 45}" y="34" width="40" height="34" rx="6" fill="#E3E7EC"/>'
+    pos = [(0, "앞", .5, OK), (10, "가운데", 2.0, R), (19, "끝", 3.5, OK)]
+    # 곡선 (U자 · 모양만)
+    gx = lambda f: X0 + 20 + f * (W0 - 40)  # noqa: E731
+    pts = [(0, 130), (.15, 190), (.35, 250), (.5, 268), (.65, 250), (.85, 190), (1, 140)]
+    path = "M" + " L".join(f"{gx(f):.0f} {y}" for f, y in pts)
+    s += (f'<line x1="{X0}" y1="300" x2="{X0 + W0}" y2="300" stroke="#C9CFD8" stroke-width="2"/>'
+          f'<line x1="{X0}" y1="100" x2="{X0}" y2="300" stroke="#C9CFD8" stroke-width="2"/>'
+          + _t(X0 - 12, 112, "정확도", "ts", "end", 'style="font-size:14px"') + _t(X0 - 12, 128, "높음", "ts", "end", 'style="font-size:12px"')
+          + _t(X0 - 12, 290, "낮음", "ts", "end", 'style="font-size:12px"')
+          + _t(X0 + W0 / 2, 322, "정답 문장이 있는 위치", "ts", extra='style="font-size:14px"'))
+    s += f'<path d="{path}" fill="none" stroke="{N}" stroke-width="4" stroke-linejoin="round" {d.show(pc(.2))}/>'
+    for k, (i, lab, t, col) in enumerate(pos):
+        end = pos[k + 1][2] if k < 2 else None
+        x = X0 + i * 45
+        s += f'<g {d.show(pc(t), pc(end) - 2 if end else None)}><rect x="{x}" y="34" width="40" height="34" rx="6" fill="{col}"/>' + _t(x + 20, 51, "정답", "tw", extra='style="font-size:12px"') + "</g>"
+        f = i / 19
+        y = 130 if i == 0 else (268 if i == 10 else 140)
+        lx = gx(f) + (70 if i == 0 else (-60 if i == 19 else 0))
+        s += (f'<g {d.show(pc(t))}><circle cx="{gx(f):.0f}" cy="{y}" r="11" fill="{col}"/>'
+              + _t(lx, y + (-24 if i != 10 else 30), lab + (" · 잘 찾음" if col == OK else " · 놓침"), "tn", extra=f'style="font-size:15px;fill:{col}"') + "</g>")
+    s += (f'<g {d.show(pc(4.6))}><rect x="{X0}" y="344" width="{W0}" height="44" rx="22" fill="#FDECEA" stroke="{R}" stroke-width="2"/>'
+          + _t(X0 + W0 / 2, 366, "많이 넣을수록 중간 자료는 흐려짐 · 중요한 것은 앞이나 끝에", "tn", extra=f'style="fill:{R};font-size:16px"') + "</g>")
+    return d.svg(1160, 396, s)
+
+
+def token_grow():
+    """토큰 사용량 — 턴마다 처음부터 다시 읽음 → 한 턴에 읽는 양(막대)이 늘고, 오른쪽 누적 숫자가 커짐. 계산 예:
+    시작 3만 토큰(지시 · 도구 목록 · CLAUDE.md · posco-dx 실측 「말 한마디 전 3만+」) · 턴마다 5천 토큰 추가 · 10턴."""
+    from anim import K, N, O, R, S, W, _D, _t
+    D = 6
+    d = _D("b1tg", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    base, add, n = 30, 5, 10                     # 천 토큰
+    per = [base + add * i for i in range(n)]
+    cum = [sum(per[:i + 1]) for i in range(n)]
+    X0, Y0, H = 60, 320, 250
+    sc = H / per[-1]
+    s = (f'<line x1="{X0}" y1="{Y0}" x2="{X0 + n * 78}" y2="{Y0}" stroke="#C9CFD8" stroke-width="2"/>'
+         + _t(X0, 26, "한 턴에 읽는 토큰 · 계산 예 (시작 3만 · 턴마다 5천 추가)", "tn", "start", 'style="font-size:15px"'))
+    for i in range(n):
+        x = X0 + 12 + i * 78
+        t = .3 + i * .35
+        hp = per[i] * sc
+        s += (f'<g {d.show(pc(t))}><rect x="{x}" y="{Y0 - hp:.0f}" width="52" height="{hp:.0f}" rx="6" fill="{O if i == n - 1 else N}"/>'
+              + _t(x + 26, Y0 - hp - 12, f"{per[i] / 10:g}만", "tn", extra='style="font-size:13px"') + "</g>"
+              + _t(x + 26, Y0 + 18, f"{i + 1}턴", "ts", extra='style="font-size:13px"'))
+    for i in range(n):
+        t = .3 + i * .35
+        end = .3 + (i + 1) * .35 if i < n - 1 else None
+        s += f'<g {d.show(pc(t), pc(end) - 1 if end else None)}>' + _t(1000, 170, f"{cum[i] / 10:g}만", "tt", extra=f'style="font-size:46px;fill:{O}"') + "</g>"
+    s += _t(1000, 110, "지금까지 쓴 토큰", "tn", extra='style="font-size:16px"')
+    s += (f'<g {d.show(pc(4.2))}><rect x="{X0}" y="352" width="1080" height="40" rx="20" fill="{N}"/>'
+          + _t(X0 + 540, 372, "대화가 길수록 한 턴이 비싸짐 · 10턴째는 1턴보다 2.5배 · 10턴 누적 52.5만", "tw", extra='style="font-size:15px"') + "</g>")
+    return d.svg(1160, 398, s)
+
+
+
+def prompt_repeat():
+    """프롬프트의 한계 — 채팅 앱 화면. 왼쪽 채팅 목록(11/3 · 11/5 · 11/10)이 차례로 선택되고, 오른쪽 화면에는 매번 같은 긴 프롬프트를
+    다시 붙여 넣은 말풍선. 위 숫자 「같은 프롬프트 붙여 넣기 N번」. 화면 칸은 제자리 · 내용만 바뀜."""
+    from anim import SPEED
+    sp = lambda x: f"{x * SPEED:.2f}s"  # noqa: E731
+    days = ["11/3 주간회의 정리", "11/5 프로모션회의 정리", "11/10 주간회의 정리"]
+    prompt = ("너는 회의록 정리 담당이야. 아래 회의록에서 할 일만 뽑아서 담당 · 기한 표로 정리해 줘. "
+              "기한이 없으면 기한 미정이라고 쓰고, 원문 한 줄을 근거로 붙여 줘. 고객 명단 같은 개인정보는 빼 줘.")
+    T = [.3, 1.9, 3.5]
+    side, panes, cnt = "", "", ""
+    for k, day in enumerate(days):
+        out = f", b1out .2s {sp(T[k + 1])} forwards" if k < 2 else ""
+        side += f'<div class="it" style="animation:b1sel .25s {sp(T[k])} forwards{", b1uns .2s " + sp(T[k + 1]) + " forwards" if k < 2 else ""}">{day}</div>'
+        panes += (f'<div class="pn" style="animation:b1in .25s {sp(T[k])} forwards{out}">'
+                  f'<div class="mu"><span class="att">회의록 본문 붙여 넣음 · {day.split()[0]}</span>{prompt}</div>'
+                  f'<div class="ma"><i>C</i><p>할 일 표를 만들었어. 담당 · 기한 · 근거 순서.</p></div></div>')
+        cout = f", b1out .1s {sp(T[k + 1] + .5)} forwards" if k < 2 else ""
+        cnt += f'<b style="animation:b1in .2s {sp(T[k] + .5)} forwards{cout}">{k + 1}번</b>'
+    return (f'<div class="b1pr"><div class="app"><div class="sd"><div class="nw">+ 새 채팅</div>{side}</div>'
+            f'<div class="mn"><div class="bar"><i>C</i><b>Claude</b></div><div class="stage">{panes}</div>'
+            f'<div class="inp"><span>메시지 입력</span><em>↑</em></div></div></div>'
+            f'<div class="cn"><small>같은 프롬프트<br/>붙여 넣기</small><div class="nums">{cnt}</div></div></div>')
+
+
+CSS += """
+  /* 1장 · 프롬프트의 한계 (b1pr) — 채팅 앱 화면 */
+  .b1pr{display:grid; grid-template-columns:1fr 170px; gap:22px; align-items:center; margin-top:6px;}
+  .b1pr .app{display:grid; grid-template-columns:230px 1fr; height:420px; border:1px solid #E2E5EA; border-radius:18px; overflow:hidden; box-shadow:0 6px 18px rgba(22,35,58,.08);}
+  .b1pr .sd{background:#F3F2EE; padding:14px 10px; display:flex; flex-direction:column; gap:6px; border-right:1px solid #E6E4DF;}
+  .b1pr .nw{font-size:14px; font-weight:700; color:#1F1F1F; padding:8px 10px; border-radius:10px; background:#fff; border:1px solid #E2E0DA; margin-bottom:8px;}
+  .b1pr .it{font-size:14px; color:#4A4A4A; padding:9px 10px; border-radius:10px;}
+  @keyframes b1sel{to{background:#E3E0D8; color:#1F1F1F; font-weight:700}} @keyframes b1uns{to{background:transparent; color:#4A4A4A; font-weight:400}}
+  .b1pr .mn{background:#FAFAF8; display:flex; flex-direction:column;}
+  .b1pr .bar{display:flex; align-items:center; gap:10px; padding:11px 16px; background:#fff; border-bottom:1px solid #ECEEF2;}
+  .b1pr i{font-style:normal; width:24px; height:24px; border-radius:7px; background:#D97757; color:#fff; font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex:none;}
+  .b1pr .bar b{font-size:15px;}
+  .b1pr .stage{position:relative; flex:1;}
+  .b1pr .pn{position:absolute; inset:0; padding:16px 18px; display:flex; flex-direction:column; gap:12px; opacity:0;}
+  .b1pr .mu{align-self:flex-end; max-width:86%; background:#EFEDE8; font-size:15px; line-height:1.55; color:#1F1F1F; padding:11px 14px; border-radius:16px;}
+  .b1pr .mu .att{display:block; font-size:12.5px; color:#6B6B6B; background:#fff; border:1px solid #E2E0DA; border-radius:8px; padding:4px 8px; margin-bottom:7px;}
+  .b1pr .ma{display:flex; gap:9px;} .b1pr .ma p{margin:0; font-size:15px; color:#1F1F1F;}
+  .b1pr .inp{margin:0 14px 14px; display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #E2E5EA; border-radius:14px; padding:9px 12px;}
+  .b1pr .inp span{font-size:13.5px; color:#9A9A9A;} .b1pr .inp em{font-style:normal; width:26px; height:26px; border-radius:8px; background:#D97757; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;}
+  .b1pr .cn{text-align:center;} .b1pr .cn small{font-size:15px; font-weight:700; color:#5A6B80; line-height:1.4;}
+  .b1pr .nums{position:relative; height:80px; margin-top:6px;}
+  .b1pr .nums b{position:absolute; left:0; right:0; font-size:56px; color:#C0392B; opacity:0;}
+  @keyframes b1out{to{opacity:0}}
+  @media print{.b1pr .pn:last-child,.b1pr .nums b:last-child{opacity:1; animation:none}}
+"""

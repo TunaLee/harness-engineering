@@ -78,7 +78,7 @@ def slides():
         light("같은 업무 · 다른 질문", bg1.ask_diff()
               + note("2022.11 ChatGPT 이후", "질문 문장에 따라 답이 달라짐"), T),
         light("프롬프트 엔지니어링", bg1.prompt_parts(), T),
-        light("프롬프트만의 한계", bg1.prompt_limit2(), T),
+        light("프롬프트의 한계", bg1.prompt_repeat() + note("한계", "새 채팅마다 같은 프롬프트를 복사 · 붙여 넣기"), T),
         # ③ 컨텍스트 — 비유(책상) → 동작(대화마다 다시 읽음) → 개념(고르기) → 비용 → 한계
         light("컨텍스트", bg1.context_size()
               + src(("Claude 모델 문서", "https://platform.claude.com/docs/en/about-claude/models/overview")), T),
@@ -86,7 +86,10 @@ def slides():
               + note("턴마다", "대화가 컨텍스트에 쌓이고 모델은 처음부터 다시 읽음 · 기억이 아니라 다시 읽기"), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
         light("컨텍스트와 메모리", bg1.kv_memory() + src(("TrendForce · AI Inference Rewriting the Memory Market (2026.7.7)", "https://www.trendforce.com/insights/ai-inference-drives-memory-demand")), T),
-        light("컨텍스트만의 한계", bg1.ctx_limit(), T),
+        light("컨텍스트만의 한계 · 가운데를 놓침", bg1.lost_middle()
+              + src(("Liu et al. · Lost in the Middle (TACL)", "https://arxiv.org/abs/2307.03172")), T),
+        light("컨텍스트만의 한계 · 토큰 사용량", bg1.token_grow(), T),
+        light("컨텍스트만의 한계 · 한 번에 한 단계", bg1.ctx_limit(), T),
         # ④ 에이전트 — 등장 계기(모델 · 컨텍스트 창 · 도구 연결) → 근거 두 장 → 채팅과 차이 → 비유 → 루프 → 비용
         light("에이전트가 가능해진 이유", bg1.agent_rise(), T),
         pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
