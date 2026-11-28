@@ -1,7 +1,14 @@
 {
   "permissions": {
-    "ask": ["mcp__supabase__execute_sql"],
-    "deny": ["mcp__supabase__apply_migration", "mcp__supabase__delete_branch"]
+    "allow": ["Edit(out/**)", "Write(out/**)"],
+    "ask": ["mcp__slack__*"],
+    "deny": [
+      "Read(./.env)",
+      "Bash(rm *)",
+      "mcp__notion__notion-update-page",
+      "mcp__notion__notion-delete-pages",
+      "mcp__notion__notion-create-pages"
+    ]
   },
   "hooks": {
     "PreToolUse": [

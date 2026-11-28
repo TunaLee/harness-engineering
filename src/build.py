@@ -3,7 +3,7 @@
 
 사용: python3 src/build.py
   docs/index.html   표지 · 목차 · 차시 간지(3-1 ~ 3-8) · 본문
-  docs/dl/meeting_agent.zip   실습 뼈대 (원본 회의록 · solution 제외)
+  docs/dl/meeting_agent.zip · my_skill.zip   실습 자료 (solution 제외)
 차시마다 모듈 하나(v3_c1 … v3_c8)가 slides() 를 돌려준다 · 공통 도구 v3kit · 묶음 vibe3.
 """
 import zipfile
@@ -22,15 +22,16 @@ BASE_CSS = intro.CSS + explain.CSS + deck.CSS + deck_gas.CSS + hx.CSS + stats_hx
 
 
 def make_lab_zip():
-    """labs/meeting_agent → docs/dl/meeting_agent.zip · 강사용 solution 은 넣지 않는다."""
-    src = ROOT / "labs" / "meeting_agent"
+    """labs/meeting_agent · labs/my_skill → docs/dl/<이름>.zip · 강사용 solution 폴더는 넣지 않는다."""
     dl = ROOT / "docs" / "dl"
     dl.mkdir(exist_ok=True)
-    with zipfile.ZipFile(dl / "meeting_agent.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(src.rglob("*")):
-            rel = f.relative_to(src)
-            if f.is_file() and f.name != ".DS_Store" and rel.parts[0] != "solution":
-                z.write(f, Path("meeting_agent") / rel)
+    for name in ("meeting_agent", "my_skill"):
+        src = ROOT / "labs" / name
+        with zipfile.ZipFile(dl / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            for f in sorted(src.rglob("*")):
+                rel = f.relative_to(src)
+                if f.is_file() and f.name != ".DS_Store" and "solution" not in rel.parts:
+                    z.write(f, Path(name) / rel)
 
 
 def build():

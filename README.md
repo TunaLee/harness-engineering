@@ -24,8 +24,9 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 폴더 | 내용 |
 |---|---|
 | `meeting_agent/` | 공통 실습 · 회의록 정리 에이전트 · 원본 회의록 3개 · 강사용 완성본(`solution/`) |
+| `my_skill/` | 3-5 「내 업무 Skill」 · 업무 도구별 여섯 가지 (주간 보고 · 슬랙 요약 · 메일 정리 · 회의 준비 · 문서 비교 · 규정 문의) · 폴더마다 함정 · 강사용 정답 |
 
-수강생용 묶음: `docs/dl/meeting_agent.zip` (solution 제외).
+수강생용 묶음: `docs/dl/meeting_agent.zip` · `docs/dl/my_skill.zip` (solution 제외).
 
 ## 출처
 
