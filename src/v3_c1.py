@@ -108,15 +108,16 @@ def slides():
         pick("Harness = 마구(馬具)", T),
         pick("마구와 하네스 부품", T, drop_notes=True),
         light("모델과 하네스", anatomy(), T),
-        pick("단일 Agent의 한계", T),
+        # 멀티에이전트 — 배경(단일 Agent 한계 · 막대) → 비유(여러 말) → 개념(나눠 맡김 · 같은 막대) → 패턴 → 타임라인 → 효과
+        light("단일 Agent의 한계", bg1.single_agent(), T),
         pick("여러 말, 한 마차", T),
+        light("멀티에이전트 오케스트레이션", bg1.multi_agent()
+              + note("오케스트레이터", "일을 나누고 · 맡기고 · 요약만 받아 합침"), T),
         pick("오케스트레이션 패턴", T),
-        pick("Sub Agent 위임 구조", T),
         pick("실행 타임라인", T),
         pick("멀티에이전트의 효과와 한계", T),
         pick("같은 모델의 하네스별 점수", T),
         pick("같은 문제 · 하네스별 작업량", T, repl=[("남의 점수 대신 우리 과제로 직접 잰다 (Ch8)", "남의 점수 대신 내 업무로 직접 확인")]),
-        pick("포켓몬 하네스 변화", T),
         pick("같은 모델 · 다른 하네스", T),
-        ba("회의록 정리 하네스 전후", T, before, after, note="원본 · 11/10 주간회의 · 같은 모델 · 하네스만 다름"),
+        light("회의록 정리 하네스 전후", bg1.harness_ba(), T),
     ]

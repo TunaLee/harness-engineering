@@ -786,3 +786,123 @@ CSS += """
   .b1lv > div > p.ng{background:#FDECEA; color:#C0392B; border-color:#C0392B;} .b1lv > div > p.ok{background:#E6F4EC; color:#1E7B45; border-color:#2E8B57;}
   @media print{.b1ch .mu,.b1ch .ma,.b1tm .l,.b1ad .df,.b1lv p{opacity:1; animation:none}}
 """
+
+
+def single_agent():
+    """단일 Agent의 한계 — 에이전트 하나가 회의록 3개 읽기 → 정리 → 검토를 한 컨텍스트에 차례로 쌓음.
+    막대가 한도선을 넘으면 앞 칸이 흐려지고(가운데를 놓침), 검토 칸은 같은 컨텍스트 = 자기 답 채점. 아래 시간 눈금 = 하나씩 차례로."""
+    from anim import K, N, O, OK, R, S, W, _D, _t
+    D = 6
+    d = _D("b1sa", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    X0, Y, H, LIM = 230, 110, 70, 860
+    segs = [("11/3 회의록 읽기", 210, "#4A86E8"), ("11/5 회의록 읽기", 210, "#4A86E8"), ("11/10 회의록 읽기", 210, "#4A86E8"),
+            ("할 일 정리", 150, N), ("자기 검토", 130, O)]
+    s = (f'<rect x="0" y="{Y - 10}" width="200" height="{H + 20}" rx="16" fill="{N}"/>'
+         + _t(100, Y + 24, "에이전트 1개", "tw", extra='style="font-size:19px"') + _t(100, Y + 50, "혼자 다 함", "tw", extra='style="font-size:13px;fill:#C9D3E0"')
+         + _t(X0, Y - 26, "이 에이전트의 컨텍스트", "tn", "start", 'style="font-size:15px"')
+         + f'<rect x="{X0}" y="{Y}" width="{LIM}" height="{H}" rx="10" fill="#F4F6F9" stroke="#C9CFD8" stroke-width="2"/>'
+         + f'<line x1="{X0 + LIM}" y1="{Y - 14}" x2="{X0 + LIM}" y2="{Y + H + 14}" stroke="{R}" stroke-width="3" stroke-dasharray="6 4"/>'
+         + _t(X0 + LIM, Y - 22, "한도", "tn", extra=f'style="font-size:14px;fill:{R}"'))
+    x = X0
+    for i, (lab, w, col) in enumerate(segs):
+        t = .3 + i * .55
+        s += (f'<g {d.show(pc(t))}><rect x="{x}" y="{Y}" width="{w - 4}" height="{H}" rx="8" fill="{col}"/>'
+              + _t(x + (w - 4) / 2, Y + H / 2, lab, "tw", extra='style="font-size:14px"') + "</g>")
+        # 시간 눈금
+        s += (f'<g {d.show(pc(t))}><rect x="{X0 + i * 130}" y="{Y + 150}" width="122" height="34" rx="8" fill="{col}" fill-opacity=".18" stroke="{col}" stroke-width="2"/>'
+              + _t(X0 + i * 130 + 61, Y + 167, f"{i + 1}번째", "tn", extra='style="font-size:14px"') + "</g>")
+        x += w
+    s += _t(X0, Y + 132, "일하는 순서 · 하나 끝나야 다음", "tn", "start", 'style="font-size:15px"')
+    # 한도 넘침 → 앞 칸 흐려짐
+    s += (f'<g {d.show(pc(3.2))}><rect x="{X0}" y="{Y}" width="206" height="{H}" rx="8" fill="{W}" fill-opacity=".7"/>'
+          + _t(X0 + 103, Y + H + 20, "앞 내용 흐려짐", "tn", extra=f'style="font-size:13.5px;fill:{R}"') + "</g>")
+    # 문제 셋
+    probs = [("① 한 컨텍스트에 다 쌓임", "한도를 넘고 앞 내용을 놓침", 3.4), ("② 하나씩 차례로", "회의록 3개도 줄 서서 기다림", 3.8),
+             ("③ 자기 답을 자기가 검토", "같은 머리라 같은 실수를 못 봄", 4.2)]
+    for i, (h, sub, t) in enumerate(probs):
+        bx = i * 390
+        s += (f'<g {d.show(pc(t))}><rect x="{bx}" y="{Y + 214}" width="370" height="72" rx="14" fill="#FDECEA" stroke="{R}" stroke-width="2"/>'
+              + _t(bx + 18, Y + 240, h, "tn", "start", f'style="fill:{R};font-size:17px"') + _t(bx + 18, Y + 266, sub, "ts", "start", 'style="font-size:14px"') + "</g>")
+    return d.svg(1160, 400, s)
+
+
+def multi_agent():
+    """멀티에이전트 오케스트레이션 — 같은 일을 오케스트레이터가 나눠 맡김. 조사 Agent 셋이 각자 컨텍스트(회의록 하나)를 동시에 채우고,
+    검토 Agent는 원본 + 결과만 따로 읽음. 오케스트레이터 컨텍스트에는 짧은 요약만. 단일 Agent 장과 같은 막대 모양 · 같은 회의록."""
+    from anim import K, N, O, OK, R, S, W, _D, _t
+    D = 6
+    d = _D("b1ma", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    X0, LIM = 230, 860
+    lanes = [("오케스트레이터", "나누고 · 합침", [("요약 3줄", 150, K, 2.2)], N),
+             ("조사 Agent 1", "자기 컨텍스트", [("11/3 회의록 읽기", 210, "#4A86E8", .4)], "#2F5FB3"),
+             ("조사 Agent 2", "자기 컨텍스트", [("11/5 회의록 읽기", 210, "#4A86E8", .4)], "#2F5FB3"),
+             ("조사 Agent 3", "자기 컨텍스트", [("11/10 회의록 읽기", 210, "#4A86E8", .4)], "#2F5FB3"),
+             ("검토 Agent", "다른 컨텍스트", [("원본 + 결과만", 210, O, 2.8)], "#C0612B")]
+    s = _t(X0, 14, "에이전트마다 따로 가진 컨텍스트", "tn", "start", 'style="font-size:15px"')
+    for i, (name, sub, segs, col) in enumerate(lanes):
+        y = 32 + i * 62
+        s += (f'<rect x="0" y="{y}" width="200" height="50" rx="12" fill="{col}"/>' + _t(100, y + 18, name, "tw", extra='style="font-size:15px"')
+              + _t(100, y + 37, sub, "tw", extra='style="font-size:12px;fill:#E3E7EC"')
+              + f'<rect x="{X0}" y="{y}" width="{LIM}" height="50" rx="10" fill="#F4F6F9" stroke="#E3E7EC" stroke-width="1.5"/>')
+        x = X0
+        for lab, w, c, t in segs:
+            s += (f'<g {d.show(pc(t))}><rect x="{x}" y="{y}" width="{w - 4}" height="50" rx="8" fill="{c}"/>'
+                  + _t(x + (w - 4) / 2, y + 25, lab, "tw", extra='style="font-size:14px"') + "</g>")
+            x += w
+        if 1 <= i <= 3:
+            s += f'<g {d.show(pc(1.4))}>' + _t(X0 + 230, y + 25, "→ 요약 한 줄만 오케스트레이터에게", "ts", "start", 'style="font-size:14px"') + "</g>"
+    s += (f'<line x1="{X0 + LIM}" y1="26" x2="{X0 + LIM}" y2="{32 + 5 * 62 - 6}" stroke="{R}" stroke-width="2.5" stroke-dasharray="6 4"/>'
+          + _t(X0 + LIM - 6, 14, "한도", "tn", "end", f'style="font-size:13px;fill:{R}"'))
+    gains = [("① 각자 컨텍스트", "모두 한도 한참 아래", 3.4), ("② 동시에", "조사 셋이 한 번에", 3.8), ("③ 따로 검토", "다른 머리가 원본과 대조", 4.2)]
+    for i, (h, sub, t) in enumerate(gains):
+        bx = i * 390
+        s += (f'<g {d.show(pc(t))}><rect x="{bx}" y="348" width="370" height="64" rx="14" fill="#E6F4EC" stroke="{OK}" stroke-width="2"/>'
+              + _t(bx + 18, 372, h, "tn", "start", f'style="fill:#1E7B45;font-size:17px"') + _t(bx + 18, 396, sub, "ts", "start", 'style="font-size:14px"') + "</g>")
+    return d.svg(1160, 418, s)
+
+
+def harness_ba():
+    """회의록 정리 하네스 전후 — 같은 모델 · 같은 요청의 결과 파일 두 개(에디터 화면). 하네스 없이 = 틀린 칸 빨강 + 이유 꼬리표,
+    하네스 붙인 뒤 = 같은 칸 초록. 결과 내용은 labs/meeting_agent 11/10 원본 · solution 결과에서."""
+    sp = _sp()
+    def doc(title, chips, rows, d0):
+        ch = "".join(f"<em>{c}</em>" for c in chips)
+        tr = ""
+        for k, cells in enumerate(rows):
+            td = ""
+            for v, mark in cells:
+                cls = f' class="{mark[0]}" style="animation-delay:{sp(d0 + .3 * k)}"' if mark else ""
+                tag = f'<u style="animation-delay:{sp(d0 + .3 * k + .2)}">{mark[1]}</u>' if mark else ""
+                td += f"<td{cls}>{v}{tag}</td>"
+            tr += f"<tr>{td}</tr>"
+        return (f'<div class="dc"><div class="tb"><span>out/11-10_정리.md</span>{ch}</div><table><tr><th>할 일</th><th>담당</th><th>기한</th><th>근거</th></tr>{tr}</table></div>')
+    before = doc("하네스 없이", ["하네스 없음"], [
+        [("보안팀 미팅", None), ("준호", None), ("11/14", ("ng", "지어낸 기한")), ("", ("ng", "근거 없음"))],
+        [("메일 서버 수정", None), ("", ("ng", "담당 빠짐")), ("11/12", None), ("", ("ng", "근거 없음"))]], .4)
+    after = doc("하네스 붙인 뒤", ["CLAUDE.md", "Skill", "Hook", "검토 Agent"], [
+        [("보안팀 미팅 잡기", None), ("준호", None), ("기한 미정", ("ok", "원본에 없음")), ("「언제까지인지 정하지 않음」", ("ok", "원문 인용"))],
+        [("메일 서버 수정 배포", None), ("정우", ("ok", "")), ("11/12", None), ("「11/12 수정 배포 예정」", ("ok", "원문 인용"))]], 1.4)
+    return ('<div class="b1hb"><div class="rq">같은 모델 · 같은 요청 「11/10 회의록 정리해 줘」</div>'
+            f'<div class="two"><div><h4 class="n">하네스 없이</h4>{before}</div><div><h4 class="o">하네스 붙인 뒤</h4>{after}</div></div></div>')
+
+
+CSS += """
+  /* 1장 · 회의록 정리 하네스 전후 (b1hb) — 결과 파일 두 개 */
+  .b1hb .rq{width:max-content; margin:0 auto 14px; font-size:17px; font-weight:800; color:#16233A; background:#F4F6F9; border-radius:22px; padding:8px 20px;}
+  .b1hb .two{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .b1hb h4{margin:0 0 8px; font-size:20px;} .b1hb h4.n{color:#C0392B;} .b1hb h4.o{color:#1E7B45;}
+  .b1hb .dc{border:1px solid #E2E5EA; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 6px 18px rgba(22,35,58,.08);}
+  .b1hb .tb{display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:9px 14px; background:#F4F6F9; border-bottom:1px solid #E2E5EA;}
+  .b1hb .tb span{font-family:var(--mono,monospace); font-size:13.5px; color:#16233A; margin-right:auto;}
+  .b1hb .tb em{font-style:normal; font-size:12px; font-weight:800; color:#fff; background:#1F3A5F; border-radius:6px; padding:2px 7px;}
+  .b1hb table{width:100%; border-collapse:collapse;}
+  .b1hb th{font-size:13.5px; color:#5A6B80; text-align:left; padding:10px 12px; border-bottom:1px solid #E2E5EA;}
+  .b1hb td{position:relative; font-size:16px; font-weight:700; color:#16233A; padding:22px 12px 26px; border-bottom:1px solid #EEF0F3; vertical-align:top;}
+  .b1hb td.ng{animation:b1ng .3s forwards;} .b1hb td.ok{animation:b1ok .3s forwards;}
+  @keyframes b1ng{to{background:#FDECEA; box-shadow:inset 0 0 0 2px #C0392B;}} @keyframes b1ok{to{background:#E6F4EC; box-shadow:inset 0 0 0 2px #2E8B57;}}
+  .b1hb td u{position:absolute; left:10px; bottom:5px; text-decoration:none; font-size:12px; font-weight:800; opacity:0; animation:b1in .25s forwards;}
+  .b1hb td.ng u{color:#C0392B;} .b1hb td.ok u{color:#1E7B45;}
+  @media print{.b1hb td u{opacity:1; animation:none}}
+"""
