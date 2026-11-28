@@ -1061,3 +1061,56 @@ CSS += """
   .b1end .gr small{font-size:14px; font-weight:700; color:#5A6B80;}
   @media print{.b1end p,.b1end .s,.b1end .loop i,.b1end .loop em,.b1end .bars u{opacity:1; animation:none}}
 """
+
+
+def agent_ctx():
+    """에이전트의 컨텍스트 — Claude Code /context 모양. 항목별 막대가 차례로 쌓이고 오른쪽 합계가 늘어남.
+    값: posco-dx 직접 실측 한 세션(2026.10.14 · hx.CTX_STEPS) 을 항목별로 묶음 — 시작 전부터 31.6천 · 요청 2.6천 · 도구 결과 11.3천 ·
+    Claude 출력 7.8천 · Sub Agent 요약 0.5천 = 53.8천. MCP 5개는 이 세션엔 없음(연결하면 +5.5만 · 점선)."""
+    from anim import SPEED
+    sp = lambda x: f"{x * SPEED:.2f}s"  # noqa: E731
+    rows = [("시작 전부터", "시스템 프롬프트 · Claude Code 기본 지침", 8.7, "#1F3A5F"),
+            ("시작 전부터", "도구 정의 · Read · Edit · Bash · Agent …", 22.2, "#1F3A5F"),
+            ("시작 전부터", "CLAUDE.md · Skill 목록 · Agent 목록", 0.7, "#1F3A5F"),
+            ("대화", "사용자 요청", 2.6, "#9AA5B1"),
+            ("작업하며", "도구 결과 · 파일 · 테스트 · 명령 출력", 11.3, "#F28C28"),
+            ("작업하며", "Claude 출력 · 코드 · 보고", 7.8, "#4B5D73"),
+            ("작업하며", "Sub Agent · 요약만 돌아옴", 0.5, "#F6B26B")]
+    MAX = 22.2
+    body, total = "", 0.0
+    for i, (grp, name, v, col) in enumerate(rows):
+        t = .3 + .32 * i
+        total += v
+        w = max(v / MAX * 100, 1.5)
+        body += (f'<div class="r" style="animation-delay:{sp(t)}"><em>{grp}</em><span>{name}</span>'
+                 f'<div class="bar"><i style="background:{col}; --w:{w:.0f}%; animation:b1grow {sp(.4)} {sp(t)} ease-out forwards"></i></div>'
+                 f'<b>{v:g}천</b></div>')
+    body += (f'<div class="r ghost" style="animation-delay:{sp(2.7)}"><em>연결하면</em><span>MCP 서버 5개 · 도구 정의</span>'
+             f'<div class="bar dash"></div><b>+5.5만</b></div>')
+    tot = "".join(f'<strong style="animation:b1in .1s {sp(.3 + .32 * i)} forwards{", b1out .1s " + sp(.3 + .32 * (i + 1)) + " forwards" if i < 6 else ""}">{t:.1f}천</strong>'
+                  for i, t in enumerate([8.7, 30.9, 31.6, 34.2, 45.5, 53.3, 53.8]))
+    side = (f'<div class="sd"><small>이 세션 합계</small><div class="tot">{tot}</div>'
+            f'<p style="animation-delay:{sp(2.9)}">말 한마디 전에 이미 3.2만</p><p style="animation-delay:{sp(3.1)}">가장 많이 쌓이는 것 · 도구 결과</p>'
+            f'<p style="animation-delay:{sp(3.3)}">MCP 를 붙이면 시작부터 +5.5만</p></div>')
+    return (f'<div class="b1ax"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>/context · 한 세션 실측 예</span></div>'
+            f'<div class="tx">{body}</div></div>{side}</div>')
+
+
+CSS += """
+  /* 1장 · 에이전트의 컨텍스트 (b1ax) */
+  .b1ax{display:grid; grid-template-columns:1fr 250px; gap:22px; align-items:center; margin-top:6px;}
+  .b1ax .tx{font-family:inherit; line-height:1.4; display:flex; flex-direction:column; gap:9px; padding:18px;}
+  .b1ax .r{display:grid; grid-template-columns:78px 300px 1fr 64px; gap:10px; align-items:center; opacity:0; animation:b1in .25s forwards;}
+  .b1ax .r em{font-style:normal; font-size:12.5px; font-weight:800; color:#B9B5AC;}
+  .b1ax .r span{font-size:14.5px; color:#E8E4DA;}
+  .b1ax .bar{height:16px; background:#2A2926; border-radius:4px; overflow:hidden;}
+  .b1ax .bar i{display:block; height:100%; width:0;}
+  @keyframes b1grow{to{width:var(--w)}}
+  .b1ax .bar.dash{border:2px dashed #8A8578; background:transparent;}
+  .b1ax .r b{font-family:var(--mono,monospace); font-size:14px; color:#F2A97E; text-align:right;}
+  .b1ax .r.ghost span,.b1ax .r.ghost b{color:#8A8578;}
+  .b1ax .sd{text-align:center;} .b1ax .sd small{font-size:15px; font-weight:800; color:#5A6B80;}
+  .b1ax .tot{position:relative; height:66px;} .b1ax .tot strong{position:absolute; left:0; right:0; font-size:46px; color:#E07A12; opacity:0;}
+  .b1ax .sd p{margin:10px 0 0; font-size:15.5px; font-weight:700; color:#16233A; background:#F4F6F9; border-radius:10px; padding:9px; opacity:0; animation:b1in .3s forwards;}
+  @media print{.b1ax .r,.b1ax .sd p,.b1ax .tot strong:last-child{opacity:1; animation:none} .b1ax .bar i{width:var(--w); animation:none}}
+"""
