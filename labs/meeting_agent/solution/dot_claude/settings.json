@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "ask": ["mcp__supabase__execute_sql"],
+    "deny": ["mcp__supabase__apply_migration", "mcp__supabase__delete_branch"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{"type": "command", "command": "python .claude/hooks/guard.py"}]
+      }
+    ]
+  }
+}
