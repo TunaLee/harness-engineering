@@ -926,6 +926,8 @@
   .b1c .a p{margin:0; line-height:1.6;}
   .b1c table{border-collapse:collapse; width:100%; font-size:15px;} .b1c th,.b1c td{border-bottom:1px solid #D9DDE3; padding:5px 8px; text-align:left;}
   .b1c th{color:#5A6B80;}
+  .b1c .q .att{display:block; font-size:13px; font-weight:700; color:#C9D3E0; margin-bottom:4px;}
+  .b1c .a p{font-size:18px; font-weight:700;}
   .b1c .tg,.b1x .tg{font-size:15.5px; font-weight:800; padding:7px 12px; border-radius:8px; border-left:5px solid;}
   .tg.ng{background:#FDECEA; color:#C0392B; border-color:#C0392B;} .tg.ok{background:#E6F4EC; color:#1E7B45; border-color:#2E8B57;}
   .b1c .q,.b1c .a,.b1c .tg,.b1x .win i,.b1x .a,.b1x .tg,.b1x .lim,.b1p .ln,.b1pn{opacity:0; animation:b1in .45s var(--d) forwards;}
@@ -1118,12 +1120,12 @@
   <div class="body"><div class="mid"><div class="flow"><div class="fs"><b>회의록 열기</b><span>사람</span></div><div class="fa">→</div><div class="fs"><b>복사 · 붙여 넣기</b><span>사람</span></div><div class="fa">→</div><div class="fs"><b>형식 다시 설명</b><span>사람</span></div><div class="fa">→</div><div class="fs hl"><b>답 받기</b><span>모델</span></div><div class="fa">→</div><div class="fs"><b>표로 옮겨 저장</b><span>사람</span></div></div></div></div>
 </section>
 
-<section class="slide lt" data-title="보여 준 자료와 답">
+<section class="slide lt" data-title="자료 없이 · 자료와 함께">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">1장</span></div>
-  <h2 class="s-title sm">보여 준 자료와 답</h2>
+  <h2 class="s-title sm">자료 없이 · 자료와 함께</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="b1v"><div class="b1x"><div class="hd">안 보여 줌</div><div class="win"><small>컨텍스트 창 · 모델이 읽는 것</small><i class="q" style="--d:0.30s">질문 「보안팀 미팅 기한은?」</i></div><div class="a" style="--d:1.9s">「기한 · 다음 회의 11/17」</div><div class="tg ng" style="--d:2.5s">추측 · 지어낸 기한</div></div><div class="b1x"><div class="hd">다 보여 줌</div><div class="win over"><small>컨텍스트 창 · 모델이 읽는 것</small><i class="q" style="--d:2.90s">질문 「보안팀 미팅 기한은?」</i><i class="m" style="--d:3.15s">회의록 10/6</i><i class="m" style="--d:3.40s">회의록 10/13</i><i class="m" style="--d:3.65s">회의록 10/20</i><i class="m" style="--d:3.90s">회의록 10/27</i><i class="m" style="--d:4.15s">회의록 11/3</i><i class="m" style="--d:4.40s">회의록 11/5</i><i class="m" style="--d:4.65s">회의록 11/10</i><i class="m" style="--d:4.90s">회의록 …</i><em class="lim">한도</em></div><div class="a" style="--d:4.5s">「11/3 회의 기준으로 … 」</div><div class="tg ng" style="--d:5.1s">섞임 · 한도를 넘어 잘림</div></div><div class="b1x"><div class="hd">골라 보여 줌</div><div class="win"><small>컨텍스트 창 · 모델이 읽는 것</small><i class="q" style="--d:6.20s">질문 「보안팀 미팅 기한은?」</i><i class="m" style="--d:6.45s">11/10 회의록</i><i class="r" style="--d:6.70s">규칙 · 기한 없으면 「기한 미정」</i></div><div class="a" style="--d:7.8s">「기한 미정 · 근거: 언제까지인지 정하지 않음」</div><div class="tg ok" style="--d:8.4s">근거 있는 답</div></div></div><div class="dbnote"><span>2025 · 에이전트</span> 파일 · 도구 결과를 수십 개 읽음 → 무엇을 올릴지 고르는 일이 답을 좌우</div></div></div>
+  <div class="body"><div class="mid"><div class="b1w"><div class="b1c"><div class="hd">회의록 없이</div><div class="q" style="--d:0.3s">「보안팀 미팅 언제까지야?」</div><div class="a" style="--d:1.1s"><p>「다음 회의인 11/17 까지」</p></div><div class="tg ng" style="--d:2.1s">회의록을 본 적 없음 · 날짜를 지어냄</div></div><div class="b1c"><div class="hd">회의록을 붙여서</div><div class="q" style="--d:2.6s"><span class="att">첨부 · 2026-11-10_주간회의.md</span>「보안팀 미팅 언제까지야?」</div><div class="a" style="--d:3.4s"><p>「기한 미정 · 회의록에 「언제까지인지 정하지 않음」」</p></div><div class="tg ok" style="--d:4.4s">회의록 문장을 근거로 답함</div></div></div><div class="dbnote"><span>모델이 읽는 것</span> 대화에 들어온 글만 · 넣어 준 자료가 답을 좌우</div></div></div>
 </section>
 
 <section class="slide lt" data-title="컨텍스트">

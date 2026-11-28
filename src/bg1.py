@@ -46,13 +46,15 @@ def _win(head, blocks, ans, tag, ok, d0, over=False):
 
 
 def shown_only():
-    q = ("질문 「보안팀 미팅 기한은?」", "q")
-    a = _win("안 보여 줌", [q], "「기한 · 다음 회의 11/17」", "추측 · 지어낸 기한", False, .3)
-    b = _win("다 보여 줌", [q] + [(f"회의록 {n}", "m") for n in ("10/6", "10/13", "10/20", "10/27", "11/3", "11/5", "11/10", "…")],
-             "「11/3 회의 기준으로 … 」", "섞임 · 한도를 넘어 잘림", False, 2.9, over=True)
-    c = _win("골라 보여 줌", [q, ("11/10 회의록", "m"), ("규칙 · 기한 없으면 「기한 미정」", "r")],
-             "「기한 미정 · 근거: 언제까지인지 정하지 않음」", "근거 있는 답", True, 6.2)
-    return f'<div class="b1v">{a}{b}{c}</div>'
+    """같은 질문 · 자료 유무만 다름 — 회의록 없이 물으면 날짜를 지어냄 / 회의록을 붙이면 「기한 미정」과 근거.
+    근거: labs/meeting_agent 11/10 회의록 「준호님이 보안팀 미팅 잡기로. (언제까지인지 정하지 않음)」 · 다음 회의 11/17."""
+    q = "「보안팀 미팅 언제까지야?」"
+    left = _chat("회의록 없이", q, "<p>「다음 회의인 11/17 까지」</p>",
+                 "회의록을 본 적 없음 · 날짜를 지어냄", False, .3)
+    right = _chat("회의록을 붙여서", '<span class="att">첨부 · 2026-11-10_주간회의.md</span>' + q,
+                  "<p>「기한 미정 · 회의록에 「언제까지인지 정하지 않음」」</p>",
+                  "회의록 문장을 근거로 답함", True, 2.6)
+    return f'<div class="b1w">{left}{right}</div>'
 
 
 CSS = """
@@ -65,6 +67,8 @@ CSS = """
   .b1c .a p{margin:0; line-height:1.6;}
   .b1c table{border-collapse:collapse; width:100%; font-size:15px;} .b1c th,.b1c td{border-bottom:1px solid #D9DDE3; padding:5px 8px; text-align:left;}
   .b1c th{color:#5A6B80;}
+  .b1c .q .att{display:block; font-size:13px; font-weight:700; color:#C9D3E0; margin-bottom:4px;}
+  .b1c .a p{font-size:18px; font-weight:700;}
   .b1c .tg,.b1x .tg{font-size:15.5px; font-weight:800; padding:7px 12px; border-radius:8px; border-left:5px solid;}
   .tg.ng{background:#FDECEA; color:#C0392B; border-color:#C0392B;} .tg.ok{background:#E6F4EC; color:#1E7B45; border-color:#2E8B57;}
   .b1c .q,.b1c .a,.b1c .tg,.b1x .win i,.b1x .a,.b1x .tg,.b1x .lim,.b1p .ln,.b1pn{opacity:0; animation:b1in .45s var(--d) forwards;}
