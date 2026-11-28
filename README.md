@@ -24,7 +24,6 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 폴더 | 내용 |
 |---|---|
 | `meeting_agent/` | 공통 실습 · 회의록 정리 에이전트 · 원본 회의록 3개 · 강사용 완성본(`solution/`) |
-| `samples/` | 3-2 업무 분석 참고 · 업무 분야별 가상 데이터 (MES · 설비 · 배터리 소재 · 물류 · SAP · 보안 …) |
 
 수강생용 묶음: `docs/dl/meeting_agent.zip` (solution 제외).
 
