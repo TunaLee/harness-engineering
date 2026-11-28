@@ -77,6 +77,13 @@ def slides():
         ["test_01_서버_이름", "test_02_도구_목록", "test_03_할_일_전체", "test_04_담당자로_거르기", "test_05_기한_지남_날짜_기준",
          "test_06_회의록_원본", "test_07_캘린더_기간", "test_08_채널_하루", "test_09_할_일_추가_후_조회", "test_10_없는_번호는_오류로"])]
         + [(1.6, "done", "  Ran 10 tests · OK", "")], sp, head="터미널", req="python3 tests/mcp/test_mcp_server.py")
+    learn_term = bg1._term([
+        (.3, "dot", "● microsoft-learn - microsoft_docs_search (Teams recording expiration)", "검색"),
+        (.7, "tool", "  ⎿ Manage Teams recording expiration policy", ""),
+        (.9, "tool", "  ⎿ Manage Teams meeting recording options · Recording lifecycle", ""),
+        (1.3, "done", "✓ 기본 120일 뒤 삭제 · 관리 센터 정책으로 변경 가능", ""),
+        (1.6, "tool", "  출처 learn.microsoft.com/microsoftteams/manage-meeting-recording-options", "")], sp,
+        head="Claude Code · 예", req="Teams 회의 녹화는 며칠 뒤에 삭제돼?")
     # ── 3-2 Skill — 같은 요청을 매주 길게 → Skill 한 줄
     before = bg1._chatwin([(.2, "u", "11/3 회의록 읽고 할 일만 뽑아서, 담당 · 기한 · 근거 붙이고, 기한 없으면 비우고, 이미 있는 건 빼고, "
                                     "목록 먼저 보여 준 다음 보드에 올려 줘"),
@@ -136,7 +143,7 @@ def slides():
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
               + note("실행", "<code>python3 server.py</code> → 브라우저 · Claude Code 를 이 폴더에서 켜면 MCP 서버 연결을 묻는다"), T),
         # 3-1 MCP
-        lab("3", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
+        lab("3-1", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
             ["Claude Code 켜기 · team-board 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
             ["대화로 DB 내용이 나옴", "MCP 테스트 10개 OK"], files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
         light("MCP로 DB 보기", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>읽기 7</b><span>list_tasks · get_task · overdue_tasks<br/>'
@@ -144,31 +151,42 @@ def slides():
               '<em>delete_task · update_meeting</em> ← 5장 Hook 으로 막을 도구</span></div></div>', T),
         light("MCP 서버 테스트", '<div class="v3dT">' + test_term + '<div class="v3dK"><b>테스트가 하는 일</b><span>mcp_server.py 를 직접 띄움</span>'
               '<span>initialize → tools/list → tools/call</span><span>임시 DB 로 · 실제 데이터는 그대로</span></div></div>', T),
+        # 3-2 공개 MCP
+        lab("3-2", "공개 MCP 연결 · Microsoft Learn", T, "인터넷에 공개된 MCP 서버를 붙여 Microsoft 공식 문서를 근거로 답하게 한다",
+            ["Claude Code 에 「Microsoft Learn MCP 서버 연결해 줘」", "Claude Code 다시 켜기 · 승인 → /mcp 확인",
+             "「Teams 회의 녹화는 며칠 뒤에 삭제돼?」", "답에 붙은 출처 링크 열어 보기"],
+            ["/mcp 에 microsoft-learn · 도구 3개", "답 120일 · learn.microsoft.com 링크"],
+            mine="업무에서 자주 찾는 공식 문서 · 붙여 볼 공개 MCP 하나"),
+        light("공개 MCP로 공식 문서 찾기", '<div class="v3dT">' + learn_term + '<div class="v3dK">'
+              '<b>연결 요청</b><span>「Microsoft Learn MCP 서버 연결해 줘」</span>'
+              '<b>저장되는 것</b><span>이름 microsoft-learn<br/>주소 <code>learn.microsoft.com/api/mcp</code></span>'
+              '<b>team-board 와 차이</b><span>내 PC 프로그램 → 인터넷 주소<br/>로그인 없음 · 검색 · 읽기 도구 3개</span></div></div>'
+              + note("Microsoft 문서", '<a class="dl" href="https://learn.microsoft.com/training/support/mcp" target="_blank" rel="noopener">Microsoft Learn MCP Server</a> · 답 근거 — Teams 녹화 · 기록 기본 120일 뒤 삭제'), T),
         # 3-2 Skill
         lab("4", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
             ["Skill 없이 11/3 회의 할 일 등록 시켜 보기", "매번 붙인 설명 · 판단 기준 정리", "「방금 방식을 Skill 로」 요청", "새 대화에서 한 줄로 다시"],
-            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 3 의 team_board 폴더 그대로"),
+            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 3-1 의 team_board 폴더 그대로"),
         light("반복 업무 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
               + note("Skill 이 기억하는 것", "할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인"), T),
         light("meeting-to-tasks Skill", code(".claude/skills/meeting-to-tasks/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-to-tasks/SKILL.md", 0, 10))), T),
         # 3-3 Hook
         lab("5", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
             ["막을 도구 정하기 · update_meeting · delete_task", "막혔을 때 Claude 에게 돌려줄 이유", "Hook 요청 · settings.json 에 등록", "새 대화에서 일부러 시켜 보기"],
-            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 3 의 team_board 폴더 그대로"),
+            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 3-1 의 team_board 폴더 그대로"),
         light("DB 쓰기 막기 · Hook", f'<div class="v3dB">{hook_db}'
               + code(".claude/hooks/guard.py · 일부", esc(_read("dot_claude/hooks/guard.py", 22, 31))) + "</div>"
               + note("CLAUDE.md 와 차이", "「고치지 마」는 부탁 · Hook 은 도구가 실행되기 전에 코드로 막음"), T),
         # 3-4 Sub Agent
         lab("6", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
             ["회의록 하나 읽는 Agent 정의 · 읽기 도구만", "「회의록 3개 동시에」 요청", "메인 컨텍스트에 남은 것 보기", "합친 목록 확인 뒤 등록"],
-            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 3 의 team_board 폴더 그대로"),
+            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 3-1 의 team_board 폴더 그대로"),
         light("동시에 여러 일 · Sub Agent", '<div class="v3dT">' + sub
               + '<div class="v3dK"><b>meeting-reader</b><span>회의록 한 개만 · 읽기 도구만</span><b>메인 에이전트</b><span>나눠 맡기고 · 표 셋만 받아 합침</span>'
                 '<b>등록</b><span>확인 뒤 add_task · 4장 Skill 과 같은 규칙</span></div></div>', T),
         # 3-5 빈 기능 · E2E
         lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
             ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
-            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 3 의 team_board 폴더 그대로"),
+            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 3-1 의 team_board 폴더 그대로"),
         light("빈 기능 · F4 · F5", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "F4 · F5 만든 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>"
               + note("요청에 들어갈 것", "개발계획.md F4 · F5 · 완료 기준 · 서버 PATCH · DELETE 도 함께"), T),

@@ -17,7 +17,8 @@
 
 | 실습 | 무엇을 | 생기는 것 |
 |---|---|---|
-| 3 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
+| 3-1 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
+| 3-2 · 공개 MCP | 「Microsoft Learn MCP 서버 연결해 줘」 → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
 | 4 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
 | 5 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
 | 6 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
