@@ -427,3 +427,66 @@ CSS += """
   .b1ar .res b{font-size:28px; color:#E07A12;} .b1ar .res span{font-size:19px; font-weight:700; color:#16233A;}
   @media print{.b1pl .gr b,.b1pl .gr span,.b1pl .gr strong,.b1pl .end,.b1ar .cl,.b1ar .join,.b1ar .res{opacity:1; animation:none}}
 """
+
+
+def chat_context():
+    """대화와 컨텍스트 — 왼쪽 실제 채팅 앱 모양 · 오른쪽 컨텍스트 창(시스템 / 유저 / AI 줄).
+    턴마다 유저 말이 양쪽에 붙고 → 컨텍스트 줄이 위에서부터 차례로 깜빡(처음부터 다시 읽음) → AI 답이 양쪽에 붙음.
+    인라인 지연은 anim.SPEED 를 직접 곱함(build 의 --d 변환 대상 아님)."""
+    from anim import SPEED
+    sp = lambda x: f"{x * SPEED:.2f}s"  # noqa: E731
+    turns = [("어제 회의록 올렸어. 할 일만 뽑아 줄래?", "2026-11-10_주간회의.md",
+              "할 일은 두 개. 보안팀 미팅 잡기는 준호 님 · 기한 미정, 메일 서버 수정 배포는 정우 님 · 11/12까지."),
+             ("준호 거만 다시 보여 줘", None, "준호 님은 보안팀 미팅 잡기 하나. 기한은 회의에서 안 정함."),
+             ("그거 슬랙에 올릴 문장으로 써 줘", None, "슬랙 초안 · 준호 님, 보안팀 미팅 일정 잡아 주세요. 기한은 아직 미정.")]
+    ctx = [("시스템", "회의록 정리를 돕는다", -1)]
+    for k, (u, att, a) in enumerate(turns):
+        ctx += [("유저", u + (f" + 첨부 {att} 본문" if att else ""), k), ("AI", a, k)]
+    chat, lines = "", ""
+    reads = [.4 + 3.4 * k + .5 for k in range(3)]          # 턴마다 다시 읽기 시작
+    for k, (u, att, a) in enumerate(turns):
+        t0 = .4 + 3.4 * k
+        attc = f'<span class="att">{att}</span>' if att else ""
+        chat += f'<div class="mu" style="animation-delay:{sp(t0)}">{attc}{u}</div>'
+        chat += (f'<div class="ma" style="animation-delay:{sp(t0 + 2.0)}"><i>C</i><p>{a}</p></div>')
+    for i, (who, txt, k) in enumerate(ctx):
+        t_in = 0 if k < 0 else .4 + 3.4 * k + (0 if who == "유저" else 2.0)
+        anims = [f"b1in .3s {sp(t_in)} forwards"]
+        for r, tr in enumerate(reads):
+            if (k < r) or (k == r and who != "AI"):       # 그 턴에 이미 있는 줄만 다시 읽음
+                anims.append(f"b1fl {.5 * SPEED:.2f}s {sp(tr + .13 * i)}")
+        cls = {"시스템": "s", "유저": "u", "AI": "a"}[who]
+        lines += f'<div class="ln {cls}" style="animation:{", ".join(anims)}"><b>{who}:</b> {txt}</div>'
+    glow = "".join(f'<span class="gl" style="animation-delay:{sp(tr)}"></span>' for tr in reads)
+    return (f'<div class="b1cc"><div class="app"><div class="bar"><i>C</i><b>Claude</b></div><div class="msgs">{chat}</div>'
+            f'<div class="inp"><span>메시지 입력</span><em>↑</em></div></div>'
+            f'<div class="mid"><div class="llm">LLM{glow}</div><small>매번 처음부터<br/>전부 읽음</small></div>'
+            f'<div class="cw"><div class="ch">컨텍스트 창 · 모델이 읽는 글</div>{lines}</div></div>')
+
+
+CSS += """
+  /* 1장 · 대화와 컨텍스트 (b1cc) — 채팅 앱 + 컨텍스트 줄 */
+  .b1cc{display:grid; grid-template-columns:500px 110px 1fr; gap:16px; align-items:stretch; margin-top:4px;}
+  .b1cc .app{border:1px solid #E2E5EA; border-radius:18px; background:#FAFAF8; display:flex; flex-direction:column; overflow:hidden; height:430px; box-shadow:0 6px 18px rgba(22,35,58,.08);}
+  .b1cc .bar{display:flex; align-items:center; gap:10px; padding:11px 16px; background:#fff; border-bottom:1px solid #ECEEF2;}
+  .b1cc i{font-style:normal; width:24px; height:24px; border-radius:7px; background:#D97757; color:#fff; font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex:none;}
+  .b1cc .bar b{font-size:15px; color:#1F1F1F;}
+  .b1cc .msgs{flex:1; padding:12px 14px; display:flex; flex-direction:column; gap:9px; overflow:hidden;}
+  .b1cc .mu{align-self:flex-end; max-width:78%; background:#EFEDE8; color:#1F1F1F; font-size:14.5px; padding:9px 13px; border-radius:16px; opacity:0; animation:b1in .3s forwards;}
+  .b1cc .mu .att{display:block; font-size:12px; color:#6B6B6B; background:#fff; border:1px solid #E2E0DA; border-radius:8px; padding:4px 8px; margin-bottom:6px;}
+  .b1cc .ma{display:flex; gap:9px; align-items:flex-start; max-width:92%; opacity:0; animation:b1in .3s forwards;}
+  .b1cc .ma p{margin:0; font-size:14.5px; line-height:1.5; color:#1F1F1F;}
+  .b1cc .inp{margin:0 12px 12px; display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid #E2E5EA; border-radius:14px; padding:9px 12px;}
+  .b1cc .inp span{font-size:13.5px; color:#9A9A9A;} .b1cc .inp em{font-style:normal; width:26px; height:26px; border-radius:8px; background:#D97757; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;}
+  .b1cc .mid{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;}
+  .b1cc .llm{position:relative; width:82px; height:82px; border-radius:50%; background:#16233A; color:#fff; font-weight:800; font-size:17px; display:flex; align-items:center; justify-content:center;}
+  .b1cc .gl{position:absolute; inset:-7px; border-radius:50%; border:5px solid #F28C28; opacity:0; animation:b1gl .9s;}
+  .b1cc .mid small{font-size:13px; font-weight:700; color:#E07A12; text-align:center; line-height:1.4;}
+  .b1cc .cw{border:2px dashed #16233A; border-radius:14px; background:#FBFCFE; padding:10px 12px; display:flex; flex-direction:column; gap:5px; height:430px; overflow:hidden;}
+  .b1cc .ch{font-size:13.5px; font-weight:800; color:#5A6B80; margin-bottom:2px;}
+  .b1cc .ln{font-size:13.5px; line-height:1.45; color:#16233A; padding:5px 9px; border-radius:7px; opacity:0;}
+  .b1cc .ln b{font-weight:800;} .b1cc .ln.s b{color:#5A6B80;} .b1cc .ln.u b{color:#2F5FB3;} .b1cc .ln.a b{color:#C0612B;}
+  @keyframes b1fl{0%{background:transparent} 40%{background:#FFE3C4} 100%{background:transparent}}
+  @keyframes b1gl{0%{opacity:0} 30%{opacity:1} 100%{opacity:0}}
+  @media print{.b1cc .mu,.b1cc .ma,.b1cc .ln{opacity:1; animation:none}}
+"""
