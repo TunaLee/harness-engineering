@@ -69,7 +69,7 @@ PICKS = ["Claude가 작업할 때 참고하는 것", "프로젝트 폴더 구조
 OUTLINE = [
     None,                                                                            # 1장 = v3_c1 그대로
     PICKS + ["컨텍스트의 구성", "압축 때 하네스는 어떻게 되나", "CLAUDE.md 적용 범위", "범위가 겹칠 때의 우선순위"],
-    ["실습 앱 · 팀 업무 협업 툴", "실습 앱 폴더", "연결 규격의 부재", "USB-C 비유", "MCP 호출 순서", "노션 MCP", "슬랙 MCP", "구글 드라이브 MCP",
+    ["실습 파일", "실습 앱 · 팀 업무 협업 툴", "실습 앱 폴더", "연결 규격의 부재", "USB-C 비유", "MCP 호출 순서", "노션 MCP", "슬랙 MCP", "구글 드라이브 MCP",
      "필요한 도구만 열기", "[실습 3] MCP 연결 · DB 보기", "MCP로 DB 보기", "MCP 서버 테스트"],
     ["업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교", "좋은 Skill의 요소",
      "[실습 4] 반복 업무 → Skill", "반복 업무 → Skill", "meeting-to-tasks Skill", "SKILL.md 수정 루프"],

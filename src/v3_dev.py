@@ -113,7 +113,21 @@ def slides():
                           (1.5, "dot", "● 삭제 뒤 목록을 다시 불러오지 않음 · load() 추가", "판단"),
                           (1.9, "tool", "● Edit app/app.js", ""), (2.3, "done", "  PostToolUse · 8 passed → 통과", "")], sp,
                          head="Claude Code · 예", req="F5 삭제 버튼 고쳐 줘")
+    site = "https://tunalee.github.io/harness-engineering/dl/"
+    repo = "https://github.com/TunaLee/harness-engineering/tree/main/labs"
+    def row(f, where, what):
+        return (f'<a class="v3dLf" href="{site}{f}" target="_blank" rel="noopener" download>{f}</a>'
+                f'<span class="v3dLw">{where}</span><span>{what}</span>'
+                f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
+    files_slide = light("실습 파일",
+        '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
+        + row("my_skill.zip", "8장", "업무 도구별 Skill 예 6개")
+        + row("meeting_agent.zip", "8장", "회의록 정리 · 내 업무 하네스") + '</div>'
+        + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
+          '<span><b>3 · 폴더 열기</b>VS Code → 폴더 열기</span><span><b>4 · 실행</b><code>python3 server.py</code></span></div>'
+        + note("전체 폴더", f'<a class="dl" href="{repo}" target="_blank" rel="noopener">{repo}</a>'), T)
     return [
+        files_slide,
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
                 '<b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span>'
@@ -179,5 +193,10 @@ CSS = """
   .v3dK b{font-size:17px; color:#16233A; margin-top:8px;} .v3dK span{font-size:15px; color:#3A4657; line-height:1.5;}
   .v3dF{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px;}
   .v3dF span{background:#F4F6F9; border-radius:12px; padding:12px 14px; font-size:15px; color:#3A4657;} .v3dF b{display:block; font-size:18px; color:#16233A;}
+  .v3dL{display:grid; grid-template-columns:230px 110px 1fr; gap:14px 18px; align-items:center; background:#fff; border:1px solid #E2E5EA; border-radius:14px; padding:22px 26px;}
+  .v3dL .v3dLf{font-family:var(--mono); font-size:21px; font-weight:800; color:#F28C28; text-decoration:underline;}
+  .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
+  .v3dL span{font-size:17px; color:#3A4657;}
+  .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
   .v3dK .ng,.v3dK em{color:#C0392B; font-style:normal; font-weight:700;}
 """
