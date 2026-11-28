@@ -49,7 +49,7 @@ def part(title, without, piece, example, ch, file, text):
 
 
 def slides():
-    """평택대 교안 도입 흐름 — LLM → 도구 → AI 활용 방식의 변화 → 프롬프트 → 컨텍스트 → 에이전트 → 에이전트만의 한계 → 마구 · 하네스
+    """평택대 교안 도입 흐름 — AI 활용 방식의 변화 → 프롬프트 → 컨텍스트(한 단계만 하고 멈춤) → LLM(읽고 쓰기만) → 도구 → 에이전트 → 에이전트만의 한계 → 마구 · 하네스
     → 같은 모델 · 다른 하네스."""
     from stats_hx import src
     import pbgu
@@ -69,9 +69,6 @@ def slides():
     CE = ("Anthropic · Effective context engineering (2025.9)", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents")
     return [
         divider("01", "하네스 엔지니어링", ""),
-        # A. LLM 과 도구
-        light("LLM", ptu.llm(), T),
-        light("도구가 필요한 이유", ptu.token_pick() + note("역할", "무엇을 부를지는 LLM · 실행은 도구"), T),
         # B. AI 활용 방식의 변화 — 프롬프트 → 컨텍스트 → 에이전트 → 하네스
         light("AI 활용 방식의 변화", pbgu.shift(), T),
         light("프롬프트 엔지니어링", two(code("채팅창에 보내는 요청 한 번", esc(prompt)), code("채팅 답 예", esc(answer))), T),
@@ -79,13 +76,16 @@ def slides():
                                      ("표로 옮겨 저장", "사람")], hl=3), T),
         light("컨텍스트 엔지니어링", pbgu.ctx_eng() + src(CE), T),
         light("컨텍스트만의 한계", pbgu.ctx_limit(), T),
-        pick("채팅 → 에이전트 → 하네스", T),
+        # 컨텍스트로도 안 되는 이유 → LLM 은 읽고 쓰기만 함 → 도구 → 에이전트
+        light("LLM", ptu.llm(), T),
+        light("도구가 필요한 이유", ptu.token_pick() + note("역할", "무엇을 부를지는 LLM · 실행은 도구"), T),
         light("채팅과 에이전트", anim.chat_vs_agent(), T),
         light("신입 인턴 비유", phmap("office_worker.webp", "지시를 받아 일하는 신입", "사진 · Bill Branson (NCI) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Young_woman_working.jpg", viz2.maprows([
             ("팀장의 지시", "사용자 요청", ""), ("다음 할 일을 정함", "모델 판단", ""),
             ("파일로 직접 처리", "도구 실행", ""), ("결과를 보고 다음 일", "결과가 컨텍스트에", ""),
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
         light("에이전트 루프", anim.agent_loop(), T),
+        pick("채팅 → 에이전트 → 하네스", T),
         pick("AI가 맡을 수 있는 작업 길이 (METR)", T),
         light("에이전트만의 한계", flow([("지시 한 번", "사람"), ("도구 수십 번", "AI · 사람은 안 봄"), ("결과 보고", "AI"), ("최종 확인", "사람")], hl=1)
               + viz2.tiles([("규칙을 놓침", "「원본은 고치지 마」"), ("위험한 실행", "원본 덮어쓰기 · 슬랙 발송"),
