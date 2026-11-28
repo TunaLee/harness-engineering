@@ -341,3 +341,89 @@ CSS += """
   .b1cl .end b{font-size:26px; color:#C0392B; white-space:nowrap;} .b1cl .end span{font-size:17px; font-weight:700; color:#16233A;}
   @media print{.b1ca b,.b1ca span,.b1cl .s,.b1cl .end{opacity:1; animation:none}}
 """
+
+
+def prompt_limit():
+    """프롬프트만의 한계 — 회의 세 번 × 다섯 단계. 줄마다 칸이 차례로 켜짐 · 사람 손(빨강) 4 · 모델(남색) 1.
+    위 세 상자(노션 회의록 · 채팅창 · 내 파일)는 그대로 · 아래 표가 채워지고 끝에 「사람 손 12번」."""
+    tops = [("노션 회의록", "11/3 · 11/5 · 11/10"), ("채팅창", "붙여 넣은 글 + 질문"), ("내 파일", "할 일 표 · 사람이 저장")]
+    top = "".join(f'<div class="tp"><b>{a}</b><span>{b}</span></div>' + ('<i>⇢</i>' if k < 2 else '') for k, (a, b) in enumerate(tops))
+    steps = [("회의록 열기", 1), ("복사 · 붙여 넣기", 1), ("형식 다시 설명", 1), ("답 받기", 0), ("표 옮겨 저장", 1)]
+    head = "<em></em>" + "".join(f"<em>{n}</em>" for n, _ in steps) + "<em></em>"
+    body = ""
+    for r, day in enumerate(("11/3 회의", "11/5 회의", "11/10 회의")):
+        t0 = .4 + r * 1.1
+        body += f'<b style="--d:{t0:.1f}s">{day}</b>'
+        for k, (n, h) in enumerate(steps):
+            body += f'<span class="{"h" if h else "m"}" style="--d:{t0 + .18 * (k + 1):.2f}s">{"사람" if h else "모델"}</span>'
+        body += f'<strong style="--d:{t0 + 1.0:.1f}s">사람 손 {4 * (r + 1)}번</strong>'
+    return (f'<div class="b1pl"><div class="tops">{top}</div><div class="gr">{head}{body}</div>'
+            '<div class="end" style="--d:3.8s">회의가 늘어도 같은 손일 · 형식 설명도 매번 다시</div></div>')
+
+
+def agent_rise():
+    """에이전트가 가능해진 이유 — 세 줄기(모델 · 컨텍스트 창 · 도구 연결)가 차례로 켜지고 아래 한 칸으로 모임.
+    숫자는 1장 METR 장 · posco-dx 「주요 3사 컨텍스트 창 크기」 와 같은 출처."""
+    cols = [("모델이 좋아짐", "혼자 끝낼 수 있는 작업 길이가 계속 늘어남", "METR 작업 길이 · 다음 장"),
+            ("컨텍스트 창이 커짐", "3사 모두 약 100만 토큰 · 책 2~3권", "회의록 · 파일 · 도구 결과를 한 번에"),
+            ("도구 연결이 표준이 됨", "2023.06 도구 호출 → 2024.11 MCP", "파일 · 노션 · 슬랙을 같은 방식으로")]
+    c = "".join(f'<div class="cl" style="--d:{.3 + .6 * i:.1f}s"><b>{a}</b><span>{b}</span><small>{x}</small></div>'
+                for i, (a, b, x) in enumerate(cols))
+    return (f'<div class="b1ar"><div class="cols">{c}</div><div class="join" style="--d:2.2s">↓ ↓ ↓</div>'
+            '<div class="res" style="--d:2.4s"><b>에이전트</b><span>목표만 주면 스스로 판단 · 도구 사용 · 결과를 보고 반복</span></div></div>')
+
+
+def agent_limit():
+    """하네스가 필요해진 이유 — 도구 호출 20칸이 차례로 차고, 사람 눈은 처음(지시) · 끝(보고)에만.
+    중간에 문제 세 개가 그 자리에서 빨갛게 켜짐. 아래 띠 = 하네스 엔지니어링. 사고 예는 회의록 실습의 실제 함정."""
+    from anim import K, N, O, OK, R, S, W, _D, _t
+    D = 9
+    d = _D("b1al", D)
+    pc = lambda t: t / D * 100  # noqa: E731
+    n, X0, CW, Y = 20, 150, 44, 150
+    s = (f'<rect x="0" y="{Y - 6}" width="130" height="52" rx="12" fill="{N}"/>' + _t(65, Y + 20, "사람 · 지시", "tw", extra='style="font-size:15px"')
+         + f'<rect x="{X0 + n * CW + 12}" y="{Y - 6}" width="130" height="52" rx="12" fill="{N}"/>'
+         + _t(X0 + n * CW + 77, Y + 20, "사람 · 보고 받음", "tw", extra='style="font-size:15px"'))
+    for i in range(n):
+        x = X0 + i * CW
+        s += f'<rect x="{x}" y="{Y}" width="{CW - 6}" height="40" rx="7" fill="#F4F6F9" stroke="#D9DDE3" stroke-width="1.5"/>'
+        s += f'<rect x="{x}" y="{Y}" width="{CW - 6}" height="40" rx="7" fill="{K}" {d.show(pc(.4 + i * .22))}/>'
+    s += (f'<path d="M{X0} {Y + 58} V{Y + 68} H{X0 + n * CW - 6} V{Y + 58}" fill="none" stroke="{S}" stroke-width="2"/>'
+          + _t(X0 + n * CW / 2, Y + 88, "도구 호출 수십 번 · 사람은 안 봄", "tn", extra=f'style="fill:{S};font-size:15px"'))
+    s += _t(X0 + n * CW / 2, Y - 30, "에이전트가 일하는 동안", "tn", extra='style="font-size:15px"')
+    probs = [(6, "규칙을 놓침", "대화가 길어져 「원본은 고치지 마」 잊음", 1.8), (13, "위험한 실행", "원본 회의록 오타를 고쳐 덮어씀", 3.4),
+             (19, "덜 된 결과", "원본 대조 없이 「다 했다」", 4.8)]
+    for i, (k, h, sub, t) in enumerate(probs):
+        x = X0 + k * CW
+        bx = min(max(x - 120, 0), 1160 - 250)
+        s += (f'<g {d.show(pc(t))}><rect x="{x}" y="{Y}" width="{CW - 6}" height="40" rx="7" fill="{R}"/>'
+              f'<path d="M{x + 19} {Y + 108} V{Y + 128}" stroke="{R}" stroke-width="2.5"/>'
+              f'<rect x="{bx}" y="{Y + 130}" width="250" height="64" rx="12" fill="#FDECEA" stroke="{R}" stroke-width="2"/>'
+              + _t(bx + 14, Y + 152, h, "tn", "start", f'style="fill:{R};font-size:16px"') + _t(bx + 14, Y + 178, sub, "ts", "start", 'style="font-size:13px"') + "</g>")
+    s += (f'<g {d.show(pc(6.4))}><rect x="0" y="{Y + 222}" width="1160" height="50" rx="25" fill="{O}"/>'
+          + _t(580, Y + 247, "모델 밖에서 규칙 · 막기 · 확인을 설계 = 하네스 엔지니어링", "tw", extra='style="font-size:17px"') + "</g>")
+    return d.svg(1160, 430, s)
+
+
+CSS += """
+  /* 1장 · 프롬프트만의 한계 (b1pl) */
+  .b1pl .tops{display:grid; grid-template-columns:1fr 40px 1fr 40px 1fr; align-items:center; margin:4px 0 16px;}
+  .b1pl .tp{border:2px solid #D9DDE3; border-radius:12px; background:#fff; padding:10px 14px; text-align:center;}
+  .b1pl .tp b{display:block; font-size:17px; color:#16233A;} .b1pl .tp span{font-size:13.5px; color:#5A6B80;}
+  .b1pl .tops i{font-style:normal; text-align:center; font-size:24px; color:#C0392B;}
+  .b1pl .gr{display:grid; grid-template-columns:110px repeat(5,1fr) 130px; gap:8px 10px; align-items:center;}
+  .b1pl .gr em{font-style:normal; font-size:14px; font-weight:800; color:#5A6B80; text-align:center;}
+  .b1pl .gr b{font-size:16px; color:#16233A; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1pl .gr span{text-align:center; font-size:15px; font-weight:800; border-radius:10px; padding:11px 0; color:#fff; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1pl .gr span.h{background:#C0392B;} .b1pl .gr span.m{background:#1F3A5F;}
+  .b1pl .gr strong{font-size:16px; color:#C0392B; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1pl .end{margin-top:16px; background:#FDECEA; border:2px solid #C0392B; border-radius:12px; padding:12px; text-align:center; font-size:18px; font-weight:800; color:#C0392B; opacity:0; animation:b1in .4s var(--d) forwards;}
+  /* 1장 · 에이전트가 가능해진 이유 (b1ar) */
+  .b1ar .cols{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:12px;}
+  .b1ar .cl{border:2px solid #1F3A5F; border-top:8px solid #1F3A5F; border-radius:14px; background:#fff; padding:20px; display:flex; flex-direction:column; gap:10px; opacity:0; animation:b1in .4s var(--d) forwards;}
+  .b1ar .cl b{font-size:22px; color:#16233A;} .b1ar .cl span{font-size:17px; font-weight:700; color:#1F3A5F;} .b1ar .cl small{font-size:14px; color:#5A6B80;}
+  .b1ar .join{text-align:center; font-size:26px; font-weight:900; color:#F28C28; letter-spacing:150px; margin:8px 0; opacity:0; animation:b1in .3s var(--d) forwards;}
+  .b1ar .res{display:flex; align-items:center; gap:22px; background:#FFF3E6; border:3px solid #F28C28; border-radius:16px; padding:18px 26px; opacity:0; animation:b1in .4s var(--d) forwards;}
+  .b1ar .res b{font-size:28px; color:#E07A12;} .b1ar .res span{font-size:19px; font-weight:700; color:#16233A;}
+  @media print{.b1pl .gr b,.b1pl .gr span,.b1pl .gr strong,.b1pl .end,.b1ar .cl,.b1ar .join,.b1ar .res{opacity:1; animation:none}}
+"""
