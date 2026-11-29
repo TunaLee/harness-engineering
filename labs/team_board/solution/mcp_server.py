@@ -1,6 +1,6 @@
 """팀 업무 협업 툴 MCP 서버 — 할 일 · 회의록 · 캘린더 · 팀 채널 도구 11개. 파이썬 표준 라이브러리만.
 
-Claude Code 는 이 폴더의 .mcp.json 을 보고 띄운다 (처음 한 번 승인 · /mcp 에서 확인). 직접 등록하려면
+3장 실습 완성본 · 이 폴더 맨 위로 복사. Claude Code 는 .mcp.json 을 보고 띄운다 (처음 한 번 승인 · /mcp 에서 확인). 직접 등록하려면
     claude mcp add team-board -- python3 mcp_server.py
 
 읽기   list_tasks · get_task · overdue_tasks · list_meetings · get_meeting · list_events · list_messages

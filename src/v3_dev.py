@@ -119,7 +119,7 @@ def setup_slides():
         _files_slide(),
         _step(5, "폴더 열기 · 신뢰", _annot("lab12_trust.webp", "폴더 신뢰 확인 창", [("①", 17, 80, 40, 8)]),
               [("열기", "File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O"), ("① 신뢰", "Yes, I trust the authors"),
-               ("확인", "왼쪽 탐색기에 app · server.py · .mcp.json")], "VS Code 문서 (Microsoft) · CC BY 3.0"),
+               ("확인", "왼쪽 탐색기에 app · server.py · MCP_도구.md")], "VS Code 문서 (Microsoft) · CC BY 3.0"),
         _step(6, "협업 툴 켜기", run,
               [("방법 ① Claude 에게", "「실행에 필요한 것 세팅하고 켜 줘」 → 설치 · 실행 허용"),
                ("Python 이 없으면", "Claude 가 확인 · 내 PC 에 맞는 설치 명령 · 허용은 사람이"),
@@ -134,9 +134,8 @@ TREE = ("team_board/\n"
         "├── server.py             서버 · API\n"
         "├── seed.py · store.py    mock 데이터 · DB 열기\n"
         "├── data/board.db         데이터 한 곳 (SQLite)\n"
-        "├── mcp_server.py         MCP 서버 team-board · 도구 11개\n"
-        "├── .mcp.json             Claude Code 가 MCP 서버를 띄우는 설정\n"
-        "├── tests/mcp/            MCP 서버 테스트 예제\n"
+        "├── MCP_도구.md           만들 MCP 도구 11개 · 3장 실습\n"
+        "├── tests/mcp/            MCP 서버 확인용 테스트\n"
         "├── tests/e2e/            E2E 테스트 자리 · 실습에서 만듦\n"
         "└── 개발계획.md            지금 기능 · 새 요청 · 기획자가 채울 칸")
 
@@ -178,8 +177,15 @@ def slides():
         (.8, "tool", "  ⎿ 인증 방식 비교표 · 진행 중 · 11/20", ""),
         (1.2, "dot", "● team-board - list_events (from: 11/17, to: 11/17)", "읽기"),
         (1.5, "tool", "  ⎿ 주간 회의 · 프로모션 1일차 점검 · 1:1", ""),
-        (1.9, "done", "✓ 이준호 님 할 일 2개 · 내일 회의 3개", "")], sp,
-        head="Claude Code · team_board", req="이준호 할 일이랑 내일 일정 보여 줘")
+        (1.9, "done", "✓ 이준호 님 할 일 2개 · 11/17 회의 3개", "")], sp,
+        head="MCP 도구 있을 때 · 예", req="이준호 할 일이랑 11/17 일정 보여 줘")
+    raw_term = bg1._term([
+        (.3, "dot", "● Read store.py · seed.py", "DB 찾기"),
+        (.7, "bad", "● Bash sqlite3 data/board.db .schema", "승인 요청"),
+        (1.1, "bad", "● Bash sqlite3 … from tasks where owner = '이준호'", "승인 요청"),
+        (1.5, "bad", "● Bash sqlite3 … from events where date = '2026-11-17'", "승인 요청"),
+        (1.9, "done", "✓ 이준호 님 할 일 2개 · 11/17 회의 3개", "")], sp,
+        head="MCP 도구 없을 때 · 예", req="이준호 할 일이랑 11/17 일정 보여 줘")
     test_term = bg1._term([(.2 + .12 * i, "tool", f"  {n} ... ok", "") for i, n in enumerate(
         ["test_01_서버_이름", "test_02_도구_목록", "test_03_할_일_전체", "test_04_담당자로_거르기", "test_05_기한_지남_날짜_기준",
          "test_06_회의록_원본", "test_07_캘린더_기간", "test_08_채널_하루", "test_09_할_일_추가_후_조회", "test_10_없는_번호는_오류로"])]
@@ -242,12 +248,19 @@ def slides():
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
               + note(".claude/", "아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다"), T),
         # 3-1 MCP
-        lab("3-1", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
-            ["폴더의 .mcp.json · team-board 등록돼 있음", "Claude Code 켜기 · 사용 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
-            ["대화로 DB 내용이 나옴", "MCP 테스트 10개 OK"], files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
-        light("MCP로 DB 보기", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>읽기 7</b><span>list_tasks · get_task · overdue_tasks<br/>'
-              'list_meetings · get_meeting<br/>list_events · list_messages</span><b>쓰기 4</b><span>add_task · update_task_status<br/>'
-              '<em>delete_task · update_meeting</em> ← 5장 Hook 으로 막을 도구</span></div></div>', T),
+        lab("3-1", "MCP 도구 만들기", T, "협업 툴 DB 를 읽는 MCP 도구를 직접 만들고, 도구가 없을 때와 있을 때를 비교한다",
+            ["도구 없이 이준호 할 일 · 11/17 일정 물어보기", "MCP_도구.md 에서 만들 도구 확인", "MCP 서버 만들고 이 폴더에 연결 요청",
+             "Claude Code 다시 켜기 · 승인 → /mcp 도구 11개", "같은 질문 다시 · MCP 테스트 실행"],
+            ["mcp_server.py · .mcp.json", "도구 없을 때 · 있을 때 차이", "MCP 테스트 10개 OK"],
+            files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
+        light("도구 없는 DB 조회", '<div class="v3dT">' + raw_term + '<div class="v3dK"><b>도구 없음</b><span>코드 · DB 구조부터 읽음</span>'
+              '<span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 막을 이름이 없음</span></div></div>', T),
+        light("만들 MCP 도구", '<div class="v3dW wide">' + hx_table(["MCP_도구.md · 읽기", "받는 값", "돌려줄 것"], [[c.strip() for c in l.strip("|").split("|")] for l in _read_lab("MCP_도구.md", "| list_tasks", 7).splitlines()])
+              + '<div class="v3dK"><b>요청에 들어갈 것</b><span>목표 · 협업 툴 DB 를 도구로</span><span>입력 · MCP_도구.md · store.py</span>'
+              '<span>산출물 · MCP 서버 · 이 폴더에 연결</span><span>하지 말 것 · data/board.db 직접 고치기</span>'
+              '<b>쓰기 4</b><span>add_task · update_task_status<br/><em>delete_task · update_meeting</em> ← 5장 Hook</span></div></div>', T),
+        light("MCP 도구 DB 조회", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>도구 있음</b><span>도구 이름 · 값만 골라 부름</span>'
+              '<span>SQL · DB 구조를 몰라도 됨</span><span>도구 단위로 허용 · 막기 → 5장 Hook</span></div></div>', T),
         light("MCP 서버 테스트", '<div class="v3dT">' + test_term + '<div class="v3dK"><b>테스트가 하는 일</b><span>mcp_server.py 를 직접 띄움</span>'
               '<span>initialize → tools/list → tools/call</span><span>임시 DB 로 · 실제 데이터는 그대로</span></div></div>', T),
         # 3-2 공개 MCP

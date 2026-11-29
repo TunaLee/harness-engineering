@@ -1,4 +1,4 @@
-"""DB 한 곳 — data/board.db (SQLite). server.py · mcp_server.py 가 같이 쓴다. 처음 열 때 seed.py 의 mock 데이터를 넣는다."""
+"""DB 한 곳 — data/board.db (SQLite). server.py · mcp_server.py(3장 실습에서 만듦) 가 같이 쓴다. 처음 열 때 seed.py 의 mock 데이터를 넣는다."""
 import os
 import sqlite3
 from pathlib import Path

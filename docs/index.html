@@ -1698,7 +1698,7 @@ claude                                       # ③ 실습 폴더에서 · 처음
   <div class="eyebrow"><span class="tag">2장</span></div>
   <h2 class="s-title sm">실습 2 · 5단계 폴더 열기 · 신뢰</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dP"><div><figure class="v3dN"><div class="v3dNw"><img src="img/lab12_trust.webp" alt="폴더 신뢰 확인 창"/><div class="v3dB2" style="--d:0.24s; left:17%; top:80%; width:40%; height:8%"><em>①</em></div></div></figure></div><div class="v3dPr"><span><b>열기</b>File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O</span><span><b>① 신뢰</b>Yes, I trust the authors</span><span><b>확인</b>왼쪽 탐색기에 app · server.py · .mcp.json</span></div></div><div class="dbnote"><span>화면</span> VS Code 문서 (Microsoft) · CC BY 3.0</div></div></div>
+  <div class="body"><div class="mid"><div class="v3dP"><div><figure class="v3dN"><div class="v3dNw"><img src="img/lab12_trust.webp" alt="폴더 신뢰 확인 창"/><div class="v3dB2" style="--d:0.24s; left:17%; top:80%; width:40%; height:8%"><em>①</em></div></div></figure></div><div class="v3dPr"><span><b>열기</b>File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O</span><span><b>① 신뢰</b>Yes, I trust the authors</span><span><b>확인</b>왼쪽 탐색기에 app · server.py · MCP_도구.md</span></div></div><div class="dbnote"><span>화면</span> VS Code 문서 (Microsoft) · CC BY 3.0</div></div></div>
 </section>
 
 <section class="slide lt" data-title="실습 2 · 6단계 협업 툴 켜기">
@@ -1727,9 +1727,8 @@ claude                                       # ③ 실습 폴더에서 · 처음
 ├── server.py             서버 · API
 ├── seed.py · store.py    mock 데이터 · DB 열기
 ├── data/board.db         데이터 한 곳 (SQLite)
-├── mcp_server.py         MCP 서버 team-board · 도구 11개
-├── .mcp.json             Claude Code 가 MCP 서버를 띄우는 설정
-├── tests/mcp/            MCP 서버 테스트 예제
+├── MCP_도구.md           만들 MCP 도구 11개 · 3장 실습
+├── tests/mcp/            MCP 서버 확인용 테스트
 ├── tests/e2e/            E2E 테스트 자리 · 실습에서 만듦
 └── 개발계획.md            지금 기능 · 새 요청 · 기획자가 채울 칸</code></pre></div><div class="dbnote"><span>.claude/</span> 아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다</div></div></div>
 </section>
@@ -1900,24 +1899,40 @@ claude                                       # ③ 실습 폴더에서 · 처음
   <div class="body"><div class="mid"><div class="v2pair"><div class="v2p"><div class="v2ph">열어 둘 것</div><div class="v2pc" style="--d:0.00s"><b>찾기 · 읽기</b><span>notion-search · notion-fetch</span></div><div class="v2pc" style="--d:0.05s"><b>이유</b><span>회의록을 읽어야 정리 가능</span></div></div><div class="v2p on"><div class="v2ph">막을 것</div><div class="v2pc" style="--d:0.00s"><b>고치기 · 지우기</b><span>notion-update-page · notion-delete-pages</span></div><div class="v2pc" style="--d:0.05s"><b>만들기</b><span>notion-create-pages · 정리는 out/ 파일로</span></div></div></div><div class="dbnote"><span>기준</span> 실습 업무에 필요 없는 쓰기 도구는 처음부터 닫기</div></div></div>
 </section>
 
-<section class="slide lt labs" data-title="[실습 3-1] MCP 연결 · DB 보기">
+<section class="slide lt labs" data-title="[실습 3-1] MCP 도구 만들기">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">3장</span><span class="labtag">실습 3-1</span></div>
-  <h2 class="s-title sm">MCP 연결 · DB 보기</h2>
+  <h2 class="s-title sm">MCP 도구 만들기</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다</p><div class="lf">사용 파일 · <a class="dl" href="dl/team_board.zip" download>team_board.zip</a></div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>폴더의 .mcp.json · team-board 등록돼 있음</li><li>Claude Code 켜기 · 사용 승인</li><li>/mcp 에서 도구 11개 확인</li><li>할 일 · 일정 · 회의록 물어보기</li><li>MCP 서버 테스트 실행</li></ol></div>
-    <div class="lc done"><div class="lh">완료 기준</div><ul><li>대화로 DB 내용이 나옴</li><li>MCP 테스트 10개 OK</li></ul></div>
+    <div class="lc goal"><div class="lh">목표</div><p>협업 툴 DB 를 읽는 MCP 도구를 직접 만들고, 도구가 없을 때와 있을 때를 비교한다</p><div class="lf">사용 파일 · <a class="dl" href="dl/team_board.zip" download>team_board.zip</a></div></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>도구 없이 이준호 할 일 · 11/17 일정 물어보기</li><li>MCP_도구.md 에서 만들 도구 확인</li><li>MCP 서버 만들고 이 폴더에 연결 요청</li><li>Claude Code 다시 켜기 · 승인 → /mcp 도구 11개</li><li>같은 질문 다시 · MCP 테스트 실행</li></ol></div>
+    <div class="lc done"><div class="lh">완료 기준</div><ul><li>mcp_server.py · .mcp.json</li><li>도구 없을 때 · 있을 때 차이</li><li>MCP 테스트 10개 OK</li></ul></div>
   </div></div>
 </section>
 
-<section class="slide lt" data-title="MCP로 DB 보기">
+<section class="slide lt" data-title="도구 없는 DB 조회">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">3장</span></div>
-  <h2 class="s-title sm">MCP로 DB 보기</h2>
+  <h2 class="s-title sm">도구 없는 DB 조회</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · team_board</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 내일 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● team-board - list_tasks (owner: 이준호)<u>읽기</u></div><div class="l tool" style="animation-delay:0.36s">  ⎿ 보안팀 미팅 잡기 · 할 일 · 기한 미정</div><div class="l tool" style="animation-delay:0.48s">  ⎿ 인증 방식 비교표 · 진행 중 · 11/20</div><div class="l dot" style="animation-delay:0.72s">● team-board - list_events (from: 11/17, to: 11/17)<u>읽기</u></div><div class="l tool" style="animation-delay:0.90s">  ⎿ 주간 회의 · 프로모션 1일차 점검 · 1:1</div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 내일 회의 3개</div></div></div><div class="v3dK"><b>읽기 7</b><span>list_tasks · get_task · overdue_tasks<br/>list_meetings · get_meeting<br/>list_events · list_messages</span><b>쓰기 4</b><span>add_task · update_task_status<br/><em>delete_task · update_meeting</em> ← 5장 Hook 으로 막을 도구</span></div></div></div></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>MCP 도구 없을 때 · 예</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 11/17 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● Read store.py · seed.py<u>DB 찾기</u></div><div class="l bad" style="animation-delay:0.42s">● Bash sqlite3 data/board.db .schema<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.66s">● Bash sqlite3 … from tasks where owner = '이준호'<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.90s">● Bash sqlite3 … from events where date = '2026-11-17'<u>승인 요청</u></div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 11/17 회의 3개</div></div></div><div class="v3dK"><b>도구 없음</b><span>코드 · DB 구조부터 읽음</span><span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 막을 이름이 없음</span></div></div></div></div>
+</section>
+
+<section class="slide lt" data-title="만들 MCP 도구">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">3장</span></div>
+  <h2 class="s-title sm">만들 MCP 도구</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="v3dW wide"><table class="dbt"><thead><tr><th>MCP_도구.md · 읽기</th><th>받는 값</th><th>돌려줄 것</th></tr></thead><tbody><tr><td>list_tasks</td><td>owner · status (둘 다 없어도 됨)</td><td>할 일 목록</td></tr><tr><td>get_task</td><td>id</td><td>할 일 한 건 · 없는 번호면 오류</td></tr><tr><td>overdue_tasks</td><td>today (없으면 오늘)</td><td>기한 지났는데 완료 아닌 할 일 · 기한 미정 제외</td></tr><tr><td>list_meetings</td><td>없음</td><td>회의록 번호 · 날짜 · 제목 · 참석</td></tr><tr><td>get_meeting</td><td>id</td><td>회의록 원본 전체</td></tr><tr><td>list_events</td><td>from · to</td><td>그 기간 캘린더 일정</td></tr><tr><td>list_messages</td><td>date (없으면 전체)</td><td>팀 채널 메시지</td></tr></tbody></table><div class="v3dK"><b>요청에 들어갈 것</b><span>목표 · 협업 툴 DB 를 도구로</span><span>입력 · MCP_도구.md · store.py</span><span>산출물 · MCP 서버 · 이 폴더에 연결</span><span>하지 말 것 · data/board.db 직접 고치기</span><b>쓰기 4</b><span>add_task · update_task_status<br/><em>delete_task · update_meeting</em> ← 5장 Hook</span></div></div></div></div>
+</section>
+
+<section class="slide lt" data-title="MCP 도구 DB 조회">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">3장</span></div>
+  <h2 class="s-title sm">MCP 도구 DB 조회</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>MCP 도구 있을 때 · 예</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 11/17 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● team-board - list_tasks (owner: 이준호)<u>읽기</u></div><div class="l tool" style="animation-delay:0.36s">  ⎿ 보안팀 미팅 잡기 · 할 일 · 기한 미정</div><div class="l tool" style="animation-delay:0.48s">  ⎿ 인증 방식 비교표 · 진행 중 · 11/20</div><div class="l dot" style="animation-delay:0.72s">● team-board - list_events (from: 11/17, to: 11/17)<u>읽기</u></div><div class="l tool" style="animation-delay:0.90s">  ⎿ 주간 회의 · 프로모션 1일차 점검 · 1:1</div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 11/17 회의 3개</div></div></div><div class="v3dK"><b>도구 있음</b><span>도구 이름 · 값만 골라 부름</span><span>SQL · DB 구조를 몰라도 됨</span><span>도구 단위로 허용 · 막기 → 5장 Hook</span></div></div></div></div>
 </section>
 
 <section class="slide lt" data-title="MCP 서버 테스트">

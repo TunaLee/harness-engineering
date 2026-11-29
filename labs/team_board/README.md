@@ -3,7 +3,7 @@
 > ※ 사람 · 회의 · 일정 · 메시지는 모두 실습용 가상 자료입니다. 11월 한 마케팅팀 이야기입니다.
 
 할 일 보드 · 회의록 · 캘린더 · 팀 채널이 있는 작은 협업 툴이다. **개발계획.md 에 팀장 메시지가 있다 — 7장에서 니즈를 정리하고, 개발 하네스(Agent · Skill)를 직접 만들어 개발까지 맡긴다.**
-데이터는 `data/board.db` 하나에 있고, MCP 서버(`team-board`)로 Claude Code 가 같은 데이터를 읽고 쓴다.
+데이터는 `data/board.db` 하나에 있다. Claude Code 가 이 데이터를 읽고 쓰는 MCP 서버(`team-board`)는 3장에서 `MCP_도구.md` 를 보고 직접 만든다.
 `.claude/` 는 처음엔 없다 — 실습마다 Claude 와 함께 하나씩 만든다.
 
 ## 준비 (한 번만)
@@ -11,14 +11,13 @@
 1. Python 3.10 이상 · Node.js 18 이상 · Claude Code
 2. 이 폴더를 VS Code 로 열고 `python3 server.py` (Windows 는 `python`) → http://127.0.0.1:8800
    - 터미널이 낯설거나 Python 이 없으면 Claude Code 에 "이 폴더 실행에 필요한 것 세팅하고 켜 줘" → 설치 · 실행 명령은 확인하고 허용
-3. Claude Code 를 이 폴더에서 켜면 `.mcp.json` 의 `team-board` 서버를 쓸지 묻는다 → 승인 → `/mcp` 에 보이면 연결됨
-4. E2E 테스트용: `npm install` · `npx playwright install chromium`
+3. E2E 테스트용: `npm install` · `npx playwright install chromium`
 
 ## 실습 — 덱 3 ~ 8장 · 한 단계씩
 
 | 실습 | 무엇을 | 생기는 것 |
 |---|---|---|
-| 3-1 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
+| 3-1 · MCP 만들기 | 도구 없이 「이준호 할 일이랑 11/17 일정」 → `MCP_도구.md` 대로 MCP 서버 만들고 연결 → 다시 켜기 · 승인 → 같은 질문 · `python3 tests/mcp/test_mcp_server.py` | `mcp_server.py` · `.mcp.json` · 도구 없을 때 · 있을 때 차이 · 테스트 10개 OK |
 | 3-2 · 공개 MCP | "Microsoft Learn MCP 서버 연결해 줘" → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
 | 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
@@ -43,5 +42,5 @@
 
 ## 막히면
 
-`solution/` (강사용) — `app/` · `server.py` 완성본, `개발계획.md` 채운 예, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `CLAUDE.md` 를 이 폴더 맨 위로.
+`solution/` (강사용) — `mcp_server.py` · `.mcp.json` (3장 · 이 폴더 맨 위로), `app/` · `server.py` 완성본, `개발계획.md` 채운 예, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `CLAUDE.md` 를 이 폴더 맨 위로.
 처음 상태로 되돌리기: 서버를 끄고 `data/board.db` 를 지운 뒤 다시 켠다.
