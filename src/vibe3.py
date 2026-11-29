@@ -73,7 +73,7 @@ OUTLINE = [
      "필요한 도구만 열기", "[실습 3-1] MCP 도구 만들기", "기본 도구 DB 조회", "MCP 도구 정하기", "MCP 도구 DB 조회", "기본 도구 vs MCP 도구",
      "[실습 3-2] 공개 MCP 연결 · Microsoft Learn", "공개 MCP로 공식 문서 찾기"],
     ["업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교",
-     "[실습 4-1] 회의 브리핑 → Skill", "브리핑 프롬프트", "프롬프트 → Skill", "meeting-brief Skill", "SKILL.md 수정 루프",
+     "[실습 4-1] 회의 브리핑 → Skill", "브리핑 프롬프트", "프롬프트 → Skill", "meeting-brief Skill",
      "[실습 4-2] 내 반복 업무 → Skill", "내 반복 업무 후보"],
     ["Replit 운영 DB 삭제 사고", "프롬프트 주입", "3중 차단 장치", "허용 · 확인 · 차단 목록", "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서",
      "[실습 5-1] DB 쓰기 막기 → Hook", "DB 쓰기 막기 · Hook", "민감정보 · 외부 공유 가드레일",
