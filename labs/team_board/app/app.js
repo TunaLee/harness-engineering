@@ -1,5 +1,4 @@
-// 팀 할 일 보드 — 개발계획.md F1 ~ F5. 할 일은 서버(data/board.db)에 저장된다.
-// 아직 만들지 않은 것: F4 기한 지남 표시 · F5 상태 변경 · 삭제 (TODO 표시)
+// 팀 할 일 보드 — 개발계획.md F1 ~ F3. 할 일은 서버(data/board.db)에 저장된다.
 const TEAM = ["김하늘", "이준호", "박서연", "최민재"];
 const STEPS = ["할 일", "진행 중", "완료"];
 
@@ -11,7 +10,7 @@ const api = async (path, opt = {}) => {
 };
 const md = (d) => (d ? `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}` : "기한 미정");
 
-// TODO F4 기한 지남 — 기한이 오늘보다 앞이고 완료가 아니면 true
+// 기한 지남 표시 자리 — 지금은 늘 false
 const late = (t) => false;
 
 let tasks = [];
@@ -64,13 +63,9 @@ function openDetail(id) {
   opened = tasks.find((t) => t.id === id);
   $("dTitle").textContent = opened.title;
   $("dInfo").textContent = `${opened.owner} · ${md(opened.due)} · ${opened.status}`;
-  $("dTodo").textContent = "";
   $("detail").showModal();
 }
 $("dClose").onclick = () => $("detail").close();
 
-// TODO F5 상태 변경 · 삭제 — 「다음 단계」 · 「이전 단계」 · 「삭제」 버튼 (서버 PATCH · DELETE 도 함께)
-// 시작 버전: 버튼을 누르면 아직 없는 기능이라고만 알린다 (F5 를 만들 때 이 부분을 바꾼다)
-["dNext", "dPrev", "dDel"].forEach((id) => ($(id).onclick = () => ($("dTodo").textContent = "아직 없는 기능")));
 
 load();

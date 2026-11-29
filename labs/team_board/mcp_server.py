@@ -27,7 +27,7 @@ TOOLS = [
     {"name": "get_task", "description": "할 일 한 건.", "inputSchema": obj(ID, ["id"])},
     {"name": "overdue_tasks", "description": "기한이 지났는데 완료가 아닌 할 일. 기한 미정은 뺀다.",
      "inputSchema": obj({"today": {"type": "string", "description": "기준 날짜 YYYY-MM-DD · 없으면 오늘"}})},
-    {"name": "add_task", "description": "할 일 추가. 상태는 「할 일」.",
+    {"name": "add_task", "description": "할 일 추가. 상태는 할 일.",
      "inputSchema": obj({"title": {"type": "string"}, "owner": {"type": "string", "enum": seed.TEAM},
                          "due": {"type": "string", "description": "YYYY-MM-DD · 없으면 기한 미정"}, "source": {"type": "string"}}, ["title", "owner"])},
     {"name": "update_task_status", "description": "할 일 상태 바꾸기.", "inputSchema": obj({**ID, "status": ST}, ["id", "status"])},

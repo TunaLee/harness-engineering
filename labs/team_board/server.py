@@ -6,9 +6,9 @@
 
 API
     GET    /api/tasks · /api/meetings · /api/meetings/<id> · /api/events · /api/messages
-    POST   /api/tasks               {"title", "owner", "due"}   새 할 일 · 상태는 「할 일」
-    PATCH  /api/tasks/<id>          {"status"}                  상태 바꾸기   ← 아직 없음 (개발계획.md F5)
-    DELETE /api/tasks/<id>                                      삭제         ← 아직 없음 (개발계획.md F5)
+    POST   /api/tasks               {"title", "owner", "due"}   새 할 일 · 상태는 할 일
+    PATCH  /api/tasks/<id>          {"status"}                  상태 바꾸기   ← 아직 없음
+    DELETE /api/tasks/<id>                                      삭제         ← 아직 없음
 """
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -68,12 +68,12 @@ class H(BaseHTTPRequestHandler):
             cur = con.execute("insert into tasks (title, owner, due, source) values (?, ?, ?, '보드')", (title, owner, due))
         self._json(201, rows("select * from tasks where id = ?", (cur.lastrowid,))[0])
 
-    # TODO F5 — PATCH /api/tasks/<id> {"status"} · DELETE /api/tasks/<id>
+    # PATCH · DELETE — 아직 없음
     def do_PATCH(self):
-        self._json(501, {"error": "아직 만들지 않음 · 개발계획.md F5"})
+        self._json(501, {"error": "아직 없는 주소"})
 
     def do_DELETE(self):
-        self._json(501, {"error": "아직 만들지 않음 · 개발계획.md F5"})
+        self._json(501, {"error": "아직 없는 주소"})
 
     def log_message(self, *a):
         pass

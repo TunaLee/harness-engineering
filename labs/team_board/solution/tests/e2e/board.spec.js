@@ -36,7 +36,7 @@ test("F3 · 할 일이 비면 저장하지 않음", async ({ page }) => {
   await expect(page.locator("#err")).toHaveText("할 일을 적어야 저장된다");
 });
 
-test("F4 · 기한 지남은 빨간 테두리 · 「기한 지남」 · 칸 맨 위", async ({ page }) => {
+test("F4 · 기한 지남은 빨간 테두리 · 기한 지남 · 칸 맨 위", async ({ page }) => {
   await addTask(page, "어제까지 할 일", "박서연", yesterday());
   const c = card(page, "어제까지 할 일");
   await expect(c).toHaveClass(/late/);

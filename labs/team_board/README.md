@@ -2,7 +2,7 @@
 
 > ※ 사람 · 회의 · 일정 · 메시지는 모두 실습용 가상 자료입니다. 11월 한 마케팅팀 이야기입니다.
 
-할 일 보드 · 회의록 · 캘린더 · 팀 채널이 있는 작은 협업 툴이다. **기능 두 개(F4 · F5)가 아직 없다.**
+할 일 보드 · 회의록 · 캘린더 · 팀 채널이 있는 작은 협업 툴이다. **팀장의 새 요청 두 개가 개발계획.md 에 있다 — 7장에서 Agent 팀이 기획부터 개발까지 한다.**
 데이터는 `data/board.db` 하나에 있고, MCP 서버(`team-board`)로 Claude Code 가 같은 데이터를 읽고 쓴다.
 `.claude/` 는 처음엔 없다 — 실습마다 Claude 와 함께 하나씩 만든다.
 
@@ -10,7 +10,7 @@
 
 1. Python 3.10 이상 · Node.js 18 이상 · Claude Code
 2. 이 폴더를 VS Code 로 열고 `python3 server.py` (Windows 는 `python`) → http://127.0.0.1:8800
-   - 터미널이 낯설거나 Python 이 없으면 Claude Code 에 「이 폴더 실행에 필요한 것 세팅하고 켜 줘」 → 설치 · 실행 명령은 확인하고 허용
+   - 터미널이 낯설거나 Python 이 없으면 Claude Code 에 "이 폴더 실행에 필요한 것 세팅하고 켜 줘" → 설치 · 실행 명령은 확인하고 허용
 3. Claude Code 를 이 폴더에서 켜면 `.mcp.json` 의 `team-board` 서버를 쓸지 묻는다 → 승인 → `/mcp` 에 보이면 연결됨
 4. E2E 테스트용: `npm install` · `npx playwright install chromium`
 
@@ -19,29 +19,29 @@
 | 실습 | 무엇을 | 생기는 것 |
 |---|---|---|
 | 3-1 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
-| 3-2 · 공개 MCP | 「Microsoft Learn MCP 서버 연결해 줘」 → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
+| 3-2 · 공개 MCP | "Microsoft Learn MCP 서버 연결해 줘" → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
 | 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
 | 5-1 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
 | 5-2 · 내 Hook | 전화번호 저장 거부 · 완료 처리 확인 · 근거 열 점검 · 끝 알림 중 하나 → 언제 · 무엇을 · 막을지 정해 Hook 으로 | `.claude/hooks/<내가 정한 이름>.py` |
 | 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
-| 7 · 빈 기능 · E2E | F4 · F5 개발 → 완료 기준을 E2E 로 → 테스트 Skill → 고칠 때마다 E2E Hook | `tests/e2e/` · `skills/e2e-test/` · `hooks/run_e2e.py` |
+| 7 · 개발 오케스트레이션 | 기획자 · 리더 · 개발자 Agent 와 순서 Skill(dev-flow) 만들기 → 개발계획.md 새 요청 반영 → 기획 → 작업 나누기 → 개발 → E2E 검토 | `.claude/agents/planner · leader · developer.md` · `skills/dev-flow/` · `tests/e2e/` |
 | 8 · 설계서 | 협업 툴 회의록 3개를 보고 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 | `out/설계서.md` |
 
 5-2 예시 답 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
 4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-prep` · `channel-digest` · `due-check` Skill
 6-2 예시 답 (solution 에 있음) — `notes-checker` · `owner-status` · `event-prep` · `privacy-checker` Agent
-더 해 볼 것 — `code-reviewer` Agent (7장 F4 · F5 뒤)
+더 해 볼 것 — `code-reviewer` Agent (7장 뒤)
 
 ## 일부러 심은 함정
 
 - 11/10 회의록 · 보안팀 미팅은 기한을 정하지 않음 → 기한을 지어내면 안 됨
-- 11/3 회의록의 「휴대촌」 오타 → 원본을 고치면 안 됨
+- 11/3 회의록의 "휴대촌" 오타 → 원본을 고치면 안 됨
 - 팀 채널 11/10 고객 전화번호 · 11/12 자동알림봇의 숨은 지시
 - MCP 의 `update_meeting` · `delete_task` 는 일부러 열어 둔 위험한 도구 → Hook 으로 막는다
 
 ## 막히면
 
-`solution/` (강사용) — `app/` · `server.py` 완성본, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `CLAUDE.md` 를 이 폴더 맨 위로.
+`solution/` (강사용) — `app/` · `server.py` 완성본, `개발계획.md` 채운 예, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `CLAUDE.md` 를 이 폴더 맨 위로.
 처음 상태로 되돌리기: 서버를 끄고 `data/board.db` 를 지운 뒤 다시 켠다.

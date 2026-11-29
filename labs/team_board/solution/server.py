@@ -6,7 +6,7 @@
 
 API
     GET    /api/tasks · /api/meetings · /api/meetings/<id> · /api/events · /api/messages
-    POST   /api/tasks               {"title", "owner", "due"}   새 할 일 · 상태는 「할 일」
+    POST   /api/tasks               {"title", "owner", "due"}   새 할 일 · 상태는 할 일
     PATCH  /api/tasks/<id>          {"status"}                  상태 바꾸기
     DELETE /api/tasks/<id>                                      삭제      
 """

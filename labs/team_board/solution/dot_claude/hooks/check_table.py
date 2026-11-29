@@ -1,4 +1,4 @@
-"""PostToolUse Hook — out/ 에 저장한 표에 「근거」 열이 없으면 Claude 에게 돌려보낸다 (5-2 예시 답).
+"""PostToolUse Hook — out/ 에 저장한 표에 "근거" 열이 없으면 Claude 에게 돌려보낸다 (5-2 예시 답).
 
 settings.json 등록 예
   "PostToolUse": [{"matcher": "Write|Edit", "hooks": [{"type": "command", "command": "python3 .claude/hooks/check_table.py"}]}]

@@ -1,4 +1,4 @@
-"""PreToolUse Hook — 할 일을 「완료」로 바꿀 때만 사람에게 확인한다 (5-2 예시 답).
+"""PreToolUse Hook — 할 일을 "완료"로 바꿀 때만 사람에게 확인한다 (5-2 예시 답).
 
 settings.json 등록 예
   "PreToolUse": [{"matcher": "mcp__team-board__update_task_status", "hooks": [{"type": "command", "command": "python3 .claude/hooks/done_ask.py"}]}]

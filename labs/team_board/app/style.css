@@ -47,6 +47,3 @@ label input, label select { display: block; width: 100%; margin-top: 4px; font: 
 .chat li small { margin-right: 6px; }
 @media (max-width: 480px) { .split { grid-template-columns: 1fr; } }
 
-/* 아직 없는 기능 안내 */
-.todo { font-size: 13px; color: #b45309; background: #fff7ed; border-radius: 8px; padding: 6px 10px; }
-.todo:empty { display: none; }

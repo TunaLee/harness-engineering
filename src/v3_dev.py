@@ -1,4 +1,4 @@
-"""3장 직접 만들기 — 팀 업무 협업 툴(labs/team_board)에 빈 기능 개발 → E2E 테스트 → 테스트 Skill → 자동 E2E Hook → 검토 Agent.
+"""3장 직접 만들기 — 팀 업무 협업 툴(labs/team_board) 실습 장 · 7장은 기획자 · 리더 · 개발자 Agent 와 dev-flow Skill 로 개발 오케스트레이션.
 
 화면은 실제 캡처(docs/img/team_board_start · done), 터미널 출력은 실제로 돌린 결과, 파일 내용은 labs/team_board/solution 에서 읽는다.
 """
@@ -12,6 +12,13 @@ T = "3장"   # 실제 꼬리표는 vibe3 가 장마다 다시 붙임
 LAB = Path(__file__).resolve().parent.parent / "labs" / "team_board"
 SOL = LAB / "solution"
 sp = bg1._sp()
+
+
+def _read_lab(p, start, n=None):
+    """labs/team_board 파일에서 start 로 시작하는 줄부터 (n 줄)."""
+    lines = (SOL.parent / p).read_text(encoding="utf-8").splitlines()
+    i = next(k for k, l in enumerate(lines) if l.startswith(start))
+    return "\n".join(lines[i:i + n] if n else lines[i:]).strip()
 
 
 def _read(p, a=None, b=None):
@@ -124,14 +131,14 @@ def setup_slides():
 
 TREE = ("team_board/\n"
         "├── app/                  화면 · 할 일 보드 · 회의록 · 캘린더 · 팀 채널\n"
-        "├── server.py             서버 · API          ← F5 비어 있음\n"
+        "├── server.py             서버 · API\n"
         "├── seed.py · store.py    mock 데이터 · DB 열기\n"
         "├── data/board.db         데이터 한 곳 (SQLite)\n"
         "├── mcp_server.py         MCP 서버 team-board · 도구 11개\n"
         "├── .mcp.json             Claude Code 가 MCP 서버를 띄우는 설정\n"
         "├── tests/mcp/            MCP 서버 테스트 예제\n"
         "├── tests/e2e/            E2E 테스트 자리 · 실습에서 만듦\n"
-        "└── 개발계획.md            F1 ~ F5 · 완료 기준")
+        "└── 개발계획.md            지금 기능 · 새 요청 · 기획자가 채울 칸")
 
 DONE_TREE = ("team_board/\n"
              "├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙\n"
@@ -140,9 +147,9 @@ DONE_TREE = ("team_board/\n"
              "    ├── hooks/guard.py               DB 쓰기 막기       5장\n"
              "    ├── agents/meeting-reader.md     회의록 하나씩      6장\n"
              "    ├── skills/ · agents/ <내 것>    내 업무            4 · 6장\n"
-             "    ├── skills/e2e-test/             테스트 절차        7장\n"
-             "    ├── hooks/run_e2e.py             고칠 때마다 E2E    7장\n"
-             "    └── settings.json                Hook 등록 · 권한   5 · 7장")
+             "    ├── agents/planner · leader · developer.md   개발팀 역할   7장\n"
+             "    ├── skills/dev-flow/ · e2e-test/ 개발 순서 · 테스트   7장\n"
+             "    └── settings.json                Hook 등록 · 권한   5장")
 
 
 CLAUDE_TREE = ("team_board/\n"
@@ -206,25 +213,31 @@ def slides():
                               (.4, 2.0, "meeting-reader · 11/10", "할 일 후보 2")],
                              req="회의록 3개에서 할 일을 한꺼번에 뽑아 줘",
                              tail=[(2.3, "dot", "● 후보 9개 합침 · 이미 있는 3개 뺌"), (2.7, "done", "✓ 올릴 목록 6개 · 확인하면 add_task")])
-    # ── 3-5 빈 기능 개발 · E2E
+    # ── 7 개발 오케스트레이션
     e2e_fail = bg1._term([(.2, "tool", "  ✓ F1 · 세 칸 보드와 개수", ""), (.35, "tool", "  ✓ F3 · 할 일 추가 후 새로고침", ""),
-                          (.5, "bad", "  × F4 · 기한 지남 표시", "빈 기능"), (.65, "bad", "  × F5 · 다음 단계로 옮기기", "빈 기능"),
-                          (.8, "bad", "  × F5 · 삭제", "빈 기능"), (1.0, "sys", "  3 failed · 5 passed", "")], sp,
+                          (.5, "bad", "  × F4 · 기한 지남 표시", "아직 없음"), (.65, "bad", "  × F5 · 다음 단계로 옮기기", "아직 없음"),
+                          (.8, "bad", "  × F5 · 삭제", "아직 없음"), (1.0, "sys", "  3 failed · 5 passed", "")], sp,
                          head="시작 버전", req="npx playwright test")
     e2e_ok = bg1._term([(1.4 + .1 * i, "tool", f"  ✓ {n}", "") for i, n in enumerate(
         ["F1 · 세 칸 보드와 개수", "F3 · 할 일 추가 후 새로고침", "F3 · 빈 할 일은 저장 안 함", "F4 · 기한 지남 표시", "F4 · 기한 미정은 제외",
          "F5 · 다음 단계로 옮기기", "F5 · 삭제", "회의록 · 11/10 원본"])] + [(2.4, "done", "  8 passed (3.3s)", "")], sp,
-        head="F4 · F5 만든 뒤", req="npx playwright test")
-    e2e_hook = bg1._term([(.3, "tool", "● Edit app/app.js", ""), (.7, "sys", "  PostToolUse · run_e2e.py → npx playwright test", "Hook"),
-                          (1.1, "bad", "  E2E 테스트 실패 — F5 · 삭제하면 사라짐", "exit 2"),
-                          (1.5, "dot", "● 삭제 뒤 목록을 다시 불러오지 않음 · load() 추가", "판단"),
-                          (1.9, "tool", "● Edit app/app.js", ""), (2.3, "done", "  PostToolUse · 8 passed → 통과", "")], sp,
-                         head="Claude Code · 예", req="F5 삭제 버튼 고쳐 줘")
+        head="개발 뒤", req="npx playwright test")
+    flow = bg1._term([(.3, "dot", "● Skill(dev-flow)", "Skill"),
+                      (.6, "tool", "● Task(planner) ⎿ 개발계획.md F4 · F5 · 완료 기준 7줄", "기획"),
+                      (.9, "dot", "● 계획 확인 부탁 → 승인", "사람"),
+                      (1.2, "tool", "● Task(leader) ⎿ 작업 3개 · E2E 작성 · F4 · F5", "리더"),
+                      (1.5, "tool", "● Task(developer · E2E) ⎿ tests/e2e/board.spec.js", "개발"),
+                      (1.8, "tool", "● Task(developer · F4) ⎿ app.js 기한 지남", "개발"),
+                      (2.1, "tool", "● Task(developer · F5) ⎿ server.py PATCH · DELETE · 버튼", "개발"),
+                      (2.4, "bad", "● Task(leader) ⎿ 7 passed · 1 failed · F5 삭제 뒤 목록", "검토"),
+                      (2.7, "tool", "● Task(developer · F5) ⎿ 삭제 뒤 다시 불러오기", "개발"),
+                      (3.0, "done", "✓ Task(leader) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
+                     head="Claude Code · 메인 · 예", req="개발계획.md 새 요청 개발해 줘")
     return [
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
                 '<b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span>'
-                '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 빈 기능 · 테스트</span></div></div>'
+                '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 개발 오케스트레이션</span></div></div>'
               + note("mock 데이터", "회의록 3 · 일정 6 · 채널 메시지 9 · 할 일 6 · 회의록 실습과 같은 팀"), T),
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
               + note(".claude/", "아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다"), T),
@@ -302,18 +315,30 @@ def slides():
             ["개인정보 점검 · 「out/ 결과 점검해 줘」", "결과 파일 하나마다", "전화번호 · 고객 이름 · 숨은 지시 따름"]])
               + note("정할 세 가지", "맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀")
               + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 별도 컨텍스트에서 결과만 돌려줌"), T),
-        # 3-5 빈 기능 · E2E
-        lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
-            ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
-            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 2 의 team_board 폴더 그대로"),
-        light("빈 기능 · F4 · F5", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
-              + _shot("team_board_done_cols.webp", "F4 · F5 만든 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>"
-              + note("요청에 들어갈 것", "개발계획.md F4 · F5 · 완료 기준 · 서버 PATCH · DELETE 도 함께"), T),
-        light("E2E 테스트", f'<div class="v3dB">{e2e_fail}{e2e_ok}</div>'
+        # 7 개발 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
+        lab("7", "개발 오케스트레이션", T, "기획자 · 리더 · 개발자 Agent 와 순서 Skill 을 만들어 팀장 요청을 개발까지 맡긴다",
+            ["역할 셋 정하기 · 기획자 · 리더 · 개발자", "Agent 셋 만들기 · 맡을 일 · 도구 · 돌려줄 것", "순서를 Skill 로 · dev-flow",
+             "개발계획.md 새 요청으로 실행", "계획 승인 · 결과 화면 확인은 사람이"],
+            ["agents/ 셋 · skills/dev-flow/", "개발계획.md 기능 명세 · 완료 기준", "E2E 통과 · 화면에 새 기능"], files="실습 2 의 team_board 폴더 그대로"),
+        light("새 요청 · 개발계획.md", '<div class="v3dW">' + code("개발계획.md · 4번 · 시작 버전", esc(_read_lab("개발계획.md", "## 4.", 3)))
+              + code("개발계획.md · 5번 · 기획자 Agent 가 채운 예", esc(_read_lab("solution/개발계획.md", "## 5.", 9))) + "</div>"
+              + note("기획자 Agent", "요청 두 줄 → 기능 번호 · 경계 경우 · 완료 기준 · 정할 수 없는 건 질문으로"), T),
+        light("개발팀 Agent 셋", hx_table(["Agent", "맡는 일", "도구", "돌려줄 것"], [
+            ["<b>planner</b> · 기획자", "새 요청 → 기능 명세 · 완료 기준", "읽기 · 개발계획.md 수정", "기능 번호 · 남은 질문"],
+            ["<b>leader</b> · 리더", "작업 나누기 · E2E 로 검토", "읽기 · 테스트 실행", "작업 표 · 통과 · 실패"],
+            ["<b>developer</b> · 개발자", "작업 하나 구현", "읽기 · Edit · Write · 실행", "고친 파일 · 확인 방법"]])
+              + code(".claude/agents/leader.md · 앞부분", esc("\n".join(_read("dot_claude/agents/leader.md", 1, 5).splitlines())))
+              + note("도구로 역할 고정", "기획자 · 리더는 코드 수정 도구 없음 · 개발자만 Edit · Write"), T),
+        light("dev-flow Skill", '<div class="v3dW wide">' + code(".claude/skills/dev-flow/SKILL.md", esc("\n".join([l for l in _read("dot_claude/skills/dev-flow/SKILL.md").splitlines() if l.strip() and l != "---"][:9])))
+              + '<div class="v3dK"><b>Skill</b><span>순서 · 사람이 볼 곳 · 다시 맡기는 횟수</span><b>Agent</b><span>역할마다 별도 컨텍스트 · 결과만 돌려줌</span>'
+                '<b>메인</b><span>Skill 순서대로 Agent 를 부르고 사람에게 보고</span></div></div>', T),
+        light("오케스트레이션 실행", '<div class="v3dT">' + flow
+              + '<div class="v3dK"><b>사람이 하는 일</b><span>요청 한 줄 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span>'
+                '<b>남는 것</b><span>개발계획.md · tests/e2e/ · app · server 변경</span></div></div>', T),
+        light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
+              + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
+        light("E2E 테스트 · 리더 검토", f'<div class="v3dB">{e2e_fail}{e2e_ok}</div>'
               + note("E2E", "브라우저를 직접 띄워 완료 기준대로 눌러 봄 · 테스트용 DB 로 따로"), T),
-        light("고칠 때마다 E2E · Hook", '<div class="v3dB">' + code(".claude/settings.json · PostToolUse", esc(
-            '"PostToolUse": [{\n  "matcher": "Edit|Write",\n  "hooks": [{"type": "command",\n    "command": "python3 .claude/hooks/run_e2e.py"}]\n}]'))
-              + e2e_hook + "</div>" + note("e2e-test Skill", "테스트 절차 · 보고 형식 · 기대 결과는 바꾸지 않기 → Hook 이 매번 실행"), T),
         light("완성된 .claude 폴더", code("labs/team_board", esc(DONE_TREE)), T),
     ]
 
@@ -335,6 +360,8 @@ CSS = """
   .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
   .v3dL span{font-size:17px; color:#3A4657;}
   .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
+  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
+  .v3dG3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;} .v3dG3 pre{font-size:11.5px;}
   .v3dP{display:grid; grid-template-columns:1.6fr 1fr; gap:26px; align-items:center;}
   .v3dP > div:first-child{display:flex; justify-content:center;} .v3dP .b1tm{width:100%; min-height:220px;}
   .v3dPr{display:flex; flex-direction:column; gap:10px;}
