@@ -245,14 +245,14 @@ def slides():
                         (1.5, "dot", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
                         (1.8, "tool", "● Agent(qa) ⎿ Bash npx playwright test", "다시"),
                         (2.1, "done", "  8 passed (2.3s) · 피드백 1 · 2 · 3 확인", "")], sp,
-                       head="Claude Code · 예", req="보드 기능 개발해 줘")
+                       head="오케스트레이션 중 QA 단계 · 예", req="피드백.md 반영해서 개발해 줘")
     build = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
                        (.6, "tool", "  ⎿ 도메인 분석 · 피드백 3개 · app · server.py · tests/", "분석"),
                        (.9, "tool", "  ⎿ 팀 구조 · 기획 → 개발 → QA 검토", "설계"),
                        (1.2, "tool", "  ⎿ Write .claude/agents/ · planner · developer · qa", "Agent"),
                        (1.5, "tool", "  ⎿ Write .claude/skills/board-dev/SKILL.md · 오케스트레이터", "Skill"),
                        (1.8, "tool", "  ⎿ Write CLAUDE.md · 언제 쓰는지 한 줄", ""),
-                       (2.1, "done", "✓ 하네스 완성 · 보드 기능 개발해 줘 로 실행", "")], sp,
+                       (2.1, "done", "✓ 하네스 완성 · CLAUDE.md 에 실행 방법 한 줄", "")], sp,
                       head="Claude Code · 예", req="피드백.md 반영할 개발팀 하네스 구성해줘")
     flow = bg1._term([(.3, "dot", "● Skill(board-dev)", "Skill"),
                       (.6, "tool", "● Agent(planner) ⎿ 피드백 3개 → 기능 명세 · 완료 기준", "기획"),
@@ -262,7 +262,7 @@ def slides():
                       (1.8, "bad", "● Agent(qa) ⎿ E2E 7 passed · 1 failed · 삭제 뒤 목록", "검토"),
                       (2.1, "tool", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
                       (2.4, "done", "✓ Agent(qa) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
-                     head="Claude Code · 예", req="보드 기능 개발해 줘")
+                     head="Claude Code · 예", req="피드백.md 반영해서 개발해 줘")
     return [
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
@@ -384,7 +384,7 @@ def slides():
               + '<div class="v3dK"><b>사람이 볼 것</b><span>Agent 마다 맡는 일 · 도구</span><span>QA 가 무엇으로 판정하나</span>'
                 '<span>사람 승인 지점이 있나</span><b>고칠 때</b><span>말로 요청 · 하네스 회고해줘</span></div></div>', T),
         light("오케스트레이션 실행", '<div class="v3dT">' + flow
-              + '<div class="v3dK"><b>사람이 하는 일</b><span>피드백 준비 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>QA 에서 실패한 작업만</span>'
+              + '<div class="v3dK"><b>사람이 하는 일</b><span>피드백 준비 · 계획 승인 · 결과 화면 확인</span><b>실행</b><span>오케스트레이터 Skill 이 Agent 를 차례로 부름</span><span>안 불리면 /Skill 이름 으로 직접</span><b>다시 맡김</b><span>QA 에서 실패한 작업만</span>'
                 '<b>남는 것</b><span>tests/e2e/ · app · server 변경</span></div></div>', T),
         light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
