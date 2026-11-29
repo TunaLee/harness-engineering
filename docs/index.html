@@ -2258,14 +2258,6 @@ tools: Read, Grep, Glob
   <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm b1or"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 메인 에이전트 · 예</span></div><div class="tx"><div class="rq">&gt; 회의록 3개에서 할 일을 한꺼번에 뽑아 줘</div><div class="l dot" style="animation-delay:0.12s">● Sub Agent 3개에 나눠 맡김</div><div class="l tool b1ot"><span class="run" style="animation:b1in .15s 0.24s forwards, b1out .1s 0.90s forwards">● Task(meeting-reader · 11/3) · 실행 중…</span><span class="ok" style="animation:b1in .2s 0.90s forwards">● Task(meeting-reader · 11/3) ⎿ 할 일 후보 3</span></div><div class="l tool b1ot"><span class="run" style="animation:b1in .15s 0.24s forwards, b1out .1s 1.08s forwards">● Task(meeting-reader · 11/5) · 실행 중…</span><span class="ok" style="animation:b1in .2s 1.08s forwards">● Task(meeting-reader · 11/5) ⎿ 할 일 후보 4</span></div><div class="l tool b1ot"><span class="run" style="animation:b1in .15s 0.24s forwards, b1out .1s 1.20s forwards">● Task(meeting-reader · 11/10) · 실행 중…</span><span class="ok" style="animation:b1in .2s 1.20s forwards">● Task(meeting-reader · 11/10) ⎿ 할 일 후보 2</span></div><div class="l dot" style="animation-delay:1.38s">● 후보 9개 합침 · 이미 있는 3개 뺌</div><div class="l done" style="animation-delay:1.62s">✓ 올릴 목록 6개 · 확인하면 add_task</div></div></div><div class="v3dK"><b>meeting-reader</b><span>회의록 한 개만 · 읽기 도구만</span><b>메인 에이전트</b><span>나눠 맡기고 · 표 셋만 받아 합침</span><b>등록</b><span>확인 뒤 add_task · 4장 Skill 과 같은 규칙</span></div></div></div></div>
 </section>
 
-<section class="slide lt" data-title="기자와 데스크 비유">
-  <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">6장</span></div>
-  <h2 class="s-title sm">기자와 데스크 비유</h2>
-  <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="phmap v3ph"><figure class="ph"><img src="img/copy_desk.webp" alt="신문사 데스크 (1942)"><figcaption><b>신문사 데스크 (1942)</b></figcaption></figure><div class="v2ms"><div class="v2mh"><span>신문사</span><i></i><span>검증 루프</span></div><div class="v2m" style="--d:0.00s"><div class="a">기자가 쓴 기사</div><i>→</i><div class="b"><b>정리 결과</b><small>out/11-10_정리.md</small></div></div><div class="v2m" style="--d:0.07s"><div class="a">취재 원본</div><i>→</i><div class="b"><b>원본 회의록</b><small>협업 툴 회의록 3개</small></div></div><div class="v2m" style="--d:0.14s"><div class="a">데스크의 확인 항목</div><i>→</i><div class="b"><b>검증 기준</b><small>체크리스트 · 정답 예시 · 자동 테스트</small></div></div><div class="v2m" style="--d:0.22s"><div class="a">데스크</div><i>→</i><div class="b"><b>검토 Agent</b><small>기사를 쓰지 않은 사람</small></div></div><div class="v2m" style="--d:0.29s"><div class="a">「이 숫자 출처는?」 반려</div><i>→</i><div class="b"><b>문제 줄 + 근거를 돌려보냄</b><small>고치는 건 기자</small></div></div></div></div></div></div>
-</section>
-
 <section class="slide lt" data-title="검증 루프">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">6장</span></div>
