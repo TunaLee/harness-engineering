@@ -2184,9 +2184,9 @@ tools: Read, Grep, Glob
 찾은 것마다 줄 + 근거 · 파일은 고치지 않는다.</code></pre></div><div><div class="v2tiles c1"><div class="v2tile" style="--d:0.00s"><b>name</b><span>부를 때 쓰는 이름 · 필수</span></div><div class="v2tile" style="--d:0.05s"><b>description</b><span>언제 맡길지 · 이 문장으로 Claude가 고름 · 필수</span></div><div class="v2tile" style="--d:0.10s"><b>tools</b><span>쓸 수 있는 도구 · 생략하면 전부</span></div><div class="v2tile" style="--d:0.14s"><b>본문</b><span>검토 기준 · 돌려줄 형식</span></div></div></div></div></div></div>
 </section>
 
-<section class="slide lt labs" data-title="[실습 6] 동시에 여러 일 → Sub Agent">
+<section class="slide lt labs" data-title="[실습 6-1] 동시에 여러 일 → Sub Agent">
   <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">6장</span><span class="labtag">실습 6</span></div>
+  <div class="eyebrow"><span class="tag">6장</span><span class="labtag">실습 6-1</span></div>
   <h2 class="s-title sm">동시에 여러 일 → Sub Agent</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
@@ -2226,6 +2226,26 @@ tools: Read, Grep, Glob
   <h2 class="s-title sm">검증 기준</h2>
   <div class="rule"></div>
   <div class="body"><div class="mid"><div class="v2tiles c3"><div class="v2tile" style="--d:0.00s"><b>체크리스트</b><span>예 · 아니오로 답할 문장 목록</span></div><div class="v2tile" style="--d:0.05s"><b>정답 예시</b><span>좋은 결과 한 개와 나란히 비교</span></div><div class="v2tile" style="--d:0.10s"><b>자동 테스트</b><span>스크립트가 매번 같은 판정</span></div></div><table class="dbt"><thead><tr><th>기준</th><th>회의록 업무의 예</th><th>판정하는 쪽</th></tr></thead><tbody><tr><td>체크리스트</td><td>「원본에 없는 기한이 없다」</td><td>검토 Agent가 원문과 대조</td></tr><tr><td>정답 예시</td><td>11/10 정답 두 행 · 보안팀 미팅은 「기한 미정」</td><td>정리 결과와 나란히 비교</td></tr><tr><td>자동 테스트</td><td>할 일 표 5칸 · 근거 칸이 비지 않음</td><td>스크립트 · 매번 같은 판정</td></tr></tbody></table></div></div>
+</section>
+
+<section class="slide lt labs" data-title="[실습 6-2] 내 업무 → Sub Agent">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">6장</span><span class="labtag">실습 6-2</span></div>
+  <h2 class="s-title sm">내 업무 → Sub Agent</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="labgrid">
+    <div class="lc goal"><div class="lh">목표</div><p>협업 툴로 하는 일 하나를 골라 맡길 Sub Agent 를 Claude 에게 만들어 달라고 한다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div><div class="mine"><span>내 업무 적용</span>나눠 맡기거나 따로 검토받고 싶은 일 하나</div></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>후보 넷 중 하나 고르기</li><li>Sub Agent 없이 한 번 시켜 보기</li><li>맡길 단위 · 쓸 도구 · 돌려받을 것 정하기</li><li>「방금 정한 대로 Sub Agent 로 만들어 줘」</li><li>새 대화에서 같은 요청 · 전후 비교</li></ol></div>
+    <div class="lc done"><div class="lh">완료 기준</div><ul><li>agents/<내가 정한 이름>.md</li><li>요청에 내 Agent 가 호출됨</li><li>Agent 는 고치지 않고 결과만 돌려줌</li></ul></div>
+  </div></div>
+</section>
+
+<section class="slide lt" data-title="Sub Agent 후보 업무">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">6장</span></div>
+  <h2 class="s-title sm">Sub Agent 후보 업무</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>맡길 일</th><th>나눠 맡길 단위</th><th>내가 정할 것</th></tr></thead><tbody><tr><td>결과 검토 · 「등록한 할 일 원본과 대조해 줘」</td><td>회의록 하나마다</td><td>무엇을 틀림으로 볼지 · 고치지 않음</td></tr><tr><td>담당자별 현황 · 「사람마다 할 일 정리해 줘」</td><td>담당자 한 명마다</td><td>읽기 도구만 · 돌려받을 표 형식</td></tr><tr><td>회의 준비 · 「11/17 회의 하나씩 준비해 줘」</td><td>일정 하나마다</td><td>준비할 회의 범위 · 1:1 · 교육 제외</td></tr><tr><td>개인정보 점검 · 「out/ 결과 점검해 줘」</td><td>결과 파일 하나마다</td><td>전화번호 · 고객 이름 · 숨은 지시 따름</td></tr></tbody></table><div class="dbnote"><span>정할 세 가지</span> 맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀</div><div class="dbnote"><span>Skill 과 차이</span> Skill 은 메인이 절차대로 · Agent 는 따로 컨텍스트에서 결과만 돌려줌</div></div></div>
 </section>
 
 <section id="u-7장" class="slide dk divider" data-title="[07] 빈 기능 · E2E 테스트">
@@ -2284,9 +2304,9 @@ tools: Read, Grep, Glob
 ├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙
 └── .claude/
     ├── skills/meeting-to-tasks/     회의록 → 할 일     4장
-    ├── skills/&lt;내가 정한 이름&gt;/     내 반복 업무       4장
     ├── hooks/guard.py               DB 쓰기 막기       5장
     ├── agents/meeting-reader.md     회의록 하나씩      6장
+    ├── skills/ · agents/ &lt;내 것&gt;    내 업무            4 · 6장
     ├── skills/e2e-test/             테스트 절차        7장
     ├── hooks/run_e2e.py             고칠 때마다 E2E    7장
     └── settings.json                Hook 등록 · 권한   5 · 7장</code></pre></div></div></div>

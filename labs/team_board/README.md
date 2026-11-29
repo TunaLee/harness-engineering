@@ -22,11 +22,13 @@
 | 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
 | 5 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
-| 6 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
+| 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
+| 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
 | 7 · 빈 기능 · E2E | F4 · F5 개발 → 완료 기준을 E2E 로 → 테스트 Skill → 고칠 때마다 E2E Hook | `tests/e2e/` · `skills/e2e-test/` · `hooks/run_e2e.py` |
 
 4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-prep` · `channel-digest` · `due-check` Skill
-더 해 볼 것 — `notes-checker` · `code-reviewer` Agent
+6-2 예시 답 (solution 에 있음) — `notes-checker` · `owner-status` · `event-prep` · `privacy-checker` Agent
+더 해 볼 것 — `code-reviewer` Agent (7장 F4 · F5 뒤)
 
 ## 일부러 심은 함정
 

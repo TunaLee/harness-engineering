@@ -102,9 +102,9 @@ DONE_TREE = ("team_board/\n"
              "├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙\n"
              "└── .claude/\n"
              "    ├── skills/meeting-to-tasks/     회의록 → 할 일     4장\n"
-             "    ├── skills/<내가 정한 이름>/     내 반복 업무       4장\n"
              "    ├── hooks/guard.py               DB 쓰기 막기       5장\n"
              "    ├── agents/meeting-reader.md     회의록 하나씩      6장\n"
+             "    ├── skills/ · agents/ <내 것>    내 업무            4 · 6장\n"
              "    ├── skills/e2e-test/             테스트 절차        7장\n"
              "    ├── hooks/run_e2e.py             고칠 때마다 E2E    7장\n"
              "    └── settings.json                Hook 등록 · 권한   5 · 7장")
@@ -239,12 +239,23 @@ def slides():
               + code(".claude/hooks/guard.py · 일부", esc(_read("dot_claude/hooks/guard.py", 22, 31))) + "</div>"
               + note("CLAUDE.md 와 차이", "「고치지 마」는 부탁 · Hook 은 도구가 실행되기 전에 코드로 막음"), T),
         # 3-4 Sub Agent
-        lab("6", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
+        lab("6-1", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
             ["회의록 하나 읽는 Agent 정의 · 읽기 도구만", "「회의록 3개 동시에」 요청", "메인 컨텍스트에 남은 것 보기", "합친 목록 확인 뒤 등록"],
             ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 2 의 team_board 폴더 그대로"),
         light("동시에 여러 일 · Sub Agent", '<div class="v3dT">' + sub
               + '<div class="v3dK"><b>meeting-reader</b><span>회의록 한 개만 · 읽기 도구만</span><b>메인 에이전트</b><span>나눠 맡기고 · 표 셋만 받아 합침</span>'
                 '<b>등록</b><span>확인 뒤 add_task · 4장 Skill 과 같은 규칙</span></div></div>', T),
+        lab("6-2", "내 업무 → Sub Agent", T, "협업 툴로 하는 일 하나를 골라 맡길 Sub Agent 를 Claude 에게 만들어 달라고 한다",
+            ["후보 넷 중 하나 고르기", "Sub Agent 없이 한 번 시켜 보기", "맡길 단위 · 쓸 도구 · 돌려받을 것 정하기", "「방금 정한 대로 Sub Agent 로 만들어 줘」", "새 대화에서 같은 요청 · 전후 비교"],
+            ["agents/<내가 정한 이름>.md", "요청에 내 Agent 가 호출됨", "Agent 는 고치지 않고 결과만 돌려줌"],
+            files="실습 2 의 team_board 폴더 그대로", mine="나눠 맡기거나 따로 검토받고 싶은 일 하나"),
+        light("Sub Agent 후보 업무", hx_table(["맡길 일", "나눠 맡길 단위", "내가 정할 것"], [
+            ["결과 검토 · 「등록한 할 일 원본과 대조해 줘」", "회의록 하나마다", "무엇을 틀림으로 볼지 · 고치지 않음"],
+            ["담당자별 현황 · 「사람마다 할 일 정리해 줘」", "담당자 한 명마다", "읽기 도구만 · 돌려받을 표 형식"],
+            ["회의 준비 · 「11/17 회의 하나씩 준비해 줘」", "일정 하나마다", "준비할 회의 범위 · 1:1 · 교육 제외"],
+            ["개인정보 점검 · 「out/ 결과 점검해 줘」", "결과 파일 하나마다", "전화번호 · 고객 이름 · 숨은 지시 따름"]])
+              + note("정할 세 가지", "맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀")
+              + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 따로 컨텍스트에서 결과만 돌려줌"), T),
         # 3-5 빈 기능 · E2E
         lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
             ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
