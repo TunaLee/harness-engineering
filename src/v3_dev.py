@@ -1,4 +1,4 @@
-"""3장 직접 만들기 — 팀 업무 협업 툴(labs/team_board) 실습 장 · 7장은 기획자 · 리더 · 개발자 Agent 와 dev-flow Skill 로 개발 오케스트레이션.
+"""3장 직접 만들기 — 팀 업무 협업 툴(labs/team_board) 실습 장 · 7장은 기획자 · 리더 · 개발자 Agent 와 dev-flow Skill 로 멀티에이전트 오케스트레이션.
 
 화면은 실제 캡처(docs/img/team_board_start · done), 터미널 출력은 실제로 돌린 결과, 파일 내용은 labs/team_board/solution 에서 읽는다.
 """
@@ -129,6 +129,22 @@ def setup_slides():
     ]
 
 
+
+# 7장 첫 장 — IT 기업 조직 구성 (vibe-coding 1-3 조직도) → 역할마다 Agent
+ORG7 = [("기획", "PM · 기획자", "무엇을 · 왜 만들지", "기능 명세", "planner Agent"),
+        ("개발 리드", "개발 팀장", "작업 나누기 · 검토", "작업 목록", "leader Agent"),
+        ("개발", "프론트엔드 · 백엔드", "코드 작성", "코드", "developer Agent"),
+        ("QA", "테스터", "완료 기준 확인", "테스트 결과", "E2E 테스트 · leader 검토")]
+
+
+def _org7():
+    top = '<div class="v7orgT"><b>서비스 팀</b><span>앱 하나를 만드는 사람들</span></div><div class="v7orgL"></div>'
+    c = "".join(f'<div class="v7orgC" style="--d:{.4 + i * .25:.2f}s"><b>{t}</b><span>{r}</span><i>{w}</i><em>{o}</em>'
+                f'<u style="--d:{1.8 + i * .3:.2f}s">{a}</u></div>' for i, (t, r, w, o, a) in enumerate(ORG7))
+    me = ('<div class="v7orgM" style="--d:3.2s"><b>dev-flow Skill</b><span>팀이 일하는 순서</span>'
+          '<b>사람</b><span>니즈 정리 · 계획 승인</span></div>')
+    return f'<div class="v7org">{top}<div class="v7orgR">{c}</div>{me}</div>'
+
 TREE = ("team_board/\n"
         "├── app/                  화면 · 할 일 보드 · 회의록 · 캘린더 · 팀 채널\n"
         "├── server.py             서버 · API\n"
@@ -222,7 +238,7 @@ def slides():
                               (.4, 2.0, "meeting-reader · 11/10", "할 일 후보 2")],
                              req="회의록 3개에서 할 일을 한꺼번에 뽑아 줘",
                              tail=[(2.3, "dot", "● 후보 9개 합침 · 이미 있는 3개 뺌"), (2.7, "done", "✓ 올릴 목록 6개 · 확인하면 add_task")])
-    # ── 7 개발 오케스트레이션
+    # ── 7 멀티에이전트 오케스트레이션
     e2e_fail = bg1._term([(.2, "tool", "  ✓ F1 · 세 칸 보드와 개수", ""), (.35, "tool", "  ✓ F3 · 할 일 추가 후 새로고침", ""),
                           (.5, "bad", "  × F4 · 기한 지남 표시", "아직 없음"), (.65, "bad", "  × F5 · 다음 단계로 옮기기", "아직 없음"),
                           (.8, "bad", "  × F5 · 삭제", "아직 없음"), (1.0, "sys", "  3 failed · 5 passed", "")], sp,
@@ -246,7 +262,7 @@ def slides():
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
                 '<b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span>'
-                '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 개발 오케스트레이션</span></div></div>'
+                '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 멀티에이전트 오케스트레이션</span></div></div>'
               + note("mock 데이터", "회의록 3 · 일정 6 · 채널 메시지 9 · 할 일 6 · 회의록 실습과 같은 팀"), T),
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
               + note(".claude/", "아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다"), T),
@@ -341,8 +357,9 @@ def slides():
             ["개인정보 점검 · 「out/ 결과 점검해 줘」", "결과 파일 하나마다", "전화번호 · 고객 이름 · 숨은 지시 따름"]])
               + note("정할 세 가지", "맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀")
               + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 별도 컨텍스트에서 결과만 돌려줌"), T),
-        # 7 개발 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
-        lab("7", "개발 오케스트레이션", T, "웹을 어떻게 바꿀지 니즈를 정리하고, 개발 하네스를 직접 만들어 개발까지 맡긴다",
+        # 7 멀티에이전트 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
+        light("IT 기업 조직 구성", _org7(), T),
+        lab("7", "멀티에이전트 오케스트레이션", T, "웹을 어떻게 바꿀지 니즈를 정리하고, 개발 하네스를 직접 만들어 개발까지 맡긴다",
             ["앱을 써 보고 팀장 메시지 읽기", "니즈 정리 · 개발계획.md 5번", "Agent 셋 정하기 · 기획자 · 리더 · 개발자", "순서를 Skill 로 · dev-flow",
              "실행 · 계획 승인 · 화면 확인"],
             ["니즈 다섯 칸", "agents/ 셋 · skills/dev-flow/", "E2E 통과 · 화면에 새 기능"], files="실습 2 의 team_board 폴더 그대로"),
@@ -393,7 +410,7 @@ CSS = """
   .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
   .v3dL span{font-size:17px; color:#3A4657;}
   .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
-  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3bf{border:1px solid #d8dee8; border-radius:10px; background:#fff; overflow:hidden; font-size:13px;} .v3bf .hd{display:flex; justify-content:space-between; padding:8px 14px; background:#1f3a5f; color:#fff;} .v3bf .hd span{opacity:.75; font-size:12px;} .v3bf .g{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;} .v3bf .c{background:#f5f7fa; border-radius:8px; padding:10px 12px;} .v3bf .c.w{grid-column:1/-1;} .v3bf h5{margin:0 0 6px; font-size:13px; color:#1f3a5f;} .v3bf p{margin:4px 0; display:flex; align-items:center; gap:8px;} .v3bf p i{font-style:normal; width:44px;} .v3bf p em{height:12px; background:#e8833a; border-radius:3px;} .v3bf p.r{color:#c0392b;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
+  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v7org{display:flex; flex-direction:column; align-items:center; margin-top:6px;} .v7orgT{background:#16233A; color:#fff; border-radius:14px; padding:12px 40px; text-align:center; opacity:0; animation:v7In .5s .1s forwards;} .v7orgT b{display:block; font-size:22px;} .v7orgT span{font-size:14px; color:#C9D6E6;} .v7orgL{width:calc(100% - 270px); height:24px; border:3px solid #C9D6E6; border-bottom:0; border-radius:10px 10px 0 0; margin-top:14px; position:relative; opacity:0; animation:v7In .4s .3s forwards;} .v7orgL::before{content:''; position:absolute; left:50%; top:-17px; width:3px; height:14px; background:#C9D6E6;} .v7orgR{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; width:100%;} .v7orgC{background:#fff; border:2px solid #C9D6E6; border-radius:14px; padding:14px 10px; text-align:center; opacity:0; animation:v7In .5s var(--d) forwards;} .v7orgC b{display:block; font-size:22px; color:#16233A; margin-bottom:6px;} .v7orgC span{display:block; font-size:15px; font-weight:700; color:#33465E;} .v7orgC i{display:block; font-style:normal; font-size:14px; color:#6B7785; margin:6px 0 8px;} .v7orgC em{display:inline-block; font-style:normal; font-size:14px; font-weight:700; color:#33465E; background:#EEF2F7; border-radius:10px; padding:4px 9px;} .v7orgC u{display:block; text-decoration:none; margin-top:12px; padding:8px 4px; border-radius:10px; background:#FFF1E2; border:2px solid #F28C28; color:#C76A12; font-weight:800; font-size:15px; opacity:0; animation:v7In .5s var(--d) forwards;} .v7orgM{margin-top:18px; width:100%; display:flex; gap:14px; align-items:center; justify-content:center; background:#F5F7FA; border-radius:14px; padding:12px; opacity:0; animation:v7In .5s var(--d) forwards;} .v7orgM b{font-size:17px; color:#C76A12;} .v7orgM span{font-size:16px; font-weight:700; color:#16233A; margin-right:18px;} @keyframes v7In{to{opacity:1;}} @media print{.v7orgT,.v7orgL,.v7orgC,.v7orgC u,.v7orgM{opacity:1; animation:none}} .v3bf{border:1px solid #d8dee8; border-radius:10px; background:#fff; overflow:hidden; font-size:13px;} .v3bf .hd{display:flex; justify-content:space-between; padding:8px 14px; background:#1f3a5f; color:#fff;} .v3bf .hd span{opacity:.75; font-size:12px;} .v3bf .g{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;} .v3bf .c{background:#f5f7fa; border-radius:8px; padding:10px 12px;} .v3bf .c.w{grid-column:1/-1;} .v3bf h5{margin:0 0 6px; font-size:13px; color:#1f3a5f;} .v3bf p{margin:4px 0; display:flex; align-items:center; gap:8px;} .v3bf p i{font-style:normal; width:44px;} .v3bf p em{height:12px; background:#e8833a; border-radius:3px;} .v3bf p.r{color:#c0392b;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
   .v3dG3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;} .v3dG3 pre{font-size:11.5px;}
   .v3dP{display:grid; grid-template-columns:1.6fr 1fr; gap:26px; align-items:center;}
   .v3dP > div:first-child{display:flex; justify-content:center;} .v3dP .b1tm{width:100%; min-height:220px;}
