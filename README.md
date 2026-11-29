@@ -16,7 +16,7 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 4 | Skill | 4-1 · 반복 업무(회의록 → 할 일) → Skill · 4-2 · 내 반복 업무 → Skill |
 | 5 | 통제 · Hook | 5-1 · DB 쓰기 막기 → Hook |
 | 6 | Sub Agent · 검증 | 6-1 · 회의록 셋을 동시에 → Sub Agent · 6-2 · 내 업무 → Sub Agent |
-| 7 | 멀티에이전트 오케스트레이션 | 7 · 기획자 · 리더 · 개발자 Agent + dev-flow Skill → 팀장 요청 개발 · E2E 검토 |
+| 7 | 멀티에이전트 오케스트레이션 | 7 · 피드백.md → Harness(revfactory) 로 개발팀 Agent · Skill → 개발 · E2E 검토 |
 | 8 | 업무 분석 · 내 업무 하네스 | 8 · 회의록 정리 에이전트 설계서 |
 | 9 | 오픈소스 하네스 — 개발 하네스 · 플러그인 · Superpowers · 설치 전 점검 | |
 | 10 | 하네스 키우기 — 수정 요청 → 하네스 한 줄 · 마무리 | |

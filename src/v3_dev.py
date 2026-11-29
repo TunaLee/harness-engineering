@@ -131,18 +131,18 @@ def setup_slides():
 
 
 # 7장 첫 장 — IT 기업 조직 구성 (vibe-coding 1-3 조직도) → 역할마다 Agent
-ORG7 = [("기획", "PM · 기획자", "무엇을 · 왜 만들지", "기능 명세", "planner Agent"),
-        ("개발 리드", "개발 팀장", "작업 나누기 · 검토", "작업 목록", "leader Agent"),
-        ("개발", "프론트엔드 · 백엔드", "코드 작성", "코드", "developer Agent"),
-        ("QA", "테스터", "완료 기준 확인", "테스트 결과", "E2E 테스트 · leader 검토")]
+ORG7 = [("기획", "PM · 기획자", "무엇을 · 왜 만들지", "기능 명세", "기획 Agent"),
+        ("개발 리드", "개발 팀장", "작업 나누기 · 순서", "작업 목록", "오케스트레이터 Skill"),
+        ("개발", "프론트엔드 · 백엔드", "코드 작성", "코드", "개발 Agent"),
+        ("QA", "테스터", "완료 기준 확인", "테스트 결과", "QA Agent · E2E")]
 
 
 def _org7():
     top = '<div class="v7orgT"><b>서비스 팀</b><span>앱 하나를 만드는 사람들</span></div><div class="v7orgL"></div>'
     c = "".join(f'<div class="v7orgC" style="--d:{.4 + i * .25:.2f}s"><b>{t}</b><span>{r}</span><i>{w}</i><em>{o}</em>'
                 f'<u style="--d:{1.8 + i * .3:.2f}s">{a}</u></div>' for i, (t, r, w, o, a) in enumerate(ORG7))
-    me = ('<div class="v7orgM" style="--d:3.2s"><b>dev-flow Skill</b><span>팀이 일하는 순서</span>'
-          '<b>사람</b><span>니즈 정리 · 계획 승인</span></div>')
+    me = ('<div class="v7orgM" style="--d:3.2s"><b>Harness</b><span>이 팀을 설계해 Agent · Skill 생성</span>'
+          '<b>사람</b><span>피드백 · 계획 승인</span></div>')
     return f'<div class="v7org">{top}<div class="v7orgR">{c}</div>{me}</div>'
 
 TREE = ("team_board/\n"
@@ -161,8 +161,7 @@ DONE_TREE = ("team_board/\n"
              "    ├── hooks/guard.py               DB 쓰기 막기       5장\n"
              "    ├── agents/meeting-reader.md     회의록 하나씩      6장\n"
              "    ├── skills/ · agents/ <내 것>    내 업무            4 · 6장\n"
-             "    ├── agents/planner · leader · developer.md   개발팀 역할   7장\n"
-             "    ├── skills/dev-flow/ · e2e-test/ 개발 순서 · 테스트   7장\n"
+             "    ├── agents/ · skills/        개발팀 · Harness   7장\n"
              "    └── settings.json                Hook 등록 · 권한   5장")
 
 
@@ -247,17 +246,23 @@ def slides():
         ["F1 · 세 칸 보드와 개수", "F3 · 할 일 추가 후 새로고침", "F3 · 빈 할 일은 저장 안 함", "F4 · 기한 지남 표시", "F4 · 기한 미정은 제외",
          "F5 · 다음 단계로 옮기기", "F5 · 삭제", "회의록 · 11/10 원본"])] + [(2.4, "done", "  8 passed (3.3s)", "")], sp,
         head="개발 뒤", req="npx playwright test")
-    flow = bg1._term([(.3, "dot", "● Skill(dev-flow)", "Skill"),
-                      (.6, "tool", "● Task(planner) ⎿ 개발계획.md F4 · F5 · 완료 기준 7줄", "기획"),
+    build = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
+                       (.6, "tool", "  ⎿ 도메인 분석 · 피드백 3개 · app · server.py · tests/", "분석"),
+                       (.9, "tool", "  ⎿ 팀 구조 · 기획 → 개발 → QA 검토", "설계"),
+                       (1.2, "tool", "  ⎿ Write .claude/agents/ · planner · developer · qa", "Agent"),
+                       (1.5, "tool", "  ⎿ Write .claude/skills/board-dev/SKILL.md · 오케스트레이터", "Skill"),
+                       (1.8, "tool", "  ⎿ Write CLAUDE.md · 언제 쓰는지 한 줄", ""),
+                       (2.1, "done", "✓ 하네스 완성 · 보드 기능 개발해 줘 로 실행", "")], sp,
+                      head="Claude Code · 예", req="피드백.md 반영할 개발팀 하네스 구성해줘")
+    flow = bg1._term([(.3, "dot", "● Skill(board-dev)", "Skill"),
+                      (.6, "tool", "● Agent(planner) ⎿ 피드백 3개 → 기능 명세 · 완료 기준", "기획"),
                       (.9, "dot", "● 계획 확인 부탁 → 승인", "사람"),
-                      (1.2, "tool", "● Task(leader) ⎿ 작업 3개 · E2E 작성 · F4 · F5", "리더"),
-                      (1.5, "tool", "● Task(developer · E2E) ⎿ tests/e2e/board.spec.js", "개발"),
-                      (1.8, "tool", "● Task(developer · F4) ⎿ app.js 기한 지남", "개발"),
-                      (2.1, "tool", "● Task(developer · F5) ⎿ server.py PATCH · DELETE · 버튼", "개발"),
-                      (2.4, "bad", "● Task(leader) ⎿ 7 passed · 1 failed · F5 삭제 뒤 목록", "검토"),
-                      (2.7, "tool", "● Task(developer · F5) ⎿ 삭제 뒤 다시 불러오기", "개발"),
-                      (3.0, "done", "✓ Task(leader) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
-                     head="Claude Code · 메인 · 예", req="개발계획.md 니즈대로 개발해 줘")
+                      (1.2, "tool", "● Agent(developer) ⎿ 기한 지남 표시 · app.js", "개발"),
+                      (1.5, "tool", "● Agent(developer) ⎿ 상태 변경 · 삭제 · server.py · 버튼", "개발"),
+                      (1.8, "bad", "● Agent(qa) ⎿ E2E 7 passed · 1 failed · 삭제 뒤 목록", "검토"),
+                      (2.1, "tool", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
+                      (2.4, "done", "✓ Agent(qa) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
+                     head="Claude Code · 예", req="보드 기능 개발해 줘")
     return [
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
@@ -359,35 +364,30 @@ def slides():
               + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 별도 컨텍스트에서 결과만 돌려줌"), T),
         # 7 멀티에이전트 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
         light("IT 기업 조직 구성", _org7(), T),
-        lab("7", "멀티에이전트 오케스트레이션", T, "웹을 어떻게 바꿀지 니즈를 정리하고, 개발 하네스를 직접 만들어 개발까지 맡긴다",
-            ["앱을 써 보고 팀장 메시지 읽기", "니즈 정리 · 개발계획.md 5번", "Agent 셋 정하기 · 기획자 · 리더 · 개발자", "순서를 Skill 로 · dev-flow",
-             "실행 · 계획 승인 · 화면 확인"],
-            ["니즈 다섯 칸", "agents/ 셋 · skills/dev-flow/", "E2E 통과 · 화면에 새 기능"], files="실습 2 의 team_board 폴더 그대로"),
-        light("니즈 정리", '<div class="v3dW">' + code("개발계획.md · 4번 · 팀장 메시지", esc(_read_lab("개발계획.md", "## 4.", 3)))
-              + hx_table(["칸", "정리한 예"], [
-                  ["누가 쓰나", "팀원 4명 · 팀장은 회의 전 보드 확인"],
-                  ["지금 불편한 점", "기한 지난 일을 날짜로 찾음 · 상태 변경은 DB 직접 수정 · 필요 없는 카드가 남음"],
-                  ["바뀐 모습", "기한 지난 카드가 맨 위에 눈에 띄게 · 카드를 눌러 옮김 · 삭제"],
-                  ["확인 방법", "어제 기한 카드가 맨 위 · 완료로 옮기면 표시 사라짐 · 삭제 후 새로고침해도 없음"],
-                  ["하지 않을 것", "기한 미정에 날짜 넣기 · 다른 탭 바꾸기 · 기존 데이터 지우기"]]) + "</div>"
-              + note("니즈는 사람이", "앱을 직접 써 보고 다섯 칸을 채움 · 빈 칸이면 기획자 Agent 가 멈추고 물음"), T),
-        light("기획 결과 · 개발계획.md", code("개발계획.md · 6번 · 기획자 Agent 가 채운 예", esc(_read_lab("solution/개발계획.md", "## 6.", 9)))
-              + note("기획자 Agent", "니즈 다섯 칸 → 기능 번호 · 경계 경우 · 완료 기준 · 하지 않을 것은 명세에서 뺌"), T),
-        light("개발팀 Agent 정하기", hx_table(["Agent", "맡는 일", "도구", "돌려줄 것"], [
-            ["<b>planner</b> · 기획자", "니즈 → 기능 명세 · 완료 기준", "읽기 · 개발계획.md 수정", "기능 번호 · 남은 질문"],
-            ["<b>leader</b> · 리더", "작업 나누기 · E2E 로 검토", "읽기 · 테스트 실행", "작업 표 · 통과 · 실패"],
-            ["<b>developer</b> · 개발자", "작업 하나 구현", "읽기 · Edit · Write · 실행", "고친 파일 · 확인 방법"]])
-              + code(".claude/agents/leader.md · 앞부분", esc("\n".join(_read("dot_claude/agents/leader.md", 1, 5).splitlines())))
-              + note("직접 만들기", "표는 사람이 정함 · Agent 파일은 Claude 가 씀 · 기획자 · 리더는 코드 수정 도구 없음"), T),
-        light("dev-flow Skill", '<div class="v3dW wide">' + code(".claude/skills/dev-flow/SKILL.md", esc("\n".join([l for l in _read("dot_claude/skills/dev-flow/SKILL.md").splitlines() if l.strip() and l != "---"][:9])))
-              + '<div class="v3dK"><b>Skill</b><span>순서 · 사람이 볼 곳 · 다시 맡기는 횟수</span><b>Agent</b><span>역할마다 별도 컨텍스트 · 결과만 돌려줌</span>'
-                '<b>메인</b><span>Skill 순서대로 Agent 를 부르고 사람에게 보고</span></div></div>', T),
+        lab("7", "멀티에이전트 오케스트레이션", T, "피드백 문서를 주고 Harness 로 개발팀 Agent · Skill 을 만들어 개발까지 맡긴다",
+            ["앱을 써 보고 피드백.md 읽기", "Harness 플러그인 설치", "피드백.md 로 개발팀 하네스 구성 요청", "만들어진 Agent · Skill 확인 · 고칠 점 말하기",
+             "개발 실행 · 계획 승인 · 화면 확인"],
+            [".claude/agents/ · skills/ 생성", "피드백 3개가 화면에 반영", "E2E 통과"], files="실습 2 의 team_board 폴더 그대로"),
+        light("피드백.md", '<div class="v3dW wide">' + hx_table(["번호", "피드백", "누가"],
+              [[c.strip() for c in l.strip("|").split("|")][0:1] + [c.strip() for c in l.strip("|").split("|")][2:4]
+               for l in _read_lab("피드백.md", "| 1 ", 3).splitlines()])
+              + '<div class="v3dK"><b>준비한 것</b><span>불편한 점 3개 · 기한 11/17</span>'
+                '<b>정하지 않은 것</b><span>기능 명세 · 팀 구성 · 일하는 순서</span><span>→ Harness 가 설계</span></div></div>', T),
+        light("Harness · revfactory", '<div class="v3dW">' + code("Claude Code · 설치", esc(
+              "/plugin marketplace add revfactory/harness\n/plugin install harness@harness-marketplace\n\n# 실행\n하네스 구성해줘"))
+              + '<div class="v3dK"><b>하는 일</b><span>도메인 분석 → 팀 구조 설계</span><span>Agent 정의 · .claude/agents/</span>'
+                '<span>Skill 생성 · .claude/skills/ · 오케스트레이터</span><span>CLAUDE.md 포인터 · 검증</span>'
+                '<b>팀 구조</b><span>파이프라인 · 팬아웃 · 생산자-검토자 등 6가지</span></div></div>'
+              + note("GitHub", '<a class="dl" href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a> · Apache 2.0'), T),
+        light("개발팀 하네스 만들기", '<div class="v3dT">' + build
+              + '<div class="v3dK"><b>사람이 볼 것</b><span>Agent 마다 맡는 일 · 도구</span><span>QA 가 무엇으로 판정하나</span>'
+                '<span>사람 승인 지점이 있나</span><b>고칠 때</b><span>말로 요청 · 하네스 회고해줘</span></div></div>', T),
         light("오케스트레이션 실행", '<div class="v3dT">' + flow
-              + '<div class="v3dK"><b>사람이 하는 일</b><span>니즈 정리 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span>'
-                '<b>남는 것</b><span>개발계획.md · tests/e2e/ · app · server 변경</span></div></div>', T),
+              + '<div class="v3dK"><b>사람이 하는 일</b><span>피드백 준비 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>QA 에서 실패한 작업만</span>'
+                '<b>남는 것</b><span>tests/e2e/ · app · server 변경</span></div></div>', T),
         light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
-        light("E2E 테스트 · 리더 검토", f'<div class="v3dB">{e2e_fail}{e2e_ok}</div>'
+        light("E2E 테스트 · QA 검토", f'<div class="v3dB">{e2e_fail}{e2e_ok}</div>'
               + note("E2E", "브라우저를 직접 띄워 완료 기준대로 눌러 봄 · 테스트용 DB 로 따로"), T),
         light("완성된 .claude 폴더", code("labs/team_board", esc(DONE_TREE)), T),
     ]
