@@ -238,14 +238,14 @@ def slides():
                              req="회의록 3개에서 할 일을 한꺼번에 뽑아 줘",
                              tail=[(2.3, "dot", "● 후보 9개 합침 · 이미 있는 3개 뺌"), (2.7, "done", "✓ 올릴 목록 6개 · 확인하면 add_task")])
     # ── 7 멀티에이전트 오케스트레이션
-    e2e_fail = bg1._term([(.2, "tool", "  ✓ F1 · 세 칸 보드와 개수", ""), (.35, "tool", "  ✓ F3 · 할 일 추가 후 새로고침", ""),
-                          (.5, "bad", "  × F4 · 기한 지남 표시", "아직 없음"), (.65, "bad", "  × F5 · 다음 단계로 옮기기", "아직 없음"),
-                          (.8, "bad", "  × F5 · 삭제", "아직 없음"), (1.0, "sys", "  3 failed · 5 passed", "")], sp,
-                         head="시작 버전", req="npx playwright test")
-    e2e_ok = bg1._term([(1.4 + .1 * i, "tool", f"  ✓ {n}", "") for i, n in enumerate(
-        ["F1 · 세 칸 보드와 개수", "F3 · 할 일 추가 후 새로고침", "F3 · 빈 할 일은 저장 안 함", "F4 · 기한 지남 표시", "F4 · 기한 미정은 제외",
-         "F5 · 다음 단계로 옮기기", "F5 · 삭제", "회의록 · 11/10 원본"])] + [(2.4, "done", "  8 passed (3.3s)", "")], sp,
-        head="개발 뒤", req="npx playwright test")
+    qa_run = bg1._term([(.3, "dot", "● Agent(qa)", "QA"),
+                        (.6, "tool", "  ⎿ Write tests/e2e/board.spec.js · 피드백 번호마다 테스트", "작성"),
+                        (.9, "tool", "  ⎿ Bash npx playwright test · 브라우저 띄워 클릭", "실행"),
+                        (1.2, "bad", "  × 피드백 3 · 삭제 뒤 새로고침하면 카드가 다시 보임", "실패"),
+                        (1.5, "dot", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
+                        (1.8, "tool", "● Agent(qa) ⎿ Bash npx playwright test", "다시"),
+                        (2.1, "done", "  8 passed (2.3s) · 피드백 1 · 2 · 3 확인", "")], sp,
+                       head="Claude Code · 예", req="보드 기능 개발해 줘")
     build = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
                        (.6, "tool", "  ⎿ 도메인 분석 · 피드백 3개 · app · server.py · tests/", "분석"),
                        (.9, "tool", "  ⎿ 팀 구조 · 기획 → 개발 → QA 검토", "설계"),
@@ -365,7 +365,7 @@ def slides():
         # 7 멀티에이전트 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
         light("IT 기업 조직 구성", _org7(), T),
         lab("7", "멀티에이전트 오케스트레이션", T, "피드백 문서를 주고 Harness 로 개발팀 Agent · Skill 을 만들어 개발까지 맡긴다",
-            ["앱을 써 보고 피드백.md 읽기", "Harness 설치 · skills 복사 요청", "피드백.md 로 개발팀 하네스 구성 요청", "만들어진 Agent · Skill 확인 · 고칠 점 말하기",
+            ["앱을 써 보고 피드백.md 읽기", "Harness 설치 · skills 복사 요청", "피드백.md 로 개발팀 하네스 구성 요청 · QA 는 Playwright", "만들어진 Agent · Skill 확인 · 고칠 점 말하기",
              "개발 실행 · 계획 승인 · 화면 확인"],
             [".claude/agents/ · skills/ 생성", "피드백 3개가 화면에 반영", "E2E 통과"], files="실습 2 의 team_board 폴더 그대로"),
         light("피드백.md", '<div class="v3dW wide">' + hx_table(["번호", "피드백", "누가"],
@@ -388,8 +388,11 @@ def slides():
                 '<b>남는 것</b><span>tests/e2e/ · app · server 변경</span></div></div>', T),
         light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
-        light("E2E 테스트 · QA 검토", f'<div class="v3dB">{e2e_fail}{e2e_ok}</div>'
-              + note("E2E", "브라우저를 직접 띄워 완료 기준대로 눌러 봄 · 테스트용 DB 로 따로"), T),
+        light("E2E 테스트 · QA Agent", '<div class="v3dT">' + qa_run
+              + '<div class="v3dK"><b>QA Agent 에 넣을 것</b><span>도구 · Read · Write · Bash(npx playwright test)</span>'
+                '<span>기준 · 피드백 번호마다 테스트 하나 이상</span><span>데이터 · 테스트용 DB · 포트 8801</span>'
+                '<span>하지 말 것 · 실패를 테스트 수정으로 넘기기</span>'
+                '<b>하네스 구성 요청에</b><span>QA 는 Playwright 로 브라우저를 띄워 확인</span></div></div>', T),
         light("완성된 .claude 폴더", code("labs/team_board", esc(DONE_TREE)), T),
     ]
 

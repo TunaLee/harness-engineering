@@ -10,6 +10,7 @@ API
     PATCH  /api/tasks/<id>          {"status"}                  상태 바꾸기
     DELETE /api/tasks/<id>                                      삭제      
 """
+import os
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,7 +19,7 @@ import seed
 from store import db, rows
 
 APP = Path(__file__).resolve().parent / "app"
-PORT = 8800
+PORT = int(os.environ.get("BOARD_PORT", "8800"))   # E2E 테스트는 8801
 LISTS = {"/api/tasks": "select * from tasks order by id", "/api/meetings": "select id, date, title, attendees from meetings order by date",
          "/api/events": "select * from events order by date, start", "/api/messages": "select * from messages order by date, time"}
 
