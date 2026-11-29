@@ -1261,22 +1261,37 @@
   .scGit{display:flex; align-items:center; justify-content:center; gap:4px; padding-top:150px;}
   .scGit i{flex:1; border-top:3px dotted #F28C28;} .scGit b{font-family:var(--mono); font-size:13px; color:#fff; background:#F28C28; border-radius:6px; padding:2px 6px;}
   .scU.mate .scP{margin-top:34px;}
-  .scG{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
-  .scCol h4{margin:0 0 10px; font-size:19px; color:#16233A;}
-  .scCap{font-size:12.5px; font-weight:800; color:#8A94A3; margin-bottom:6px; letter-spacing:.02em;}
-  .scCtx{background:#1E1E1E; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:7px;}
-  .scCtx .scCap{color:#8A8A8A;}
-  .scK{display:flex; flex-direction:column; gap:2px; border-left:4px solid #6B7380; padding:5px 10px; background:#2A2A2A; border-radius:4px;}
-  .scK u{text-decoration:none; font-family:var(--mono); font-size:12.5px; color:#A9A49A;} .scK span{font-size:15.5px; color:#EDEDED;}
-  .scK.x{border-left-color:#FF8A80; background:#3A2626;} .scK.x span{color:#FFB4AC;}
-  .scLad{background:#F4F6F9; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:7px;}
-  .scS{display:flex; justify-content:space-between; align-items:center; border:2px solid #D5DAE1; background:#fff; border-radius:8px; padding:9px 12px;}
-  .scS u{text-decoration:none; font-family:var(--mono); font-size:13px; color:#3A4657;} .scS code{font-family:var(--mono); font-size:14px; color:#16233A;}
-  .scS.none{border-style:dashed; background:transparent;} .scS.none code{color:#8A94A3;}
-  .scS.win{border-color:#1E7B45; background:#EAF6EF;} .scS.win code{color:#1E7B45; font-weight:800;}
-  .scS.lose code{color:#8A94A3; text-decoration:line-through;}
-  .scV{margin-top:9px; font-size:15.5px; font-weight:700; border-radius:8px; padding:8px 12px;}
-  .scV.bad{color:#B3261E; background:#FDECEA;} .scV.ok{color:#1E7B45; background:#EAF6EF;} .scV.mid{color:#3A4657; background:#F4F6F9;}
+  .scX{display:grid; grid-template-columns:1.2fr 1fr; gap:26px; align-items:start;}
+  .scX h4,.scCol h4{margin:0 0 10px; font-size:19px; color:#16233A;} .scX h4 small{font-size:13px; color:#8A94A3; font-weight:600;}
+  .scW{display:flex; gap:16px; align-items:flex-start;}
+  .scGrid{display:grid; grid-template-columns:repeat(10, 32px); gap:5px; background:#F4F6F9; border-radius:12px; padding:12px;}
+  .scGrid i{width:32px; height:32px; border-radius:5px;} .scGrid i.free{border:1.5px dashed #C9D0DA;}
+  .scLgs{display:flex; flex-direction:column; gap:14px; padding-top:8px;}
+  .scLg{display:grid; grid-template-columns:16px auto; column-gap:8px; align-items:center;}
+  .scLg s{width:16px; height:16px; border-radius:4px; grid-row:span 2;} .scLg b{font-size:17px; color:#16233A;} .scLg em{font-style:normal; font-size:14px; color:#5A6B80;}
+  .scX .b1tm .tx{min-height:250px; font-size:14.5px;}
+  .b1tm .l.x{color:#FF8A80; font-weight:700;} .b1tm .l.x u{background:#FF8A80;}
+  .scG{display:grid; grid-template-columns:1fr 1fr; gap:34px;}
+  .scCtx{background:#1E1E1E; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:9px; min-height:300px;}
+  .scCap{font-size:12.5px; font-weight:800; color:#8A8A8A; letter-spacing:.02em;}
+  .scK{display:flex; align-items:center; gap:12px; padding:8px 10px; background:#2A2A2A; border-radius:8px; border:2px solid transparent;}
+  .scK u,.scC u{text-decoration:none; font-size:13px; font-weight:800; color:#fff; border-radius:6px; padding:2px 9px; flex:none;}
+  .scK span{font-size:18px; color:#EDEDED;}
+  .scK.x{animation:scIn .45s var(--d) forwards, scBad .3s 2.1s forwards;}
+  @keyframes scBad{to{border-color:#FF8A80; background:#3A2626;}}
+  .scQ{align-self:flex-start; font-size:15px; font-weight:800; color:#1C1B19; background:#FF8A80; border-radius:8px; padding:5px 12px; margin-top:4px;}
+  .scPile{display:flex; flex-direction:column; gap:12px; min-height:300px;}
+  .scStack{position:relative; height:226px;}
+  .scC{display:flex; align-items:center; gap:12px; border:2.5px solid; background:#fff; border-radius:12px; padding:0 16px; height:64px; width:360px; box-shadow:0 4px 12px rgba(22,35,58,.12);}
+  .scC em{font-style:normal; font-family:var(--mono); font-size:18px; color:#16233A; font-weight:700;}
+  .scStack .scC{position:absolute;}
+  .scC em.lose{animation:scLose .3s var(--l) forwards;}
+  @keyframes scLose{to{color:#A9B0BB; text-decoration:line-through;}}
+  .scC.none{border:2px dashed #9AA3B0; background:transparent; box-shadow:none; height:48px;} .scC.none span{font-size:15px; color:#8A94A3;}
+  .scDrop{opacity:0; animation:scDrop .5s var(--d) forwards;}
+  @keyframes scDrop{from{opacity:0; transform:translateY(-40px)} to{opacity:1; transform:none}}
+  @media print{.scDrop{opacity:1; animation:none}}
+  .scWin{align-self:flex-start; font-size:17px; font-weight:800; color:#1E7B45; background:#EAF6EF; border-radius:8px; padding:7px 14px;} .scWin b{font-family:var(--mono);}
 </style>
 </head>
 <body>
@@ -1703,7 +1718,11 @@
   <div class="eyebrow"><span class="tag">2장</span></div>
   <h2 class="s-title sm">Claude가 작업할 때 참고하는 것</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="arch"><div class="ar-col ar-ctx"><div class="ar-h">① 모델이 읽는 것 · 컨텍스트</div><div class="ar-it"><b>Claude Code 기본 지침</b><em>항상</em></div><div class="ar-it"><b>도구 정의 (내장 + MCP)</b><em>항상</em></div><div class="ar-it"><b>CLAUDE.md</b><em>항상</em></div><div class="ar-it"><b>Skill 목록</b><em>이름 · 설명만</em></div><div class="ar-it"><b>Sub Agent 목록</b><em>이름 · 설명만</em></div><div class="ar-it"><b>대화 · 도구 결과</b><em>쌓임</em></div><div class="ar-it"><b>새 요청 · /command 본문</b><em>이번 요청</em></div></div><div class="ar-arrow">→</div><div class="ar-col ar-model"><div class="ar-h">② Claude가 고르는 것</div><div class="ar-act">답하기</div><div class="ar-act">도구 쓰기 (Read · Bash · MCP …)</div><div class="ar-act">Skill 본문 불러오기</div><div class="ar-act">Sub Agent에게 위임</div></div><div class="ar-arrow">→</div><div class="ar-col ar-gate"><div class="ar-h">③ 모델 밖에서 작동 · 코드</div><div class="ar-g"><b>권한</b><em>settings.json 허용 · 거부 · 승인 요청</em></div><div class="ar-g"><b>Hook</b><em>실행 전후 검사 · 차단 (exit 2)</em></div><div class="ar-g"><b>실행</b><em>파일 · 명령 · 외부 시스템</em></div></div></div><div class="ar-loop">↺ 실행 결과는 다시 ①로 쌓이고, 끝날 때까지 반복</div><div class="dbnote"><span>구분</span> ①은 부탁 · 참고 (모델이 따르려 함) · ③은 강제 (모델이 우회 못 함) · Skill · Agent는 설명만 상시, 본문은 쓸 때만</div></div></div>
+  <div class="body"><div class="mid"><div class="scX">
+  <div><h4>부탁 · 컨텍스트에 들어가는 것 <small>예</small></h4>
+    <div class="scW"><div class="scGrid"><i style="background:#5A6B80; --d:0.12s" class="scIn"></i><i style="background:#5A6B80; --d:0.14s" class="scIn"></i><i style="background:#5A6B80; --d:0.17s" class="scIn"></i><i style="background:#5A6B80; --d:0.19s" class="scIn"></i><i style="background:#5A6B80; --d:0.22s" class="scIn"></i><i style="background:#5A6B80; --d:0.24s" class="scIn"></i><i style="background:#5A6B80; --d:0.26s" class="scIn"></i><i style="background:#5A6B80; --d:0.29s" class="scIn"></i><i style="background:#5A6B80; --d:0.31s" class="scIn"></i><i style="background:#5A6B80; --d:0.34s" class="scIn"></i><i style="background:#F28C28; --d:0.60s" class="scIn"></i><i style="background:#F28C28; --d:0.62s" class="scIn"></i><i style="background:#F28C28; --d:0.65s" class="scIn"></i><i style="background:#F28C28; --d:0.67s" class="scIn"></i><i style="background:#8E6CD8; --d:0.90s" class="scIn"></i><i style="background:#8E6CD8; --d:0.92s" class="scIn"></i><i style="background:#8E6CD8; --d:0.95s" class="scIn"></i><i style="background:#3FA66B; --d:1.20s" class="scIn"></i><i style="background:#3FA66B; --d:1.22s" class="scIn"></i><i style="background:#3FA66B; --d:1.25s" class="scIn"></i><i style="background:#3FA66B; --d:1.27s" class="scIn"></i><i style="background:#3FA66B; --d:1.30s" class="scIn"></i><i style="background:#3FA66B; --d:1.32s" class="scIn"></i><i style="background:#3FA66B; --d:1.34s" class="scIn"></i><i style="background:#3FA66B; --d:1.37s" class="scIn"></i><i style="background:#3FA66B; --d:1.39s" class="scIn"></i><i style="background:#3FA66B; --d:1.42s" class="scIn"></i><i style="background:#3FA66B; --d:1.44s" class="scIn"></i><i style="background:#3FA66B; --d:1.46s" class="scIn"></i><i style="background:#3FA66B; --d:1.49s" class="scIn"></i><i style="background:#3FA66B; --d:1.51s" class="scIn"></i><i style="background:#3FA66B; --d:1.54s" class="scIn"></i><i style="background:#3FA66B; --d:1.56s" class="scIn"></i><i style="background:#5B3FB0; --d:1.86s" class="scIn"></i><i style="background:#5B3FB0; --d:1.88s" class="scIn"></i><i style="background:#5B3FB0; --d:1.91s" class="scIn"></i><i style="background:#5B3FB0; --d:1.93s" class="scIn"></i><i style="background:#5B3FB0; --d:1.96s" class="scIn"></i><i style="background:#5B3FB0; --d:1.98s" class="scIn"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i></div><div class="scLgs"><div class="scLg scIn" style="--d:0.12s"><s style="background:#5A6B80"></s><b>기본 지침 · 도구 정의</b><em>항상</em></div><div class="scLg scIn" style="--d:0.60s"><s style="background:#F28C28"></s><b>CLAUDE.md</b><em>항상</em></div><div class="scLg scIn" style="--d:0.90s"><s style="background:#8E6CD8"></s><b>Skill · Agent 설명</b><em>이름만</em></div><div class="scLg scIn" style="--d:1.20s"><s style="background:#3FA66B"></s><b>대화 · 도구 결과</b><em>쌓임</em></div><div class="scLg scIn" style="--d:1.86s"><s style="background:#5B3FB0"></s><b>Skill 본문</b><em>호출될 때</em></div></div></div></div>
+  <div><h4>강제 · 모델 밖 코드</h4><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · team_board</span></div><div class="tx"><div class="rq">&gt; 11/3 회의록 오타 고쳐 줘</div><div class="l dot" style="animation-delay:3.7s">● 11/3 회의록 오타를 고칠게<u>판단</u></div><div class="l tool" style="animation-delay:4.0s">  ⎿ update_meeting 11/3<u>도구</u></div><div class="l x" style="animation-delay:4.3s">  ⎿ Hook guard.py → 차단<u>Hook</u></div><div class="l dot" style="animation-delay:4.7s">● 원본 대신 out/ 에 정리본 저장<u>판단</u></div></div></div></div>
+</div><div class="dbnote"><span>Skill · Agent</span> 평소엔 이름 · 설명만 · 본문은 호출될 때 들어감</div></div></div>
 </section>
 
 <section class="slide lt" data-title="프로젝트 폴더 구조 · .claude/">
@@ -1755,13 +1774,14 @@
   <h2 class="s-title sm">범위 충돌 처리</h2>
   <div class="rule"></div>
   <div class="body"><div class="mid"><div class="scG">
-  <div class="scCol"><h4>CLAUDE.md · 모두 읽음</h4><div class="scCtx"><div class="scCap">컨텍스트 · 읽는 순서</div><div class="scK  scIn" style="--d:0.18s"><u>회사 CLAUDE.md</u><span>고객 정보는 밖으로 보내지 않는다</span></div><div class="scK x scIn" style="--d:0.42s"><u>~/.claude/CLAUDE.md</u><span>결과는 바탕화면에 저장</span></div><div class="scK x scIn" style="--d:0.66s"><u>team_board/CLAUDE.md</u><span>결과는 out/ 에 저장</span></div><div class="scK  scIn" style="--d:0.90s"><u>CLAUDE.local.md</u><span>답은 짧게</span></div></div>
-    <div class="scV bad scIn" style="--d:1.26s">전역 · 프로젝트 두 줄이 어긋남 → 어느 쪽을 따를지 모름</div>
-    <div class="scV ok scIn" style="--d:1.56s">저장 위치는 프로젝트 한 곳에만</div></div>
-  <div class="scCol"><h4>settings.json · 위가 이김</h4><div class="scLad"><div class="scCap">위일수록 우선</div><div class="scS none scIn" style="--d:0.18s"><u>회사 · managed</u><code>설정 없음</code></div><div class="scS win scIn" style="--d:0.42s"><u>나만 · settings.local.json</u><code>"model": "opus"</code></div><div class="scS lose scIn" style="--d:0.66s"><u>프로젝트 · .claude/settings.json</u><code>"model": "sonnet"</code></div><div class="scS lose scIn" style="--d:0.90s"><u>전역 · ~/.claude/settings.json</u><code>"model": "haiku"</code></div></div>
-    <div class="scV ok scIn" style="--d:1.26s">적용 · "model": "opus" (나만)</div>
-    <div class="scV mid scIn" style="--d:1.56s">allow · deny 목록은 합쳐짐</div></div>
-</div><div class="src">출처 · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code 문서 · memory</a> · <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code 문서 · settings</a></div></div></div>
+  <div class="scCol"><h4>CLAUDE.md · 전부 합쳐짐</h4>
+    <div class="scCtx"><div class="scCap">컨텍스트</div><div class="scK  scIn" style="--d:0.18s"><u style="background:#9AA3B0">회사</u><span>고객 정보 외부 전송 금지</span></div><div class="scK x scIn" style="--d:0.48s"><u style="background:#4A86E8">전역</u><span>결과는 바탕화면에</span></div><div class="scK x scIn" style="--d:0.72s"><u style="background:#F28C28">프로젝트</u><span>결과는 out/ 에</span></div><div class="scK  scIn" style="--d:1.02s"><u style="background:#1E7B45">나만</u><span>답은 짧게</span></div>
+      <div class="scQ scIn" style="--d:1.38s">둘 중 아무거나 따름</div></div></div>
+  <div class="scCol"><h4>settings.json · 위가 이김</h4>
+    <div class="scPile"><div class="scC none scIn" style="--d:0.12s"><u style="background:#9AA3B0">회사</u><span>비어 있음 · 있으면 맨 위</span></div>
+      <div class="scStack"><div class="scC scDrop" style="--d:0.24s; top:132px; left:0px; border-color:#4A86E8; z-index:1"><u style="background:#4A86E8">전역</u><em class="lose" style="--l:1.0s">"model": "haiku"</em></div><div class="scC scDrop" style="--d:0.60s; top:78px; left:26px; border-color:#F28C28; z-index:2"><u style="background:#F28C28">프로젝트</u><em class="lose" style="--l:1.6s">"model": "sonnet"</em></div><div class="scC scDrop" style="--d:0.96s; top:24px; left:52px; border-color:#1E7B45; z-index:3"><u style="background:#1E7B45">나만</u><em>"model": "opus"</em></div></div>
+      <div class="scWin scIn" style="--d:1.44s">적용 · <b>opus</b></div></div></div>
+</div><div class="dbnote"><span>겹치지 않게</span> 같은 규칙은 한 범위에만 · allow · deny 목록은 범위끼리 합쳐짐</div><div class="src">출처 · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code 문서 · memory</a> · <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code 문서 · settings</a></div></div></div>
 </section>
 
 <section class="slide lt" data-title="부품별 로드 · 실행 시점">
