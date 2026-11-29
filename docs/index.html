@@ -1915,7 +1915,7 @@ claude                                       # ③ 실습 폴더에서 · 처음
   <div class="eyebrow"><span class="tag">3장</span></div>
   <h2 class="s-title sm">도구 없는 DB 조회</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>MCP 도구 없을 때 · 예</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 11/17 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● Read store.py · seed.py<u>DB 찾기</u></div><div class="l bad" style="animation-delay:0.42s">● Bash sqlite3 data/board.db .schema<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.66s">● Bash sqlite3 … from tasks where owner = '이준호'<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.90s">● Bash sqlite3 … from events where date = '2026-11-17'<u>승인 요청</u></div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 11/17 회의 3개</div></div></div><div class="v3dK"><b>도구 없음</b><span>코드 · DB 구조부터 읽음</span><span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 막을 이름이 없음</span></div></div></div></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>MCP 도구 없을 때 · 예</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 11/17 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● Read store.py · seed.py<u>DB 찾기</u></div><div class="l bad" style="animation-delay:0.42s">● Bash sqlite3 data/board.db .schema<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.66s">● Bash sqlite3 … from tasks where owner = '이준호'<u>승인 요청</u></div><div class="l bad" style="animation-delay:0.90s">● Bash sqlite3 … from events where date = '2026-11-17'<u>승인 요청</u></div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 11/17 회의 3개</div></div></div><div class="v3dK"><b>도구 없음</b><span>코드 · DB 구조부터 읽음</span><span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 명령 글자로 막아야 함</span></div></div></div></div>
 </section>
 
 <section class="slide lt" data-title="MCP 도구 정하기">
@@ -1934,12 +1934,12 @@ claude                                       # ③ 실습 폴더에서 · 처음
   <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>MCP 도구 있을 때 · 예</span></div><div class="tx"><div class="rq">&gt; 이준호 할 일이랑 11/17 일정 보여 줘</div><div class="l dot" style="animation-delay:0.18s">● team-board - list_tasks (owner: 이준호)<u>읽기</u></div><div class="l tool" style="animation-delay:0.36s">  ⎿ 보안팀 미팅 잡기 · 할 일 · 기한 미정</div><div class="l tool" style="animation-delay:0.48s">  ⎿ 인증 방식 비교표 · 진행 중 · 11/20</div><div class="l dot" style="animation-delay:0.72s">● team-board - list_events (from: 11/17, to: 11/17)<u>읽기</u></div><div class="l tool" style="animation-delay:0.90s">  ⎿ 주간 회의 · 프로모션 1일차 점검 · 1:1</div><div class="l done" style="animation-delay:1.14s">✓ 이준호 님 할 일 2개 · 11/17 회의 3개</div></div></div><div class="v3dK"><b>도구 있음</b><span>도구 이름 · 값만 골라 부름</span><span>SQL · DB 구조를 몰라도 됨</span><span>도구 단위로 허용 · 막기 → 5장 Hook</span></div></div></div></div>
 </section>
 
-<section class="slide lt" data-title="Bash 조회 vs MCP 도구">
+<section class="slide lt" data-title="도구 없이 vs MCP 도구">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">3장</span></div>
-  <h2 class="s-title sm">Bash 조회 vs MCP 도구</h2>
+  <h2 class="s-title sm">도구 없이 vs MCP 도구</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th></th><th>도구 없이 · Bash</th><th>MCP 도구</th></tr></thead><tbody><tr><td>시작</td><td>코드 · DB 구조부터 읽음</td><td>도구 바로 호출</td></tr><tr><td>승인</td><td>명령마다</td><td>도구마다 한 번</td></tr><tr><td>막기</td><td>읽기 · 쓰기 구분 없음</td><td>도구 이름으로 막음 → 5장 Hook</td></tr><tr><td>공유</td><td>내 PC 에서만</td><td>.mcp.json 으로 팀 공유</td></tr></tbody></table></div></div>
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th></th><th>도구 없이</th><th>MCP 도구</th></tr></thead><tbody><tr><td>시작</td><td>코드 · DB 구조부터 읽음</td><td>도구 바로 호출</td></tr><tr><td>승인</td><td>명령마다</td><td>도구마다 한 번</td></tr><tr><td>Hook 으로 막기</td><td>명령 글자를 읽어 판단 · 놓치기 쉬움</td><td>도구 이름으로 판단 → 5장</td></tr><tr><td>공유</td><td>내 PC 에서만</td><td>.mcp.json 으로 팀 공유</td></tr></tbody></table></div></div>
 </section>
 
 <section class="slide lt labs" data-title="[실습 3-2] 공개 MCP 연결 · Microsoft Learn">

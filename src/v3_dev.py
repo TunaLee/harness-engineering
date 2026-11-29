@@ -253,7 +253,7 @@ def slides():
             ["mcp_server.py · .mcp.json", "정한 도구가 /mcp 에 보임", "도구 없을 때 · 있을 때 차이"],
             files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
         light("도구 없는 DB 조회", '<div class="v3dT">' + raw_term + '<div class="v3dK"><b>도구 없음</b><span>코드 · DB 구조부터 읽음</span>'
-              '<span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 막을 이름이 없음</span></div></div>', T),
+              '<span>SQL 을 직접 씀 · 명령마다 승인</span><span>쓰기도 SQL 한 줄 → 명령 글자로 막아야 함</span></div></div>', T),
         light("MCP 도구 정하기", '<div class="v3dW wide">' + hx_table(["구분", "정하는 질문", "기준"], [
             ["읽기", "Claude 에게 자주 묻는 질문은?", "질문 하나 → 도구 하나 · 받는 값"],
             ["쓰기", "Claude 가 바꿔도 되는 것은?", "되돌릴 수 있는 일"],
@@ -262,10 +262,10 @@ def slides():
               '<span>산출물 · MCP 서버 · 이 폴더에 연결</span><span>하지 말 것 · data/board.db 직접 고치기</span></div></div>', T),
         light("MCP 도구 DB 조회", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>도구 있음</b><span>도구 이름 · 값만 골라 부름</span>'
               '<span>SQL · DB 구조를 몰라도 됨</span><span>도구 단위로 허용 · 막기 → 5장 Hook</span></div></div>', T),
-        light("Bash 조회 vs MCP 도구", hx_table(["", "도구 없이 · Bash", "MCP 도구"], [
+        light("도구 없이 vs MCP 도구", hx_table(["", "도구 없이", "MCP 도구"], [
             ["시작", "코드 · DB 구조부터 읽음", "도구 바로 호출"],
             ["승인", "명령마다", "도구마다 한 번"],
-            ["막기", "읽기 · 쓰기 구분 없음", "도구 이름으로 막음 → 5장 Hook"],
+            ["Hook 으로 막기", "명령 글자를 읽어 판단 · 놓치기 쉬움", "도구 이름으로 판단 → 5장"],
             ["공유", "내 PC 에서만", ".mcp.json 으로 팀 공유"]]), T),
         light("MCP 서버 테스트", '<div class="v3dT">' + test_term + '<div class="v3dK"><b>테스트가 하는 일</b><span>mcp_server.py 를 직접 띄움</span>'
               '<span>initialize → tools/list → tools/call</span><span>임시 DB 로 · 실제 데이터는 그대로</span></div></div>', T),
