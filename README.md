@@ -18,7 +18,7 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 6 | Sub Agent · 검증 | 6-1 · 회의록 셋을 동시에 → Sub Agent · 6-2 · 내 업무 → Sub Agent |
 | 7 | 개발 오케스트레이션 | 7 · 기획자 · 리더 · 개발자 Agent + dev-flow Skill → 팀장 요청 개발 · E2E 검토 |
 | 8 | 업무 분석 · 내 업무 하네스 | 8 · 회의록 정리 에이전트 설계서 |
-| 9 | 오픈소스 하네스 — 개발 하네스 · 플러그인 · Superpowers · gstack · 설치 전 점검 | |
+| 9 | 오픈소스 하네스 — 개발 하네스 · 플러그인 · Superpowers · 설치 전 점검 | |
 | 10 | 하네스 키우기 — 수정 요청 → 하네스 한 줄 · 마무리 | |
 
 ## 실습 (`labs/`)

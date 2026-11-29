@@ -930,7 +930,7 @@ def ch4():
             ("하네스 입은 모델", "규칙 · 역할 · 절차 · 강제로 품질 고정", []),
             ("플러그인", "Skill · 명령 · Agent · Hook 묶음을 한 줄 설치", []),
         ]), "Ch3"),
-        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제'), ('gstack', 'CEO · EM · QA · 보안 역할'), ('Everything Claude Code', 'Agent · Skill · Hook 묶음'), ('wshobson/agents', '여러 도구 공용 마켓'), ('claude-flow', '코드로 짜는 다수 Agent'), ('공식 플러그인 마켓', 'Anthropic 공식')], 3)
+        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제'), ('Everything Claude Code', 'Agent · Skill · Hook 묶음'), ('wshobson/agents', '여러 도구 공용 마켓'), ('claude-flow', '코드로 짜는 다수 Agent'), ('공식 플러그인 마켓', 'Anthropic 공식')], 3)
               + note("고르는 기준", "내 업무 흐름과 맞는가 · 강제 vs 선택 · 토큰 비용"), "Ch3"),
         light("Superpowers 설치와 Skill", code("Claude Code", sp), "Ch3"),
         light("TDD (테스트 주도 개발)", two(
