@@ -43,6 +43,32 @@ def _step(i, name, left, rows, src_line="", tag="화면"):
 VSURL = "https://code.visualstudio.com/download"
 EXTURL = "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"
 DLURL = "https://tunalee.github.io/harness-engineering/dl/team_board.zip"
+CC_SETUP = ("Claude Code 문서 · Advanced setup", "https://code.claude.com/docs/en/setup")
+CC_TROUBLE = ("Claude Code 문서 · Troubleshoot installation", "https://code.claude.com/docs/en/troubleshoot-install")
+# Windows 설치 · 확인 · 로그인 — 공식 문서 명령 그대로 (평택대 덱과 같은 장)
+WIN_INSTALL = ("irm https://claude.ai/install.ps1 | iex      # ① 설치 · 진행 표시 없음 · 관리자 권한 필요 없음\n"
+               "claude --version                             # ② 새 창에서 · 버전 번호가 나오면 성공\n"
+               "claude                                       # ③ 실습 폴더에서 · 처음엔 브라우저 로그인")
+WIN_PATH = ("$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')\n"
+            "[Environment]::SetEnvironmentVariable('PATH', \"$currentPath;$env:USERPROFILE\\.local\\bin\", 'User')")
+
+
+def _win_slides():
+    import viz2
+    from stats_hx import src
+    return [
+        light("Claude Code 설치 · Windows", code("PowerShell · 시작 → PowerShell · 줄 앞에 PS C:\\ 표시", esc(WIN_INSTALL))
+              + viz2.tiles([("CMD 라면", "curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd"),
+                            ("조건", "Windows 10 1809 이상 · 메모리 4GB 이상 · 무료 플랜 불가")], 2)
+              + src(CC_SETUP), T),
+        light("설치 문제 해결 · Windows", viz2.maprows([
+            ("「'claude' is not recognized」", "새 PowerShell 창 · 그래도 안 되면 PATH 추가(아래) · VS Code 는 다시 열기", ""),
+            ("「'irm' is not recognized」", "CMD 에서 실행함 → PowerShell 에서 다시", ""),
+            ("「'&amp;&amp;' is not a valid statement separator」", "PowerShell 에서 CMD 명령 → CMD 에서 실행", ""),
+            ("Git for Windows 없음", "명령은 PowerShell 로 실행 · Bash 도구를 쓰려면 설치 (권장)", "")], "증상", "해결")
+              + code("PowerShell · PATH 에 설치 폴더 추가 (한 번만)", esc(WIN_PATH))
+              + src(CC_TROUBLE, CC_SETUP), T),
+    ]
 
 
 def _files_slide():
@@ -78,6 +104,7 @@ def setup_slides():
         _step(2, "Claude Code 확장", _annot("lab12_market.webp", "Marketplace · Claude Code for VS Code", [("①", 20, 46, 14, 13)]),
               [("확장 보기", "macOS ⇧⌘X · Windows Ctrl+Shift+X"), ("검색", _go("Claude Code · Anthropic", EXTURL)), ("① 설치", "Install")],
               "VS Marketplace · Claude Code"),
+        *_win_slides(),
         _files_slide(),
         _step(4, "폴더 열기 · 신뢰", _annot("lab12_trust.webp", "폴더 신뢰 확인 창", [("①", 17, 80, 40, 8)]),
               [("열기", "File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O"), ("① 신뢰", "Yes, I trust the authors"),
