@@ -50,7 +50,7 @@ def slides():
             "Claude Code 내장 도구", [("Read · Write · Edit", "내 PC 파일 읽기 · 쓰기 · 고치기"), ("Glob · Grep", "파일 · 글자 찾기"),
                                    ("Bash · WebFetch", "명령 실행 · 웹 페이지 읽기")],
             "외부 도구 · MCP로 연결", [("노션", "회의록 · 문서"), ("Gmail", "메일 · 초안"), ("구글 드라이브", "공유 파일")]), t),
-        light("연결 규격의 부재", mcp_fig.tangle(("노션", "Gmail", "구글 드라이브"))
+        light("규격 없는 연결", mcp_fig.tangle(("노션", "Gmail", "구글 드라이브"))
               + note("MCP", "Model Context Protocol · 도구 목록 · 호출 · 결과 전달 형식을 하나로"), t),
         # ── 비유 ──
         light("USB-C 비유", phmap("usbc_port.webp", "노트북의 USB-C 포트", "사진 · Logant547 · CC BY 4.0", "https://commons.wikimedia.org/wiki/File:USB-C_connector_on_a_laptop.jpg", viz2.maprows([

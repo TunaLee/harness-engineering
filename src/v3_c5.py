@@ -38,7 +38,7 @@ def background():
               + note("Anthropic 엔지니어링 블로그", "목차 → 장 → 부록 순서로 펼치는 매뉴얼"), T),
         light("Skill의 정의", flow([("한 번 써 둠", "절차 · 형식 · 기준"), ("요청이 들어옴", "「회의록 정리해 줘」"),
                                   ("Claude가 꺼냄", "description 과 맞으면"), ("같은 결과", "매번 같은 절차 · 형식")], hl=2)
-              + viz2.tiles([("폴더 하나", "SKILL.md + 참고 파일"), ("마크다운 글", "코드를 몰라도 작성"), ("다시 쓰는 지시서", "대화가 바뀌어도 그대로")], 3), T),
+              + viz2.tiles([("폴더 하나", "SKILL.md + 참고 파일"), ("마크다운 글", "코드를 몰라도 작성"), ("계속 꺼내 쓰는 지시서", "대화가 바뀌어도 그대로")], 3), T),
     ]
 
 
@@ -86,7 +86,7 @@ def calling():
     return [
         light("Skill 호출 시점", anim.skill_trigger()
               + note("참고", "Claude Code 문서 「Skills」 · Claude 「What are skills?」 · IBM Technology 「What AI Agent Skills Are and How They Work」"), T),
-        ba("description 비교", T, "description: 회의록 관련\n\n무엇을 하는지 없음\n언제 쓰는지 없음\n→ 비슷한 요청에도 안 불리거나 엉뚱할 때 불림",
+        ba("description 비교", T, "description: 회의록 관련\n\n무엇을 하는지 없음\n언제 쓰는지 없음\n→ 비슷한 요청에도 호출 안 되거나 엉뚱할 때 호출됨",
            "description: 회의록을 할 일 · 결정 · 공유 초안으로 정리할 때.\n「회의록 정리해 줘」 「할 일 뽑아 줘」 같은 요청에 쓴다.\n\n→ 하는 일 + 요청 예문"),
         light("description 작성 규칙", viz2.tiles([
             ("하는 일 먼저", "「회의록을 할 일 · 결정으로 정리」"), ("요청 예문", "「할 일 뽑아 줘」 같은 실제 말투"),

@@ -536,7 +536,7 @@ def context_size():
     # 왼쪽 · 모델의 기억
     s = (_t(0, 18, "컨텍스트 = 모델의 기억", "tt", "start", 'style="font-size:20px"')
          + f'<rect x="0" y="40" width="380" height="250" rx="20" fill="#FFF3E6" stroke="{O}" stroke-width="3"/>'
-         + _t(20, 66, "지금 기억하고 있는 글", "to", "start", 'style="font-size:15px"'))
+         + _t(20, 66, "모델이 읽고 있는 글", "to", "start", 'style="font-size:15px"'))
     for i, (txt, t) in enumerate([("지시 · 역할", .2), ("지금까지의 대화", .45), ("붙여 넣은 회의록", .7), ("도구 결과", .95)]):
         y = 86 + i * 48
         s += f'<g {d.show(pc(t))}><rect x="24" y="{y}" width="332" height="38" rx="10" fill="{W}" stroke="#E6B98C" stroke-width="2"/>' + _t(40, y + 19, txt, "tn", "start", 'style="font-size:16px"') + "</g>"
@@ -544,7 +544,7 @@ def context_size():
           + _t(20, 333, "기억 밖 · 어제 대화 · 안 보여 준 파일 = 모름", "ts", "start", 'style="font-size:14.5px"') + "</g>")
     # 오른쪽 · 100만 토큰
     X = 430
-    s += _t(X, 18, "2026 주요 모델 · 100만 토큰을 한 번에 기억", "tt", "start", 'style="font-size:20px"')
+    s += _t(X, 18, "2026 주요 모델 · 한 번에 100만 토큰", "tt", "start", 'style="font-size:20px"')
     cols, rows, cw = 72, 10, 9
     for c in range(cols):
         t = 1.5 + c * .03
@@ -736,7 +736,7 @@ def agent_def():
              (2.8, "done", "✓ 저장했어. 할 일 2 · 기한 미정 1", "")]
     return (f'<div class="b1ad">{_term(lines, sp)}<div class="df" style="animation-delay:{sp(3.2)}">'
             '<b>에이전트</b><p>목표 하나를 받아<br/>스스로 판단하고 · 도구를 쓰고 · 확인하며<br/>끝날 때까지 이어 가는 LLM</p>'
-            '<small>Anthropic · LLM이 스스로 과정과 도구 사용을 정하는 시스템</small></div></div>')
+            '<small>Anthropic · 작업 순서와 도구를 LLM이 직접 정하는 시스템</small></div></div>')
 
 
 def llm_vs_agent():
@@ -840,7 +840,7 @@ def multi_agent():
              ("조사 Agent 2", "자기 컨텍스트", [("11/5 회의록 읽기", 210, "#4A86E8", .4)], "#2F5FB3"),
              ("조사 Agent 3", "자기 컨텍스트", [("11/10 회의록 읽기", 210, "#4A86E8", .4)], "#2F5FB3"),
              ("검토 Agent", "다른 컨텍스트", [("원본 + 결과만", 210, O, 2.8)], "#C0612B")]
-    s = _t(X0, 14, "에이전트마다 따로 가진 컨텍스트", "tn", "start", 'style="font-size:15px"')
+    s = _t(X0, 14, "에이전트별 컨텍스트", "tn", "start", 'style="font-size:15px"')
     for i, (name, sub, segs, col) in enumerate(lanes):
         y = 32 + i * 62
         s += (f'<rect x="0" y="{y}" width="200" height="50" rx="12" fill="{col}"/>' + _t(100, y + 18, name, "tw", extra='style="font-size:15px"')
@@ -995,7 +995,7 @@ def orchestra():
                 f'<b>{name}</b></div>')
     gs = (gauge("메인", 22, 2.1, 2.6, "#1F3A5F") + gauge("조사 1", 58, .5, 1.6, "#4A86E8") + gauge("조사 2", 50, .5, 1.9, "#4A86E8")
           + gauge("조사 3", 55, .5, 2.1, "#4A86E8") + gauge("검토", 40, 2.6, 3.3, "#F28C28"))
-    side = (f'<div class="b1og"><small>에이전트마다 따로 가진 컨텍스트</small><div class="gs">{gs}</div>'
+    side = (f'<div class="b1og"><small>에이전트별 컨텍스트</small><div class="gs">{gs}</div>'
             f'<p style="animation-delay:{sp(3.6)}">메인은 요약만 받음 · 조사 셋은 동시에 · 검토는 다른 머리</p></div>')
     return f'<div class="b1oc">{term}{side}</div>'
 
@@ -1039,7 +1039,7 @@ def closing():
     st = "".join(f'<div class="s" style="--d:{.9 + .3 * i:.1f}s"><b>{a}</b><span>{b}</span></div>' + ('<i style="--d:{:.1f}s">→</i>'.format(1.05 + .3 * i) if i < 2 else "")
                  for i, (a, b) in enumerate(steps))
     bars = "".join(f'<u style="--h:{h}%; --d:{1.9 + .12 * k:.2f}s"></u>' for k, h in enumerate((92, 74, 60, 44, 32, 22, 16)))
-    return ('<div class="b1end"><p class="a" style="--d:.2s">하네스는 한 번에 잘 만들어질 수도 있다</p>'
+    return ('<div class="b1end"><p class="a" style="--d:.2s">하네스를 한 번에 잘 만들 수도 있다</p>'
             '<p class="b" style="--d:.5s">그래도 결국 피드백으로 계속 키운다</p>'
             f'<div class="loop">{st}<em style="--d:1.7s">↺ 다음 실행</em></div>'
             f'<div class="gr"><div class="bars">{bars}</div><small>주마다 사람이 하는 수정 요청 · 하네스가 늘수록 줄어듦</small></div></div>')
@@ -1069,9 +1069,9 @@ def agent_ctx():
     Claude 출력 7.8천 · Sub Agent 요약 0.5천 = 53.8천. MCP 5개는 이 세션엔 없음(연결하면 +5.5만 · 점선)."""
     from anim import SPEED
     sp = lambda x: f"{x * SPEED:.2f}s"  # noqa: E731
-    rows = [("시작 전부터", "시스템 프롬프트 · Claude Code 기본 지침", 8.7, "#1F3A5F"),
-            ("시작 전부터", "도구 정의 · Read · Edit · Bash · Agent …", 22.2, "#1F3A5F"),
-            ("시작 전부터", "CLAUDE.md · Skill 목록 · Agent 목록", 0.7, "#1F3A5F"),
+    rows = [("요청 전부터", "시스템 프롬프트 · Claude Code 기본 지침", 8.7, "#1F3A5F"),
+            ("요청 전부터", "도구 정의 · Read · Edit · Bash · Agent …", 22.2, "#1F3A5F"),
+            ("요청 전부터", "CLAUDE.md · Skill 목록 · Agent 목록", 0.7, "#1F3A5F"),
             ("대화", "사용자 요청", 2.6, "#9AA5B1"),
             ("작업하며", "도구 결과 · 파일 · 테스트 · 명령 출력", 11.3, "#F28C28"),
             ("작업하며", "Claude 출력 · 코드 · 보고", 7.8, "#4B5D73"),
@@ -1090,7 +1090,7 @@ def agent_ctx():
     tot = "".join(f'<strong style="animation:b1in .1s {sp(.3 + .32 * i)} forwards{", b1out .1s " + sp(.3 + .32 * (i + 1)) + " forwards" if i < 6 else ""}">{t:.1f}천</strong>'
                   for i, t in enumerate([8.7, 30.9, 31.6, 34.2, 45.5, 53.3, 53.8]))
     side = (f'<div class="sd"><small>이 세션 합계</small><div class="tot">{tot}</div>'
-            f'<p style="animation-delay:{sp(2.9)}">말 한마디 전에 이미 3.2만</p><p style="animation-delay:{sp(3.1)}">가장 많이 쌓이는 것 · 도구 결과</p>'
+            f'<p style="animation-delay:{sp(2.9)}">요청 전부터 3.2만 차지</p><p style="animation-delay:{sp(3.1)}">가장 많이 쌓이는 것 · 도구 결과</p>'
             f'<p style="animation-delay:{sp(3.3)}">MCP 를 붙이면 시작부터 +5.5만</p></div>')
     return (f'<div class="b1ax"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>/context · 한 세션 실측 예</span></div>'
             f'<div class="tx">{body}</div></div>{side}</div>')

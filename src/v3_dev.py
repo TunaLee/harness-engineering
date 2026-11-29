@@ -131,7 +131,7 @@ def folder_slide():
     """2장 · 프로젝트 폴더 구조 — 실습 앱 기준 .claude/ (posco-dx 장을 이 과정 폴더로)."""
     return light("프로젝트 폴더 구조 · .claude/", code("프로젝트 폴더 · 예", esc(CLAUDE_TREE))
                  + '<div class="v3dF"><span><b>CLAUDE.md</b>부탁 · 항상</span><span><b>Skill</b>절차 · 필요할 때</span>'
-                   '<span><b>Agent</b>분업 · 따로 컨텍스트</span><span><b>Hook · 권한</b>강제 · 매번</span></div>'
+                   '<span><b>Agent</b>분업 · 별도 컨텍스트</span><span><b>Hook · 권한</b>강제 · 매번</span></div>'
                  + note("팀 공유", "폴더째 git 에 올리면 팀원도 같은 하네스"), T)
 
 
@@ -273,7 +273,7 @@ def slides():
             ["회의 준비 · 「11/17 회의 하나씩 준비해 줘」", "일정 하나마다", "준비할 회의 범위 · 1:1 · 교육 제외"],
             ["개인정보 점검 · 「out/ 결과 점검해 줘」", "결과 파일 하나마다", "전화번호 · 고객 이름 · 숨은 지시 따름"]])
               + note("정할 세 가지", "맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀")
-              + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 따로 컨텍스트에서 결과만 돌려줌"), T),
+              + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 별도 컨텍스트에서 결과만 돌려줌"), T),
         # 3-5 빈 기능 · E2E
         lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
             ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
@@ -285,7 +285,7 @@ def slides():
               + note("E2E", "브라우저를 직접 띄워 완료 기준대로 눌러 봄 · 테스트용 DB 로 따로"), T),
         light("고칠 때마다 E2E · Hook", '<div class="v3dB">' + code(".claude/settings.json · PostToolUse", esc(
             '"PostToolUse": [{\n  "matcher": "Edit|Write",\n  "hooks": [{"type": "command",\n    "command": "python3 .claude/hooks/run_e2e.py"}]\n}]'))
-              + e2e_hook + "</div>" + note("e2e-test Skill", "테스트 절차 · 보고 형식 · 기대 결과는 바꾸지 않기 → Hook 이 매번 부름"), T),
+              + e2e_hook + "</div>" + note("e2e-test Skill", "테스트 절차 · 보고 형식 · 기대 결과는 바꾸지 않기 → Hook 이 매번 실행"), T),
         light("완성된 .claude 폴더", code("labs/team_board", esc(DONE_TREE)), T),
     ]
 

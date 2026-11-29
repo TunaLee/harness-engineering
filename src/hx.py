@@ -189,7 +189,7 @@ CTX_STEPS = [
     ("out", "최종 보고", "", 1.7),
 ]
 CTX_COL = {"fix": "#1F3A5F", "mcp": "#C9D1DB", "talk": "#9AA5B1", "tool": "#F28C28", "out": "#4B5D73", "sub": "#F6B26B"}
-CTX_LABEL = {"fix": "시작 전부터", "mcp": "연결하면", "talk": "대화", "tool": "도구 결과", "out": "Claude 출력", "sub": "Sub Agent"}
+CTX_LABEL = {"fix": "요청 전부터", "mcp": "연결하면", "talk": "대화", "tool": "도구 결과", "out": "Claude 출력", "sub": "Sub Agent"}
 
 
 def ctx_stack():
@@ -829,9 +829,9 @@ def ch3():
              + note("한국어로", "A4 한 장 1,800자로 잡으면 약 720쪽 · 책 2~3권"),
              D_MODELS, OWN_TOK),
         stat("주요 3사 컨텍스트 창 크기", "Ch5",
-             big([("100만", "토큰", "Claude 현재 모델 전부 (출력 12.8만)"), ("105만", "토큰", "GPT-6 Astra · GPT-5.5"),
+             big([("100만", "토큰", "현재 Claude 모델 전부 (출력 12.8만)"), ("105만", "토큰", "GPT-6 Astra · GPT-5.5"),
                   ("100만", "토큰", "Gemini 4 Argon (입력+출력)"), ("96.7만", "토큰", "Claude Code 자동 압축 시작", True)], 4)
-             + note("크기보다 내용", "창이 커져도 1M 구간에서 정확도는 떨어진다 → 무엇을 올릴지가 여전히 핵심"),
+             + note("크기보다 내용", "창이 커져도 1M 근처에서는 정확도가 떨어짐 → 무엇을 넣을지가 중요"),
              D_MODELS, OAI_GPT6DOC, GEM4, D_MODELCFG),
         light("컨텍스트에 올라가는 항목", viz2.tiles([('도구 목록', '항상 · MCP 개수'), ('CLAUDE.md', '항상 · 길이'), ('Skill 설명', '항상 · 본문은 호출 때'), ('대화 이력', '쌓임'), ('도구 결과', '쌓임 · 가장 큼')], 5)
               + note("확인", "<code>/context</code> 로 지금 책상 상태 보기"), "Ch5"),
@@ -872,7 +872,7 @@ def ch3():
                     ("100K", "토큰", "넘으면 서버에서 압축 (Anthropic OSWorld 하네스)")])
              + note("하네스로", "압축만 믿지 말고 노트 · 진행 기록 파일 · Sub Agent로 책상을 나눈다"),
              OAI_GPT6, OAI_GPT55, OAI_GPT6DOC, SC_OPUS55),
-        stat("압축 때 하네스는 어떻게 되나", "Ch5", viz2.fit(
+        stat("압축 뒤에 남는 하네스", "Ch5", viz2.fit(
             [("CLAUDE.md · 자동 메모리", "디스크에서 다시 읽음"), ("호출된 Skill", "앞 5,000토큰씩 다시 붙음"), ("Hook · 권한", "모델 밖 코드 · 그대로"), ("최근 파일 5개", "다시 읽음")],
             [("대화로만 준 지시", "요약되며 빠질 수 있음")], "압축 뒤에도 남는 것", "빠질 수 있는 것")
              + note("결과", "계속 지킬 규칙은 CLAUDE.md · 꼭 막을 것은 Hook"),
@@ -930,7 +930,7 @@ def ch4():
             ("하네스 입은 모델", "규칙 · 역할 · 절차 · 강제로 품질 고정", []),
             ("플러그인", "Skill · 명령 · Agent · Hook 묶음을 한 줄 설치", []),
         ]), "Ch3"),
-        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제'), ('gstack', 'CEO · EM · QA · 보안 역할'), ('Everything Claude Code', 'Agent · Skill · Hook 한 벌'), ('wshobson/agents', '여러 도구 공용 마켓'), ('claude-flow', '코드로 짜는 다수 Agent'), ('공식 플러그인 마켓', 'Anthropic 공식')], 3)
+        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제'), ('gstack', 'CEO · EM · QA · 보안 역할'), ('Everything Claude Code', 'Agent · Skill · Hook 묶음'), ('wshobson/agents', '여러 도구 공용 마켓'), ('claude-flow', '코드로 짜는 다수 Agent'), ('공식 플러그인 마켓', 'Anthropic 공식')], 3)
               + note("고르는 기준", "내 업무 흐름과 맞는가 · 강제 vs 선택 · 토큰 비용"), "Ch3"),
         light("Superpowers 설치와 Skill", code("Claude Code", sp), "Ch3"),
         light("TDD (테스트 주도 개발)", two(
@@ -942,7 +942,7 @@ def ch4():
             "Superpowers", [("적은 명령 · 강제 흐름", "계획 · TDD · 리뷰 누락 없음"), ("약점", "작은 일에도 단계가 많음")],
             "gstack", [("많은 명령 · 골라 쓰기", "역할별 검토 · QA · 보안"), ("약점", "흐름은 사람이 챙김")], hl="l")
               + note("함께", "gstack 기획 → Superpowers 실행 → gstack 리뷰 · QA"), "Ch3"),
-        light("설치 전 점검 항목", viz2.tiles([('Hook · 명령', '무엇을 실행 · 외부 전송?'), ('권한', '자동 허용이 넓지 않은가'), ('토큰', '상시 로드되는 양'), ('사내 규정', '외부 설치 허용?')], 4)
+        light("설치 전 점검 항목", viz2.tiles([('Hook · 명령', '무엇을 실행 · 외부 전송?'), ('권한', '자동 허용이 넓지 않은가'), ('토큰', '항상 불러오는 양'), ('사내 규정', '외부 설치 허용?')], 4)
               + note("원칙", "공개 하네스도 내 평가셋으로 잰 뒤에"), "Ch3"),
         stat("DESIGN.md · 디자인 하네스", "Ch3", two(
             '<div class="ctree">' + code("DESIGN.md (예 · 이 강의 장표)", '---\ncolors: { primary: "#1F3A5F", accent: "#F28C28" }\ntypography: { body: Pretendard 15, heading: Pretendard 800 }\nrounded: { card: 12 }\nspacing: { unit: 8 }\n---\n## Overview\n사내 업무 도구 · 정보는 빽빽하게 · 강조는 주황 하나\n\n## Components\n- 표: 헤더 primary · 숫자는 오른쪽 정렬\n\n## Do\'s and Don\'ts\n- Do: 상태는 색 + 글자 함께\n- Don\'t: 그라데이션 · 그림자 남발') + "</div>",
@@ -1242,7 +1242,7 @@ def ch8():
              '<div class="eq-c hl"><div class="eq-h">사람이 판정하고 고친다</div><div class="eq-v sm">틀린 것 → 하네스 한 줄</div>'
              '<div class="eq-d">판정이 쌓일수록 하네스가 자라고 사람은 새로운 실수만 봄</div></div>'
              '</div>'
-             + note("결론", "하네스는 한 번 만들고 끝나는 설정이 아니라, 사람이 스스로 평가하며 키워 가는 업무 방식")),
+             + note("결론", "하네스 = 한 번 만들고 끝이 아님 · 사람이 평가하며 계속 키우는 업무 방식")),
         light("오늘 다룬 것", viz2.tiles([("Ch1", "모델 밖의 모든 것이 하네스"), ("Ch2", "부탁 · 절차 · 강제 — 꼭 막을 것은 Hook"), ("Ch3", "개발팀의 방식을 오픈 하네스로"),
             ("Ch4", "도구를 붙이고 제한하는 것도 하네스"), ("Ch5", "책상에는 지금 필요한 것만"), ("Ch6", "나누면 비용 증가 · 필요할 때만"),
             ("Ch7", "기계적인 건 코드로 · LLM은 판단만"), ("Ch8", "점수 대신 수정 요청 · 리뷰를 하네스로"), ("Ch9", "계획 먼저 · 오래 걸리면 루프")], 3), "Ch9"),

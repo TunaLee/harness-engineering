@@ -103,7 +103,7 @@ def slides():
             ("다 됐으면 보고", "답 · 루프 끝", "")], "인턴", "에이전트")), T),
         light("에이전트 루프", bg1.agent_loop() + src(("Claude Code 문서 · How Claude Code works", "https://code.claude.com/docs/en/how-claude-code-works")), T),
         # ⑤ 하네스 — 등장 계기(사람이 안 보는 구간의 사고) → 연표 → 비유 → 정의 → 멀티에이전트 → 사례
-        light("에이전트만의 한계", bg1.agent_limit2(), T),
+        light("하네스 없는 에이전트의 한계", bg1.agent_limit2(), T),
         pick("채팅 → 에이전트 → 하네스", T),
         pick("Harness = 마구(馬具)", T),
         pick("마구와 하네스 부품", T, drop_notes=True),

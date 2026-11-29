@@ -207,7 +207,7 @@ def context_fill():
         pct += f
         marks.append((t + 3, pct))
     sx = x
-    s += f'<g {d.show(16)}><path d="M{X0} 176 H{sx:g}" stroke="{N}" stroke-width="2"/>' + _t((X0 + sx) / 2, 194, "입력 전에 이미", "tn", extra='style="font-size:14px"') + "</g>"
+    s += f'<g {d.show(16)}><path d="M{X0} 176 H{sx:g}" stroke="{N}" stroke-width="2"/>' + _t((X0 + sx) / 2, 194, "요청 전부터 차지", "tn", extra='style="font-size:14px"') + "</g>"
     for name, f, col, op, t in work:
         w = f * BW
         s += (f'<rect x="{x:g}" y="{Y}" height="{H}" fill="{col}" fill-opacity="{op}" stroke="{W}" stroke-width="2" '
@@ -233,7 +233,7 @@ def context_fill():
             continue
         s += f'<g {d.show(t, end if end else None)}>' + _t(600, 40, f"{round(p * 100)}%", "tt", extra=f'style="font-size:24px;fill:{R if p > .8 else N}"') + "</g>"
     # 범례
-    leg = [("시스템 프롬프트 · CLAUDE.md", N, 1, "입력 전 · 항상", 4), ("MCP 도구 이름 · Skill 설명", K, .5, "입력 전 · 이름 · 설명만", 12),
+    leg = [("시스템 프롬프트 · CLAUDE.md", N, 1, "처음부터 · 항상", 4), ("MCP 도구 이름 · Skill 설명", K, .5, "처음부터 · 이름 · 설명만", 12),
            ("요청 · 대화 · 답", S, .5, "쌓임", 24), ("읽은 파일 · 도구 결과", FL, 1, "쌓임 · 가장 큼", 31),
            ("Skill 본문", O, 1, "호출될 때만", 50), ("요약", OK, 1, "한도 근처 자동 요약", 84)]
     for i, (name, col, op, when, t) in enumerate(leg):
