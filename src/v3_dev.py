@@ -23,6 +23,71 @@ def _shot(img, cap, cls=""):
     return f'<figure class="v3dS {cls}"><img src="img/{img}" alt="{cap}"/><figcaption>{cap}</figcaption></figure>'
 
 
+def _annot(img, alt, boxes):
+    """공식 화면 캡처 위에 번호 상자가 차례로 켜진다 (vibe-coding 1-2 와 같은 방식). boxes: (번호, left, top, width, height) %."""
+    b = "".join(f'<div class="v3dB2" style="--d:{.4 + i * .7:.1f}s; left:{l}%; top:{t}%; width:{w}%; height:{h}%"><em>{n}</em></div>'
+                for i, (n, l, t, w, h) in enumerate(boxes))
+    return f'<figure class="v3dN"><div class="v3dNw"><img src="img/{img}" alt="{alt}"/>{b}</div></figure>'
+
+
+def _go(text, url):
+    return f'<a class="dl" href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+def _step(i, name, left, rows, src_line=""):
+    tiles = "".join(f'<span><b>{k}</b>{v}</span>' for k, v in rows)
+    return light(f"실습 2 · {i}단계 {name}", f'<div class="v3dP"><div>{left}</div><div class="v3dPr">{tiles}</div></div>'
+                 + (note("화면", src_line) if src_line else ""), T)
+
+
+VSURL = "https://code.visualstudio.com/download"
+EXTURL = "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"
+DLURL = "https://tunalee.github.io/harness-engineering/dl/team_board.zip"
+
+
+def _files_slide():
+    site = "https://tunalee.github.io/harness-engineering/dl/"
+    repo = "https://github.com/TunaLee/harness-engineering/tree/main/labs"
+    def row(f, where, what):
+        return (f'<a class="v3dLf" href="{site}{f}" target="_blank" rel="noopener" download>{f}</a>'
+                f'<span class="v3dLw">{where}</span><span>{what}</span>'
+                f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
+    return light("실습 2 · 3단계 실습 파일 받기",
+        '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
+        + row("my_skill.zip", "8장", "업무 도구별 Skill 예 6개")
+        + row("meeting_agent.zip", "8장", "회의록 정리 · 내 업무 하네스") + '</div>'
+        + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
+          '<span><b>3 · 폴더 열기</b>VS Code → 폴더 열기</span><span><b>4 · 실행</b><code>python3 server.py</code></span></div>'
+        + note("전체 폴더", f'<a class="dl" href="{repo}" target="_blank" rel="noopener">{repo}</a>'), T)
+
+
+def setup_slides():
+    """2장 실습 환경 — VS Code · 확장 · 실습 파일 · 폴더 열기 · Claude Code · 앱 실행."""
+    run = bg1._term([(.3, "tool", "팀 업무 협업 툴 · http://127.0.0.1:8800", "")], sp, head="VS Code 터미널", req="python3 server.py")
+    return [
+        lab("2", "실습 환경 준비", T, "VS Code 에서 실습 폴더를 열고 Claude Code 와 협업 툴을 켠다",
+            [_go("VS Code", VSURL) + " 설치 · " + _go("Claude Code 확장", EXTURL), _go("team_board.zip", DLURL) + " 받기 · 압축 풀기",
+             "VS Code 로 폴더 열기 · 신뢰", "Claude Code 열기 · 로그인", "터미널에서 <code>python3 server.py</code>"],
+            ["브라우저에 협업 툴 화면", "Claude Code 패널이 열림"], files=_go("team_board.zip", DLURL)),
+        _step(1, "VS Code 설치", _annot("lab12_vscode_dl.webp", "VS Code 다운로드 화면", [("①", 25, 36, 30, 23), ("②", 57, 36, 30, 23)]),
+              [("주소", _go("code.visualstudio.com/download", VSURL)), ("① Windows", "User Installer"), ("② macOS", ".dmg · 응용 프로그램으로 옮기기")],
+              "code.visualstudio.com/download"),
+        _step(2, "Claude Code 확장", _annot("lab12_market.webp", "Marketplace · Claude Code for VS Code", [("①", 20, 46, 14, 13)]),
+              [("확장 보기", "macOS ⇧⌘X · Windows Ctrl+Shift+X"), ("검색", _go("Claude Code · Anthropic", EXTURL)), ("① 설치", "Install")],
+              "VS Marketplace · Claude Code"),
+        _files_slide(),
+        _step(4, "폴더 열기 · 신뢰", _annot("lab12_trust.webp", "폴더 신뢰 확인 창", [("①", 17, 80, 40, 8)]),
+              [("열기", "File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O"), ("① 신뢰", "Yes, I trust the authors"),
+               ("확인", "왼쪽 탐색기에 app · server.py · .mcp.json")], "VS Code 문서 (Microsoft) · CC BY 3.0"),
+        _step(5, "Claude Code 열기 · 로그인", _annot("lab12_spark.webp", "편집기 오른쪽 위 Spark 아이콘", [("①", 87.5, 2, 5, 14)]),
+              [("① 열기", "편집기 오른쪽 위 Spark 아이콘"), ("로그인", "Claude 계정 · 브라우저 인증 · 처음 한 번"), ("요금제", "Pro 이상 · Free 는 로그인에서 막힘")],
+              "Claude Code 문서 · VS Code"),
+        _step(6, "협업 툴 켜기", run,
+              [("터미널", "VS Code 메뉴 Terminal → New Terminal"), ("Python", "3.10 이상 · Windows 는 <code>python server.py</code>"),
+               ("브라우저", _go("http://127.0.0.1:8800", "http://127.0.0.1:8800")), ("Node.js", "18 이상 · 7장 E2E 테스트 전에")]),
+    ]
+
+
 TREE = ("team_board/\n"
         "├── app/                  화면 · 할 일 보드 · 회의록 · 캘린더 · 팀 채널\n"
         "├── server.py             서버 · API          ← F5 비어 있음\n"
@@ -120,28 +185,14 @@ def slides():
                           (1.5, "dot", "● 삭제 뒤 목록을 다시 불러오지 않음 · load() 추가", "판단"),
                           (1.9, "tool", "● Edit app/app.js", ""), (2.3, "done", "  PostToolUse · 8 passed → 통과", "")], sp,
                          head="Claude Code · 예", req="F5 삭제 버튼 고쳐 줘")
-    site = "https://tunalee.github.io/harness-engineering/dl/"
-    repo = "https://github.com/TunaLee/harness-engineering/tree/main/labs"
-    def row(f, where, what):
-        return (f'<a class="v3dLf" href="{site}{f}" target="_blank" rel="noopener" download>{f}</a>'
-                f'<span class="v3dLw">{where}</span><span>{what}</span>'
-                f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
-    files_slide = light("실습 파일",
-        '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
-        + row("my_skill.zip", "8장", "업무 도구별 Skill 예 6개")
-        + row("meeting_agent.zip", "8장", "회의록 정리 · 내 업무 하네스") + '</div>'
-        + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
-          '<span><b>3 · 폴더 열기</b>VS Code → 폴더 열기</span><span><b>4 · 실행</b><code>python3 server.py</code></span></div>'
-        + note("전체 폴더", f'<a class="dl" href="{repo}" target="_blank" rel="noopener">{repo}</a>'), T)
     return [
-        files_slide,
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
                 '<b>데이터 한 곳</b><span>data/board.db · 화면과 MCP 가 같이 씀</span>'
                 '<b>순서</b><span>MCP → Skill → Hook → Sub Agent → 빈 기능 · 테스트</span></div></div>'
-              + note("내려받기", '<a class="dl" href="dl/team_board.zip" download>team_board.zip</a> · 압축 풀고 VS Code 로 폴더 열기 · mock 데이터 회의록 3 · 일정 6 · 메시지 9 · 할 일 6'), T),
+              + note("mock 데이터", "회의록 3 · 일정 6 · 채널 메시지 9 · 할 일 6 · 회의록 실습과 같은 팀"), T),
         light("실습 앱 폴더", code("labs/team_board", esc(TREE))
-              + note("실행", "<code>python3 server.py</code> → 브라우저 · Claude Code 를 이 폴더에서 켜면 MCP 서버 연결을 묻는다"), T),
+              + note(".claude/", "아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다"), T),
         # 3-1 MCP
         lab("3-1", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
             ["Claude Code 켜기 · team-board 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
@@ -165,28 +216,28 @@ def slides():
         # 3-2 Skill
         lab("4", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
             ["Skill 없이 11/3 회의 할 일 등록 시켜 보기", "매번 붙인 설명 · 판단 기준 정리", "「방금 방식을 Skill 로」 요청", "새 대화에서 한 줄로 다시"],
-            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 3-1 의 team_board 폴더 그대로"),
+            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 2 의 team_board 폴더 그대로"),
         light("반복 업무 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
               + note("Skill 이 기억하는 것", "할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인"), T),
         light("meeting-to-tasks Skill", code(".claude/skills/meeting-to-tasks/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-to-tasks/SKILL.md", 0, 10))), T),
         # 3-3 Hook
         lab("5", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
             ["막을 도구 정하기 · update_meeting · delete_task", "막혔을 때 Claude 에게 돌려줄 이유", "Hook 요청 · settings.json 에 등록", "새 대화에서 일부러 시켜 보기"],
-            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 3-1 의 team_board 폴더 그대로"),
+            ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 2 의 team_board 폴더 그대로"),
         light("DB 쓰기 막기 · Hook", f'<div class="v3dB">{hook_db}'
               + code(".claude/hooks/guard.py · 일부", esc(_read("dot_claude/hooks/guard.py", 22, 31))) + "</div>"
               + note("CLAUDE.md 와 차이", "「고치지 마」는 부탁 · Hook 은 도구가 실행되기 전에 코드로 막음"), T),
         # 3-4 Sub Agent
         lab("6", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
             ["회의록 하나 읽는 Agent 정의 · 읽기 도구만", "「회의록 3개 동시에」 요청", "메인 컨텍스트에 남은 것 보기", "합친 목록 확인 뒤 등록"],
-            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 3-1 의 team_board 폴더 그대로"),
+            ["agents/meeting-reader.md", "Task 셋이 동시에 실행"], files="실습 2 의 team_board 폴더 그대로"),
         light("동시에 여러 일 · Sub Agent", '<div class="v3dT">' + sub
               + '<div class="v3dK"><b>meeting-reader</b><span>회의록 한 개만 · 읽기 도구만</span><b>메인 에이전트</b><span>나눠 맡기고 · 표 셋만 받아 합침</span>'
                 '<b>등록</b><span>확인 뒤 add_task · 4장 Skill 과 같은 규칙</span></div></div>', T),
         # 3-5 빈 기능 · E2E
         lab("7", "빈 기능 개발 · E2E 테스트", T, "F4 · F5 를 만들고, 테스트 · 테스트 Skill · 자동 실행 Hook 으로 확인한다",
             ["F4 · F5 개발 요청", "완료 기준을 E2E 테스트로", "테스트 절차를 Skill 로", "고칠 때마다 E2E · Hook"],
-            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 3-1 의 team_board 폴더 그대로"),
+            ["E2E 8개 통과", "고치면 테스트가 자동으로 돎"], files="실습 2 의 team_board 폴더 그대로"),
         light("빈 기능 · F4 · F5", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "F4 · F5 만든 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>"
               + note("요청에 들어갈 것", "개발계획.md F4 · F5 · 완료 기준 · 서버 PATCH · DELETE 도 함께"), T),
@@ -216,5 +267,16 @@ CSS = """
   .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
   .v3dL span{font-size:17px; color:#3A4657;}
   .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
+  .v3dP{display:grid; grid-template-columns:1.6fr 1fr; gap:26px; align-items:center;}
+  .v3dP > div:first-child{display:flex; justify-content:center;} .v3dP .b1tm{width:100%; min-height:220px;}
+  .v3dPr{display:flex; flex-direction:column; gap:10px;}
+  .v3dPr span{background:#F4F6F9; border-radius:12px; padding:12px 16px; font-size:15.5px; color:#3A4657; line-height:1.5;}
+  .v3dPr b{display:block; font-size:17px; color:#16233A;}
+  .v3dN{margin:0;} .v3dNw{position:relative; width:fit-content; max-width:100%; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(22,35,58,.18);}
+  .v3dNw img{display:block; width:auto; max-width:100%; max-height:420px;}
+  .v3dB2{position:absolute; border:3px solid #F28C28; border-radius:6px; background:rgba(242,140,40,.12); opacity:0; animation:v3dIn .5s var(--d) forwards;}
+  .v3dB2 em{position:absolute; left:-3px; top:-3px; background:#F28C28; color:#fff; font-style:normal; font-weight:800; font-size:14px; padding:2px 7px; border-radius:5px 0 6px 0;}
+  @keyframes v3dIn{from{opacity:0; transform:scale(1.04)} to{opacity:1; transform:none}}
+  @media print{.v3dB2{opacity:1; animation:none}}
   .v3dK .ng,.v3dK em{color:#C0392B; font-style:normal; font-weight:700;}
 """
