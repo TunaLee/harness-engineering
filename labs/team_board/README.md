@@ -2,7 +2,7 @@
 
 > ※ 사람 · 회의 · 일정 · 메시지는 모두 실습용 가상 자료입니다. 11월 한 마케팅팀 이야기입니다.
 
-할 일 보드 · 회의록 · 캘린더 · 팀 채널이 있는 작은 협업 툴이다. **팀장의 새 요청 두 개가 개발계획.md 에 있다 — 7장에서 Agent 팀이 기획부터 개발까지 한다.**
+할 일 보드 · 회의록 · 캘린더 · 팀 채널이 있는 작은 협업 툴이다. **개발계획.md 에 팀장 메시지가 있다 — 7장에서 니즈를 정리하고, 개발 하네스(Agent · Skill)를 직접 만들어 개발까지 맡긴다.**
 데이터는 `data/board.db` 하나에 있고, MCP 서버(`team-board`)로 Claude Code 가 같은 데이터를 읽고 쓴다.
 `.claude/` 는 처음엔 없다 — 실습마다 Claude 와 함께 하나씩 만든다.
 
@@ -26,7 +26,7 @@
 | 5-2 · 내 Hook | 전화번호 저장 거부 · 완료 처리 확인 · 근거 열 점검 · 끝 알림 중 하나 → 언제 · 무엇을 · 막을지 정해 Hook 으로 | `.claude/hooks/<내가 정한 이름>.py` |
 | 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
-| 7 · 개발 오케스트레이션 | 기획자 · 리더 · 개발자 Agent 와 순서 Skill(dev-flow) 만들기 → 개발계획.md 새 요청 반영 → 기획 → 작업 나누기 → 개발 → E2E 검토 | `.claude/agents/planner · leader · developer.md` · `skills/dev-flow/` · `tests/e2e/` |
+| 7 · 개발 오케스트레이션 | 팀장 메시지 → 니즈 정리(개발계획.md 5번) → 기획자 · 리더 · 개발자 Agent · 순서 Skill(dev-flow) 직접 만들기 → 기획 → 작업 나누기 → 개발 → E2E 검토 | `.claude/agents/planner · leader · developer.md` · `skills/dev-flow/` · `tests/e2e/` |
 | 8 · 설계서 | 협업 툴 회의록 3개를 보고 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 | `out/설계서.md` |
 
 5-2 예시 답 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`

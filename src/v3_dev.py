@@ -232,7 +232,7 @@ def slides():
                       (2.4, "bad", "● Task(leader) ⎿ 7 passed · 1 failed · F5 삭제 뒤 목록", "검토"),
                       (2.7, "tool", "● Task(developer · F5) ⎿ 삭제 뒤 다시 불러오기", "개발"),
                       (3.0, "done", "✓ Task(leader) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
-                     head="Claude Code · 메인 · 예", req="개발계획.md 새 요청 개발해 줘")
+                     head="Claude Code · 메인 · 예", req="개발계획.md 니즈대로 개발해 줘")
     return [
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
@@ -316,24 +316,31 @@ def slides():
               + note("정할 세 가지", "맡길 단위 · 쓸 도구 · 돌려받을 것 → Agent 파일 내용은 Claude 가 씀")
               + note("Skill 과 차이", "Skill 은 메인이 절차대로 · Agent 는 별도 컨텍스트에서 결과만 돌려줌"), T),
         # 7 개발 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
-        lab("7", "개발 오케스트레이션", T, "기획자 · 리더 · 개발자 Agent 와 순서 Skill 을 만들어 팀장 요청을 개발까지 맡긴다",
-            ["역할 셋 정하기 · 기획자 · 리더 · 개발자", "Agent 셋 만들기 · 맡을 일 · 도구 · 돌려줄 것", "순서를 Skill 로 · dev-flow",
-             "개발계획.md 새 요청으로 실행", "계획 승인 · 결과 화면 확인은 사람이"],
-            ["agents/ 셋 · skills/dev-flow/", "개발계획.md 기능 명세 · 완료 기준", "E2E 통과 · 화면에 새 기능"], files="실습 2 의 team_board 폴더 그대로"),
-        light("새 요청 · 개발계획.md", '<div class="v3dW">' + code("개발계획.md · 4번 · 시작 버전", esc(_read_lab("개발계획.md", "## 4.", 3)))
-              + code("개발계획.md · 5번 · 기획자 Agent 가 채운 예", esc(_read_lab("solution/개발계획.md", "## 5.", 9))) + "</div>"
-              + note("기획자 Agent", "요청 두 줄 → 기능 번호 · 경계 경우 · 완료 기준 · 정할 수 없는 건 질문으로"), T),
-        light("개발팀 Agent 셋", hx_table(["Agent", "맡는 일", "도구", "돌려줄 것"], [
-            ["<b>planner</b> · 기획자", "새 요청 → 기능 명세 · 완료 기준", "읽기 · 개발계획.md 수정", "기능 번호 · 남은 질문"],
+        lab("7", "개발 오케스트레이션", T, "웹을 어떻게 바꿀지 니즈를 정리하고, 개발 하네스를 직접 만들어 개발까지 맡긴다",
+            ["앱을 써 보고 팀장 메시지 읽기", "니즈 정리 · 개발계획.md 5번", "Agent 셋 정하기 · 기획자 · 리더 · 개발자", "순서를 Skill 로 · dev-flow",
+             "실행 · 계획 승인 · 화면 확인"],
+            ["니즈 다섯 칸", "agents/ 셋 · skills/dev-flow/", "E2E 통과 · 화면에 새 기능"], files="실습 2 의 team_board 폴더 그대로"),
+        light("니즈 정리", '<div class="v3dW">' + code("개발계획.md · 4번 · 팀장 메시지", esc(_read_lab("개발계획.md", "## 4.", 3)))
+              + hx_table(["칸", "정리한 예"], [
+                  ["누가 쓰나", "팀원 4명 · 팀장은 회의 전 보드 확인"],
+                  ["지금 불편한 점", "기한 지난 일을 날짜로 찾음 · 상태 변경은 DB 직접 수정 · 필요 없는 카드가 남음"],
+                  ["바뀐 모습", "기한 지난 카드가 맨 위에 눈에 띄게 · 카드를 눌러 옮김 · 삭제"],
+                  ["확인 방법", "어제 기한 카드가 맨 위 · 완료로 옮기면 표시 사라짐 · 삭제 후 새로고침해도 없음"],
+                  ["하지 않을 것", "기한 미정에 날짜 넣기 · 다른 탭 바꾸기 · 기존 데이터 지우기"]]) + "</div>"
+              + note("니즈는 사람이", "앱을 직접 써 보고 다섯 칸을 채움 · 빈 칸이면 기획자 Agent 가 멈추고 물음"), T),
+        light("기획 결과 · 개발계획.md", code("개발계획.md · 6번 · 기획자 Agent 가 채운 예", esc(_read_lab("solution/개발계획.md", "## 6.", 9)))
+              + note("기획자 Agent", "니즈 다섯 칸 → 기능 번호 · 경계 경우 · 완료 기준 · 하지 않을 것은 명세에서 뺌"), T),
+        light("개발팀 Agent 정하기", hx_table(["Agent", "맡는 일", "도구", "돌려줄 것"], [
+            ["<b>planner</b> · 기획자", "니즈 → 기능 명세 · 완료 기준", "읽기 · 개발계획.md 수정", "기능 번호 · 남은 질문"],
             ["<b>leader</b> · 리더", "작업 나누기 · E2E 로 검토", "읽기 · 테스트 실행", "작업 표 · 통과 · 실패"],
             ["<b>developer</b> · 개발자", "작업 하나 구현", "읽기 · Edit · Write · 실행", "고친 파일 · 확인 방법"]])
               + code(".claude/agents/leader.md · 앞부분", esc("\n".join(_read("dot_claude/agents/leader.md", 1, 5).splitlines())))
-              + note("도구로 역할 고정", "기획자 · 리더는 코드 수정 도구 없음 · 개발자만 Edit · Write"), T),
+              + note("직접 만들기", "표는 사람이 정함 · Agent 파일은 Claude 가 씀 · 기획자 · 리더는 코드 수정 도구 없음"), T),
         light("dev-flow Skill", '<div class="v3dW wide">' + code(".claude/skills/dev-flow/SKILL.md", esc("\n".join([l for l in _read("dot_claude/skills/dev-flow/SKILL.md").splitlines() if l.strip() and l != "---"][:9])))
               + '<div class="v3dK"><b>Skill</b><span>순서 · 사람이 볼 곳 · 다시 맡기는 횟수</span><b>Agent</b><span>역할마다 별도 컨텍스트 · 결과만 돌려줌</span>'
                 '<b>메인</b><span>Skill 순서대로 Agent 를 부르고 사람에게 보고</span></div></div>', T),
         light("오케스트레이션 실행", '<div class="v3dT">' + flow
-              + '<div class="v3dK"><b>사람이 하는 일</b><span>요청 한 줄 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span>'
+              + '<div class="v3dK"><b>사람이 하는 일</b><span>니즈 정리 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span>'
                 '<b>남는 것</b><span>개발계획.md · tests/e2e/ · app · server 변경</span></div></div>', T),
         light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),

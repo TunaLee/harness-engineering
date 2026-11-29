@@ -2322,20 +2322,28 @@ tools: Read, Grep, Glob
   <h2 class="s-title sm">개발 오케스트레이션</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>기획자 · 리더 · 개발자 Agent 와 순서 Skill 을 만들어 팀장 요청을 개발까지 맡긴다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>역할 셋 정하기 · 기획자 · 리더 · 개발자</li><li>Agent 셋 만들기 · 맡을 일 · 도구 · 돌려줄 것</li><li>순서를 Skill 로 · dev-flow</li><li>개발계획.md 새 요청으로 실행</li><li>계획 승인 · 결과 화면 확인은 사람이</li></ol></div>
-    <div class="lc done"><div class="lh">완료 기준</div><ul><li>agents/ 셋 · skills/dev-flow/</li><li>개발계획.md 기능 명세 · 완료 기준</li><li>E2E 통과 · 화면에 새 기능</li></ul></div>
+    <div class="lc goal"><div class="lh">목표</div><p>웹을 어떻게 바꿀지 니즈를 정리하고, 개발 하네스를 직접 만들어 개발까지 맡긴다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>앱을 써 보고 팀장 메시지 읽기</li><li>니즈 정리 · 개발계획.md 5번</li><li>Agent 셋 정하기 · 기획자 · 리더 · 개발자</li><li>순서를 Skill 로 · dev-flow</li><li>실행 · 계획 승인 · 화면 확인</li></ol></div>
+    <div class="lc done"><div class="lh">완료 기준</div><ul><li>니즈 다섯 칸</li><li>agents/ 셋 · skills/dev-flow/</li><li>E2E 통과 · 화면에 새 기능</li></ul></div>
   </div></div>
 </section>
 
-<section class="slide lt" data-title="새 요청 · 개발계획.md">
+<section class="slide lt" data-title="니즈 정리">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">7장</span></div>
-  <h2 class="s-title sm">새 요청 · 개발계획.md</h2>
+  <h2 class="s-title sm">니즈 정리</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dW"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">개발계획.md · 4번 · 시작 버전</span></div><pre><code>## 4. 새 요청 (팀장 김하늘 · 11/14)
-- 기한 지난 할 일이 보드에서 바로 눈에 띄었으면 좋겠다
-- 카드를 눌러서 진행 중 · 완료로 옮기고, 필요 없는 건 지울 수 있어야 한다</code></pre></div><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">개발계획.md · 5번 · 기획자 Agent 가 채운 예</span></div><pre><code>## 5. 기능 명세 · 완료 기준 (기획자 Agent 가 채운 예)
+  <div class="body"><div class="mid"><div class="v3dW"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">개발계획.md · 4번 · 팀장 메시지</span></div><pre><code>## 4. 팀장 메시지 (김하늘 · 11/14 · 팀 채널)
+&gt; 보드에서 마감 넘긴 게 안 보여서 매번 날짜를 하나씩 봐요. 끝난 카드 옮기려면 준호님한테 DB 고쳐 달라고 해야 하고요.
+&gt; 필요 없는 카드도 그냥 쌓여 있어요. 다음 주 회의 전까지 보드에서 바로 되면 좋겠어요.</code></pre></div><table class="dbt"><thead><tr><th>칸</th><th>정리한 예</th></tr></thead><tbody><tr><td>누가 쓰나</td><td>팀원 4명 · 팀장은 회의 전 보드 확인</td></tr><tr><td>지금 불편한 점</td><td>기한 지난 일을 날짜로 찾음 · 상태 변경은 DB 직접 수정 · 필요 없는 카드가 남음</td></tr><tr><td>바뀐 모습</td><td>기한 지난 카드가 맨 위에 눈에 띄게 · 카드를 눌러 옮김 · 삭제</td></tr><tr><td>확인 방법</td><td>어제 기한 카드가 맨 위 · 완료로 옮기면 표시 사라짐 · 삭제 후 새로고침해도 없음</td></tr><tr><td>하지 않을 것</td><td>기한 미정에 날짜 넣기 · 다른 탭 바꾸기 · 기존 데이터 지우기</td></tr></tbody></table></div><div class="dbnote"><span>니즈는 사람이</span> 앱을 직접 써 보고 다섯 칸을 채움 · 빈 칸이면 기획자 Agent 가 멈추고 물음</div></div></div>
+</section>
+
+<section class="slide lt" data-title="기획 결과 · 개발계획.md">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">7장</span></div>
+  <h2 class="s-title sm">기획 결과 · 개발계획.md</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">개발계획.md · 6번 · 기획자 Agent 가 채운 예</span></div><pre><code>## 6. 기능 명세 · 완료 기준 (기획자 Agent 가 채운 예)
 - F4 기한 지남 표시: 기한이 오늘보다 앞이고 완료가 아니면 빨간 테두리 · 기한 지남 표시 · 칸 맨 위 · 기한 미정은 제외
 - F5 상태 변경 · 삭제: 카드 클릭 → 상세 → 다음 단계 ▶ · ◀ 이전 단계 · 삭제 · 서버 `PATCH /api/tasks/&lt;id&gt;` · `DELETE /api/tasks/&lt;id&gt;`
 
@@ -2343,18 +2351,18 @@ tools: Read, Grep, Glob
 - [ ] 첫 화면에 세 칸 보드 · 개수 (할 일 2 · 진행 중 2 · 완료 2)
 - [ ] 주간 보고서 작성 · 김하늘 · 12/4 추가 후 새로고침해도 남아 있다
 - [ ] 할 일을 비우고 저장하면 "할 일을 적어야 저장된다"
-- [ ] 기한이 어제인 할 일은 빨간 테두리 · 기한 지남 표시로 칸 맨 위에 보인다 · 기한 미정은 표시 없음</code></pre></div></div><div class="dbnote"><span>기획자 Agent</span> 요청 두 줄 → 기능 번호 · 경계 경우 · 완료 기준 · 정할 수 없는 건 질문으로</div></div></div>
+- [ ] 기한이 어제인 할 일은 빨간 테두리 · 기한 지남 표시로 칸 맨 위에 보인다 · 기한 미정은 표시 없음</code></pre></div><div class="dbnote"><span>기획자 Agent</span> 니즈 다섯 칸 → 기능 번호 · 경계 경우 · 완료 기준 · 하지 않을 것은 명세에서 뺌</div></div></div>
 </section>
 
-<section class="slide lt" data-title="개발팀 Agent 셋">
+<section class="slide lt" data-title="개발팀 Agent 정하기">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">7장</span></div>
-  <h2 class="s-title sm">개발팀 Agent 셋</h2>
+  <h2 class="s-title sm">개발팀 Agent 정하기</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>Agent</th><th>맡는 일</th><th>도구</th><th>돌려줄 것</th></tr></thead><tbody><tr><td><b>planner</b> · 기획자</td><td>새 요청 → 기능 명세 · 완료 기준</td><td>읽기 · 개발계획.md 수정</td><td>기능 번호 · 남은 질문</td></tr><tr><td><b>leader</b> · 리더</td><td>작업 나누기 · E2E 로 검토</td><td>읽기 · 테스트 실행</td><td>작업 표 · 통과 · 실패</td></tr><tr><td><b>developer</b> · 개발자</td><td>작업 하나 구현</td><td>읽기 · Edit · Write · 실행</td><td>고친 파일 · 확인 방법</td></tr></tbody></table><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">.claude/agents/leader.md · 앞부분</span></div><pre><code>name: leader
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>Agent</th><th>맡는 일</th><th>도구</th><th>돌려줄 것</th></tr></thead><tbody><tr><td><b>planner</b> · 기획자</td><td>니즈 → 기능 명세 · 완료 기준</td><td>읽기 · 개발계획.md 수정</td><td>기능 번호 · 남은 질문</td></tr><tr><td><b>leader</b> · 리더</td><td>작업 나누기 · E2E 로 검토</td><td>읽기 · 테스트 실행</td><td>작업 표 · 통과 · 실패</td></tr><tr><td><b>developer</b> · 개발자</td><td>작업 하나 구현</td><td>읽기 · Edit · Write · 실행</td><td>고친 파일 · 확인 방법</td></tr></tbody></table><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">.claude/agents/leader.md · 앞부분</span></div><pre><code>name: leader
 description: 개발계획.md 를 작업으로 나누거나, 개발 결과를 완료 기준과 E2E 테스트로 검토할 때. 코드는 고치지 않는다.
 tools: Read, Grep, Glob, Bash
-skills: e2e-test</code></pre></div><div class="dbnote"><span>도구로 역할 고정</span> 기획자 · 리더는 코드 수정 도구 없음 · 개발자만 Edit · Write</div></div></div>
+skills: e2e-test</code></pre></div><div class="dbnote"><span>직접 만들기</span> 표는 사람이 정함 · Agent 파일은 Claude 가 씀 · 기획자 · 리더는 코드 수정 도구 없음</div></div></div>
 </section>
 
 <section class="slide lt" data-title="dev-flow Skill">
@@ -2365,7 +2373,7 @@ skills: e2e-test</code></pre></div><div class="dbnote"><span>도구로 역할 �
   <div class="body"><div class="mid"><div class="v3dW wide"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">.claude/skills/dev-flow/SKILL.md</span></div><pre><code>name: dev-flow
 description: 협업 툴에 새 기능을 만들 때 기획 → 작업 나누기 → 개발 → 검토 순서로 진행한다. 기능 추가 · 요청 반영 · 개발해 줘 같은 요청에도 쓴다.
 # 개발 순서
-1. planner Agent — 새 요청 → 개발계획.md 기능 명세 · 완료 기준. 남은 질문은 사람에게 먼저 묻는다.
+1. planner Agent — 니즈 정리 → 개발계획.md 기능 명세 · 완료 기준. 니즈가 비었거나 질문이 남으면 사람에게 먼저 묻는다.
 2. 사람 확인 — 채운 계획을 보여 주고 승인을 받는다.
 3. leader Agent — 작업 나누기 표.
 4. developer Agent — 작업마다 하나씩. 같은 파일을 고치는 작업은 차례로, 아니면 동시에.
@@ -2378,7 +2386,7 @@ description: 협업 툴에 새 기능을 만들 때 기획 → 작업 나누기 
   <div class="eyebrow"><span class="tag">7장</span></div>
   <h2 class="s-title sm">오케스트레이션 실행</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 메인 · 예</span></div><div class="tx"><div class="rq">&gt; 개발계획.md 새 요청 개발해 줘</div><div class="l dot" style="animation-delay:0.18s">● Skill(dev-flow)<u>Skill</u></div><div class="l tool" style="animation-delay:0.36s">● Task(planner) ⎿ 개발계획.md F4 · F5 · 완료 기준 7줄<u>기획</u></div><div class="l dot" style="animation-delay:0.54s">● 계획 확인 부탁 → 승인<u>사람</u></div><div class="l tool" style="animation-delay:0.72s">● Task(leader) ⎿ 작업 3개 · E2E 작성 · F4 · F5<u>리더</u></div><div class="l tool" style="animation-delay:0.90s">● Task(developer · E2E) ⎿ tests/e2e/board.spec.js<u>개발</u></div><div class="l tool" style="animation-delay:1.08s">● Task(developer · F4) ⎿ app.js 기한 지남<u>개발</u></div><div class="l tool" style="animation-delay:1.26s">● Task(developer · F5) ⎿ server.py PATCH · DELETE · 버튼<u>개발</u></div><div class="l bad" style="animation-delay:1.44s">● Task(leader) ⎿ 7 passed · 1 failed · F5 삭제 뒤 목록<u>검토</u></div><div class="l tool" style="animation-delay:1.62s">● Task(developer · F5) ⎿ 삭제 뒤 다시 불러오기<u>개발</u></div><div class="l done" style="animation-delay:1.80s">✓ Task(leader) ⎿ 8 passed · http://127.0.0.1:8800<u>검토</u></div></div></div><div class="v3dK"><b>사람이 하는 일</b><span>요청 한 줄 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span><b>남는 것</b><span>개발계획.md · tests/e2e/ · app · server 변경</span></div></div></div></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 메인 · 예</span></div><div class="tx"><div class="rq">&gt; 개발계획.md 니즈대로 개발해 줘</div><div class="l dot" style="animation-delay:0.18s">● Skill(dev-flow)<u>Skill</u></div><div class="l tool" style="animation-delay:0.36s">● Task(planner) ⎿ 개발계획.md F4 · F5 · 완료 기준 7줄<u>기획</u></div><div class="l dot" style="animation-delay:0.54s">● 계획 확인 부탁 → 승인<u>사람</u></div><div class="l tool" style="animation-delay:0.72s">● Task(leader) ⎿ 작업 3개 · E2E 작성 · F4 · F5<u>리더</u></div><div class="l tool" style="animation-delay:0.90s">● Task(developer · E2E) ⎿ tests/e2e/board.spec.js<u>개발</u></div><div class="l tool" style="animation-delay:1.08s">● Task(developer · F4) ⎿ app.js 기한 지남<u>개발</u></div><div class="l tool" style="animation-delay:1.26s">● Task(developer · F5) ⎿ server.py PATCH · DELETE · 버튼<u>개발</u></div><div class="l bad" style="animation-delay:1.44s">● Task(leader) ⎿ 7 passed · 1 failed · F5 삭제 뒤 목록<u>검토</u></div><div class="l tool" style="animation-delay:1.62s">● Task(developer · F5) ⎿ 삭제 뒤 다시 불러오기<u>개발</u></div><div class="l done" style="animation-delay:1.80s">✓ Task(leader) ⎿ 8 passed · http://127.0.0.1:8800<u>검토</u></div></div></div><div class="v3dK"><b>사람이 하는 일</b><span>니즈 정리 · 계획 승인 · 결과 화면 확인</span><b>다시 맡김</b><span>리더 검토에서 실패한 작업만 · 최대 2번</span><b>남는 것</b><span>개발계획.md · tests/e2e/ · app · server 변경</span></div></div></div></div>
 </section>
 
 <section class="slide lt" data-title="결과 · 기한 지남 · 상태 변경">
