@@ -238,13 +238,15 @@ def slides():
                              req="회의록 3개에서 할 일을 한꺼번에 뽑아 줘",
                              tail=[(2.3, "dot", "● 후보 9개 합침 · 이미 있는 3개 뺌"), (2.7, "done", "✓ 올릴 목록 6개 · 확인하면 add_task")])
     # ── 7 멀티에이전트 오케스트레이션
-    qa_run = bg1._term([(.3, "dot", "● Agent(qa)", "QA"),
-                        (.6, "tool", "  ⎿ Write tests/e2e/board.spec.js · 피드백 번호마다 테스트", "작성"),
-                        (.9, "tool", "  ⎿ Bash npx playwright test · 브라우저 띄워 클릭", "실행"),
-                        (1.2, "bad", "  × 피드백 3 · 삭제 뒤 새로고침하면 카드가 다시 보임", "실패"),
-                        (1.5, "dot", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
-                        (1.8, "tool", "● Agent(qa) ⎿ Bash npx playwright test", "다시"),
-                        (2.1, "done", "  8 passed (2.3s) · 피드백 1 · 2 · 3 확인", "")], sp,
+    qa_run = bg1._term([(.2, "tool", "● Agent(developer) ⎿ 기한 지남 · 상태 변경 · 삭제 · 구현 끝", "개발"),
+                        (.5, "sys", "  개발 끝 → Skill 순서의 다음 단계", "자동"),
+                        (.8, "dot", "● Agent(qa)", "QA"),
+                        (1.1, "tool", "  ⎿ Write tests/e2e/board.spec.js · 피드백 번호마다 테스트", "작성"),
+                        (1.4, "tool", "  ⎿ Bash npx playwright test · 브라우저 띄워 클릭", "실행"),
+                        (1.7, "bad", "  × 피드백 3 · 삭제 뒤 새로고침하면 카드가 다시 보임", "실패"),
+                        (2.0, "dot", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
+                        (2.3, "tool", "● Agent(qa) ⎿ Bash npx playwright test", "다시"),
+                        (2.6, "done", "  8 passed (2.3s) · 피드백 1 · 2 · 3 확인", "")], sp,
                        head="오케스트레이션 중 QA 단계 · 예", req="피드백.md 반영해서 개발해 줘")
     build = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
                        (.6, "tool", "  ⎿ 도메인 분석 · 피드백 3개 · app · server.py · tests/", "분석"),
@@ -389,7 +391,7 @@ def slides():
         light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
               + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
         light("E2E 테스트 · QA Agent", '<div class="v3dT">' + qa_run
-              + '<div class="v3dK"><b>QA Agent 에 넣을 것</b><span>도구 · Read · Write · Bash(npx playwright test)</span>'
+              + '<div class="v3dK"><b>언제 도나</b><span>개발이 끝나면 오케스트레이터 Skill 이 이어서 부름</span><b>QA Agent 에 넣을 것</b><span>도구 · Read · Write · Bash(npx playwright test)</span>'
                 '<span>기준 · 피드백 번호마다 테스트 하나 이상</span><span>데이터 · 테스트용 DB · 포트 8801</span>'
                 '<span>하지 말 것 · 실패를 테스트 수정으로 넘기기</span>'
                 '<b>하네스 구성 요청에</b><span>QA 는 Playwright 로 브라우저를 띄워 확인</span></div></div>', T),
