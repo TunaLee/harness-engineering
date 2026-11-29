@@ -131,10 +131,10 @@ def setup_slides():
 
 
 # 7장 첫 장 — IT 기업 조직 구성 (vibe-coding 1-3 조직도) → 역할마다 Agent
-ORG7 = [("기획", "PM · 기획자", "무엇을 · 왜 만들지", "기능 명세", "기획 Agent"),
-        ("개발 리드", "개발 팀장", "작업 나누기 · 순서", "작업 목록", "오케스트레이터 Skill"),
-        ("개발", "프론트엔드 · 백엔드", "코드 작성", "코드", "개발 Agent"),
-        ("QA", "테스터", "완료 기준 확인", "테스트 결과", "QA Agent · E2E")]
+ORG7 = [("기획", "PM · 기획자", "무엇을 · 왜 만들지", "기능 명세", "feedback-to-spec"),
+        ("개발 리드", "개발 팀장", "작업 나누기 · 순서", "작업 목록", "board-dev-orchestrator"),
+        ("개발", "프론트엔드 · 백엔드", "코드 작성", "코드", "frontend-dev · backend-dev"),
+        ("QA", "테스터", "완료 기준 확인", "테스트 결과", "qa-tester · Playwright")]
 
 
 def _org7():
@@ -238,33 +238,32 @@ def slides():
                              req="회의록 3개에서 할 일을 한꺼번에 뽑아 줘",
                              tail=[(2.3, "dot", "● 후보 9개 합침 · 이미 있는 3개 뺌"), (2.7, "done", "✓ 올릴 목록 6개 · 확인하면 add_task")])
     # ── 7 멀티에이전트 오케스트레이션
-    qa_run = bg1._term([(.2, "tool", "● Agent(developer) ⎿ 기한 지남 · 상태 변경 · 삭제 · 구현 끝", "개발"),
-                        (.5, "sys", "  개발 끝 → Skill 순서의 다음 단계", "자동"),
-                        (.8, "dot", "● Agent(qa)", "QA"),
-                        (1.1, "tool", "  ⎿ Write tests/e2e/board.spec.js · 피드백 번호마다 테스트", "작성"),
-                        (1.4, "tool", "  ⎿ Bash npx playwright test · 브라우저 띄워 클릭", "실행"),
-                        (1.7, "bad", "  × 피드백 3 · 삭제 뒤 새로고침하면 카드가 다시 보임", "실패"),
-                        (2.0, "dot", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
-                        (2.3, "tool", "● Agent(qa) ⎿ Bash npx playwright test", "다시"),
-                        (2.6, "done", "  8 passed (2.3s) · 피드백 1 · 2 · 3 확인", "")], sp,
-                       head="오케스트레이션 중 QA 단계 · 예", req="피드백.md 반영해서 개발해 줘")
+    qa_run = bg1._term([(.2, "dot", "● Agent(qa-tester) ⎿ Skill(playwright-qa)", "QA"),
+                        (.5, "tool", "  ⎿ Write tests/e2e/board.spec.js · 테스트 20개", "작성"),
+                        (.8, "bad", "  × Bash npx playwright test · 승인 필요", "권한"),
+                        (1.1, "sys", "  허용 · settings.json allow 또는 승인 창", "사람"),
+                        (1.4, "tool", "  ⎿ npx playwright test --headed · 18 passed · 2 failed", "실행"),
+                        (1.7, "tool", "  ⎿ 실패 원인 · 테스트끼리 DB 공유 → 테스트 수정", "판단"),
+                        (2.0, "done", "✓ 20 passed (9.6s) · 스크린샷 test-results/ 6장", "")], sp,
+                       head="qa-tester · 실제 실행", req="피드백.md 반영해서 개발해 줘")
     build = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
-                       (.6, "tool", "  ⎿ 도메인 분석 · 피드백 3개 · app · server.py · tests/", "분석"),
-                       (.9, "tool", "  ⎿ 팀 구조 · 기획 → 개발 → QA 검토", "설계"),
-                       (1.2, "tool", "  ⎿ Write .claude/agents/ · planner · developer · qa", "Agent"),
-                       (1.5, "tool", "  ⎿ Write .claude/skills/board-dev/SKILL.md · 오케스트레이터", "Skill"),
-                       (1.8, "tool", "  ⎿ Write CLAUDE.md · 언제 쓰는지 한 줄", ""),
-                       (2.1, "done", "✓ 하네스 완성 · CLAUDE.md 에 실행 방법 한 줄", "")], sp,
-                      head="Claude Code · 예", req="피드백.md 반영할 개발팀 하네스 구성해줘")
-    flow = bg1._term([(.3, "dot", "● Skill(board-dev)", "Skill"),
-                      (.6, "tool", "● Agent(planner) ⎿ 피드백 3개 → 기능 명세 · 완료 기준", "기획"),
-                      (.9, "dot", "● 계획 확인 부탁 → 승인", "사람"),
-                      (1.2, "tool", "● Agent(developer) ⎿ 기한 지남 표시 · app.js", "개발"),
-                      (1.5, "tool", "● Agent(developer) ⎿ 상태 변경 · 삭제 · server.py · 버튼", "개발"),
-                      (1.8, "bad", "● Agent(qa) ⎿ E2E 7 passed · 1 failed · 삭제 뒤 목록", "검토"),
-                      (2.1, "tool", "● Agent(developer) ⎿ 삭제 뒤 다시 불러오기", "개발"),
-                      (2.4, "done", "✓ Agent(qa) ⎿ 8 passed · http://127.0.0.1:8800", "검토")], sp,
-                     head="Claude Code · 예", req="피드백.md 반영해서 개발해 줘")
+                       (.6, "tool", "  ⎿ 피드백.md · server.py · store.py · app/ 읽기", "분석"),
+                       (.9, "tool", "  ⎿ references · qa-agent-guide · orchestrator-template", "설계"),
+                       (1.2, "tool", "  ⎿ Write agents/ backend-dev · frontend-dev · qa-tester", "Agent"),
+                       (1.5, "tool", "  ⎿ Write skills/ feedback-to-spec · board-dev · playwright-qa", "Skill"),
+                       (1.8, "tool", "  ⎿ Write skills/board-dev-orchestrator", "순서"),
+                       (2.1, "tool", "  ⎿ Write CLAUDE.md · 호출 조건 · 변경 이력", ""),
+                       (2.4, "done", "✓ 파일 8개 · 117초", "")], sp,
+                      head="Claude Code · 실제 실행", req="피드백.md 반영할 개발팀 하네스 구성해줘. QA 는 Playwright 로 브라우저를 띄워 확인하게 해 줘")
+    flow = bg1._term([(.3, "dot", "● Skill(board-dev-orchestrator)", "Skill"),
+                      (.6, "tool", "● Skill(feedback-to-spec) ⎿ 개발계획.md 5번 · 명세 3건", "기획"),
+                      (.9, "dot", "● 명세 확인 부탁 → 승인", "사람"),
+                      (1.2, "tool", "● Agent(backend-dev) · Agent(frontend-dev) · Agent(qa-tester)", "동시"),
+                      (1.5, "tool", "  ⎿ backend-dev → SendMessage · API 계약 PATCH · DELETE", "메시지"),
+                      (1.8, "tool", "  ⎿ Edit server.py · app/app.js · app/index.html", "개발"),
+                      (2.1, "tool", "  ⎿ qa-tester · npx playwright test · 20개", "QA"),
+                      (2.4, "done", "✓ 20 passed · 개발자에게 보낸 결함 0건", "")], sp,
+                     head="Claude Code · 실제 실행", req="피드백.md 반영해서 개발해 줘")
     return [
         light("실습 앱 · 팀 업무 협업 툴", '<div class="v3dA">' + _shot("team_board_start.webp", "http://127.0.0.1:8800 · 시작 버전")
               + '<div class="v3dK"><b>네 탭</b><span>할 일 보드 · 회의록 · 캘린더 · 팀 채널</span>'
@@ -384,17 +383,25 @@ def slides():
               + note("GitHub", '<a class="dl" href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a> · Apache 2.0'), T),
         light("개발팀 하네스 만들기", '<div class="v3dT">' + build
               + '<div class="v3dK"><b>사람이 볼 것</b><span>Agent 마다 맡는 일 · 도구</span><span>QA 가 무엇으로 판정하나</span>'
-                '<span>사람 승인 지점이 있나</span><b>고칠 때</b><span>말로 요청 · 하네스 회고해줘</span></div></div>', T),
+                '<span>사람 승인 지점이 있나</span><b>승인 창</b><span>.claude/ 파일 쓰기마다 확인</span><b>고칠 때</b><span>말로 요청 · 하네스 회고해줘</span></div></div>', T),
+        light("만들어진 개발팀", hx_table(["이름", "모델", "맡는 일"], [
+            ["<b>backend-dev</b> · Agent", "opus", "server.py 상태 변경 · 삭제 API · 계약을 먼저 _workspace/ 에"],
+            ["<b>frontend-dev</b> · Agent", "opus", "app/ 기한 지남 표시 · 상태 버튼 · 삭제 확인 창"],
+            ["<b>qa-tester</b> · Agent", "sonnet", "Playwright 로 실제 브라우저 · 코드는 안 고침 · 결함은 개발자에게"],
+            ["<b>feedback-to-spec</b> · Skill", "메인", "피드백 → 명세 · 완료 조건 · 사람 승인"],
+            ["<b>board-dev-orchestrator</b> · Skill", "메인", "명세 → 세 Agent 동시 · 피드백마다 QA · 결함은 SendMessage"]])
+              + note("실행 모드", "지속형 에이전트 · 이름 붙은 Agent 가 SendMessage 로 결함을 주고받음 · 실행마다 이름 · 구성은 달라질 수 있음"), T),
         light("오케스트레이션 실행", '<div class="v3dT">' + flow
-              + '<div class="v3dK"><b>사람이 하는 일</b><span>피드백 준비 · 계획 승인 · 결과 화면 확인</span><b>실행</b><span>오케스트레이터 Skill 이 Agent 를 차례로 부름</span><span>안 불리면 /Skill 이름 으로 직접</span><b>다시 맡김</b><span>QA 에서 실패한 작업만</span>'
-                '<b>남는 것</b><span>tests/e2e/ · app · server 변경</span></div></div>', T),
-        light("결과 · 기한 지남 · 상태 변경", '<div class="v3dB">' + _shot("team_board_start_cols.webp", "시작 버전 · 기한이 지나도 표시 없음")
-              + _shot("team_board_done_cols.webp", "개발 뒤 · 11/16 · 11/20 빨간 테두리 · 기한 지남", "ok") + "</div>", T),
+              + '<div class="v3dK"><b>사람이 하는 일</b><span>피드백 준비 · 명세 승인 · 결과 화면 확인</span>'
+                '<b>실행</b><span>개발 요청 → CLAUDE.md 호출 조건 → 오케스트레이터 Skill</span><span>안 불리면 /board-dev-orchestrator</span>'
+                '<b>남는 것</b><span>개발계획.md 5번 · _workspace/ 계약 · QA 보고서</span></div></div>', T),
+        light("결과 · 기한 지남 · 상태 변경 · 삭제", '<div class="v3dW wide">' + _shot("h7_late_board.webp", "기한 지남 · 빨간 테두리 · 칸 맨 위", "ok")
+              + _shot("h7_detail.webp", "상세 창 · 상태 버튼 · 삭제", "ok") + "</div>"
+              + note("실제 실행", "qa-tester 가 Playwright 로 찍은 화면 · 오늘을 11/17 로 고정"), T),
         light("E2E 테스트 · QA Agent", '<div class="v3dT">' + qa_run
-              + '<div class="v3dK"><b>언제 도나</b><span>개발이 끝나면 오케스트레이터 Skill 이 이어서 부름</span><b>QA Agent 에 넣을 것</b><span>도구 · Read · Write · Bash(npx playwright test)</span>'
-                '<span>기준 · 피드백 번호마다 테스트 하나 이상</span><span>데이터 · 테스트용 DB · 포트 8801</span>'
-                '<span>하지 말 것 · 실패를 테스트 수정으로 넘기기</span>'
-                '<b>하네스 구성 요청에</b><span>QA 는 Playwright 로 브라우저를 띄워 확인</span></div></div>', T),
+              + '<div class="v3dK"><b>언제 도나</b><span>개발 중 피드백 하나가 끝날 때마다</span><span>오케스트레이터 Skill 에 적힌 순서</span>'
+                '<b>권한</b><span>QA 의 Bash 는 처음에 승인 필요</span><span>allow · Bash(npx playwright test:*)</span>'
+                '<b>판정</b><span>테스트 코드 문제와 제품 결함을 나눔</span></div></div>', T),
         light("완성된 .claude 폴더", code("labs/team_board", esc(DONE_TREE)), T),
     ]
 
