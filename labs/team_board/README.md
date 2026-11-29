@@ -25,7 +25,7 @@
 | 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
 | 7 · 멀티에이전트 오케스트레이션 | 피드백.md 읽기 → Harness(revfactory/harness) skills 를 프로젝트에 설치 → 피드백.md 반영할 개발팀 하네스 구성 요청 → 만들어진 Agent · Skill 확인 → 개발 실행 · 계획 승인 · E2E | `.claude/agents/` · `.claude/skills/` (Harness 생성) · `tests/e2e/` |
-| 8 · 설계서 | 협업 툴 회의록 3개를 보고 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 | `out/설계서.md` |
+| 8 · 설계서 → 업무 하네스 | 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 → 설계서 대로 업무 하네스 구성 요청(Harness) → 11/10 회의록 정리 실행 | `out/설계서.md` · `.claude/agents/` · `skills/` · `out/회의록_정리_*.md` |
 
 더 해 볼 Hook 예 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
 4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-to-tasks` · `channel-digest` · `due-check` Skill
@@ -41,5 +41,5 @@
 
 ## 막히면
 
-`solution/` (강사용) — `mcp_server.py` · `.mcp.json` · `tests/mcp/` (3장 예시 · 도구 11개 · 이 폴더 맨 위로), `app/` · `server.py` 완성본, `개발계획.md` 채운 예, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `CLAUDE.md` 를 이 폴더 맨 위로.
+`solution/` (강사용) — `mcp_server.py` · `.mcp.json` · `tests/mcp/` (3장 예시 · 도구 11개 · 이 폴더 맨 위로), `app/` · `server.py` 완성본, `개발계획.md` 채운 예, `tests/e2e/board.spec.js`, `dot_claude/` → `.claude/` 로 복사, `harness_생성_예/` (7 · 8장에서 Harness 가 실제로 만든 개발팀 · 회의록 하네스), `CLAUDE.md` 를 이 폴더 맨 위로.
 처음 상태로 되돌리기: 서버를 끄고 `data/board.db` 를 지운 뒤 다시 켠다.

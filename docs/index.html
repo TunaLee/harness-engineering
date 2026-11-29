@@ -1357,7 +1357,7 @@
 <section class="slide dk" data-title="목차">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <h2>목차</h2>
-  <div class="days two"><div class="daycol"><div class="ch"><span class="chip">1장</span><div class="tx"><b>하네스 엔지니어링</b><span>모델을 감싸는 환경</span></div></div><div class="ch"><span class="chip">2장</span><div class="tx"><b>.claude 폴더</b><span>실습 환경 · 구조 · 위치 · CLAUDE.md</span></div></div><div class="ch"><span class="chip">3장</span><div class="tx"><b>MCP 연결</b><span>협업 툴 DB 보기 · 테스트</span></div></div><div class="ch"><span class="chip">4장</span><div class="tx"><b>Skill</b><span>반복 업무 · 절차 고정</span></div></div><div class="ch"><span class="chip">5장</span><div class="tx"><b>통제 · Hook</b><span>DB 쓰기 막기</span></div></div><div class="ch"><span class="chip">6장</span><div class="tx"><b>Sub Agent · 검증</b><span>동시에 여러 일</span></div></div><div class="ch"><span class="chip">7장</span><div class="tx"><b>멀티에이전트 오케스트레이션</b><span>피드백 → Harness → 개발팀 Agent</span></div></div><div class="ch"><span class="chip">8장</span><div class="tx"><b>업무 분석 · 내 업무 하네스</b><span>입력 → 판단 → 처리 → 산출물</span></div></div><div class="ch"><span class="chip">9장</span><div class="tx"><b>오픈소스 하네스</b><span>남이 만든 하네스 · 플러그인</span></div></div><div class="ch"><span class="chip">10장</span><div class="tx"><b>하네스 키우기</b><span>피드백 → 하네스 한 줄</span></div></div></div></div>
+  <div class="days two"><div class="daycol"><div class="ch"><span class="chip">1장</span><div class="tx"><b>하네스 엔지니어링</b><span>모델을 감싸는 환경</span></div></div><div class="ch"><span class="chip">2장</span><div class="tx"><b>.claude 폴더</b><span>실습 환경 · 구조 · 위치 · CLAUDE.md</span></div></div><div class="ch"><span class="chip">3장</span><div class="tx"><b>MCP 연결</b><span>협업 툴 DB 보기 · 테스트</span></div></div><div class="ch"><span class="chip">4장</span><div class="tx"><b>Skill</b><span>반복 업무 · 절차 고정</span></div></div><div class="ch"><span class="chip">5장</span><div class="tx"><b>통제 · Hook</b><span>DB 쓰기 막기</span></div></div><div class="ch"><span class="chip">6장</span><div class="tx"><b>Sub Agent · 검증</b><span>동시에 여러 일</span></div></div><div class="ch"><span class="chip">7장</span><div class="tx"><b>멀티에이전트 오케스트레이션</b><span>피드백 → Harness → 개발팀 Agent</span></div></div><div class="ch"><span class="chip">8장</span><div class="tx"><b>업무 분석 · 내 업무 하네스</b><span>설계서 → Harness → 업무 하네스</span></div></div><div class="ch"><span class="chip">9장</span><div class="tx"><b>오픈소스 하네스</b><span>남이 만든 하네스 · 플러그인</span></div></div><div class="ch"><span class="chip">10장</span><div class="tx"><b>하네스 키우기</b><span>피드백 → 하네스 한 줄</span></div></div></div></div>
 </section>
 
 <section id="u-1장" class="slide dk divider" data-title="[01] 하네스 엔지니어링">
@@ -2454,15 +2454,15 @@ claude plugin install harness@harness-marketplace -s project</code></pre></div><
   <div class="body"><div class="mid"><div class="hw"><div class="ha weak"><div class="bh">한 줄 요청</div><p class="hq">「회의록 정리해 줘」</p><ul><li>어느 회의록 → 추측</li><li>어떤 형식 · 어디에 저장 → 추측</li><li>기한 없는 할 일 → 지어냄</li></ul></div><div class="hw-a">→</div><div class="ha good"><div class="bh">네 칸을 채운 요청</div><div class="bs"><b>목표</b><span>11/10 회의의 할 일만</span></div><div class="bs"><b>입력</b><span>협업 툴 · 11/10 주간회의</span></div><div class="bs"><b>산출물</b><span>담당 · 기한 표 → out/</span></div><div class="bs"><b>하지 말 것</b><span>원본 수정 · 없는 기한 채우기</span></div></div></div><div class="dbnote"><span>빈 칸</span> Claude가 추측으로 채움 · 판단 기준은 사람이 정해서 넣기</div></div></div>
 </section>
 
-<section class="slide lt labs" data-title="[실습 8] 회의록 정리 에이전트 설계서">
+<section class="slide lt labs" data-title="[실습 8] 설계서 → 업무 하네스">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">8장</span><span class="labtag">실습 8</span></div>
-  <h2 class="s-title sm">회의록 정리 에이전트 설계서</h2>
+  <h2 class="s-title sm">설계서 → 업무 하네스</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>업무 하나를 입력 · 판단 · 산출물 · 막을 것으로 쪼개 설계서로</p><div class="lf">사용 파일 · 실습 8 의 team_board 폴더 그대로</div><div class="mine"><span>내 업무 적용</span>내 반복 업무 하나로 같은 설계서</div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>설계 질문 7칸을 내가 먼저 채우기</li><li>빈 칸만 Claude에게 묻기</li><li>설계서로 정리</li><li>내 업무로 한 번 더</li></ol></div>
-    <div class="lc done"><div class="lh">완료 기준</div><ul><li><code>out/설계서.md</code></li><li>막을 것 1개 이상</li></ul></div>
+    <div class="lc goal"><div class="lh">목표</div><p>업무를 설계서로 쪼개고, 그 설계서를 Harness 에 줘 업무 하네스를 만든다</p><div class="lf">사용 파일 · 실습 8 의 team_board 폴더 그대로</div><div class="mine"><span>내 업무 적용</span>내 반복 업무 하나로 같은 흐름</div></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>설계 질문 7칸을 내가 먼저 채우기</li><li>빈 칸만 Claude에게 묻기 · 설계서로 저장</li><li>설계서 대로 업무 하네스 구성 요청</li><li>만들어진 Agent · Skill 확인</li><li>11/10 회의록 정리 실행 · 결과 확인</li></ol></div>
+    <div class="lc done"><div class="lh">완료 기준</div><ul><li><code>out/설계서.md</code></li><li>.claude/agents/ · skills/ 생성</li><li>기한 미정 · 원문 근거 · 발송 안 함</li></ul></div>
   </div></div>
 </section>
 
@@ -2483,6 +2483,38 @@ claude plugin install harness@harness-marketplace -s project</code></pre></div><
 ✓ 5. 절대 안 됨 — 원본 수정 · 메일 발송
 ✗ 6. 사람이 볼 곳 — 적절히 확인   → 누가 · 언제: 「발송 전 사람」
 ✗ 7. 잘했다 기준 — 정리가 잘 됨   → 셀 수 있게: 「빠진 할 일 0건」</code></pre></div></div></div>
+</section>
+
+<section class="slide lt" data-title="설계서로 업무 하네스 만들기">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">8장</span></div>
+  <h2 class="s-title sm">설계서로 업무 하네스 만들기</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 실제 실행</span></div><div class="tx"><div class="rq">&gt; out/설계서.md 대로 회의록 정리 업무 하네스 구성해줘</div><div class="l dot" style="animation-delay:0.18s">● Skill(harness)<u>Skill</u></div><div class="l tool" style="animation-delay:0.36s">  ⎿ out/설계서.md · MCP_도구.md · .mcp.json 읽기<u>분석</u></div><div class="l tool" style="animation-delay:0.54s">  ⎿ Write agents/ minutes-extractor · minutes-reviewer<u>Agent</u></div><div class="l tool" style="animation-delay:0.72s">  ⎿ Write skills/ minutes-extract · minutes-weekly<u>Skill</u></div><div class="l tool" style="animation-delay:0.90s">  ⎿ Write CLAUDE.md · 호출 조건 · 절대 안 됨</div><div class="l done" style="animation-delay:1.08s">✓ 파일 5개 · 44초</div></div></div><div class="v3dK"><b>입력</b><span>out/설계서.md 7칸</span><b>설계서 칸 → 부품</b><span>② 입력 → MCP 읽기 도구만</span><span>⑤ 절대 안 됨 → 쓰기 도구 뺌 · CLAUDE.md</span><span>⑦ 잘했다 기준 → 검수 Agent</span></div></div></div></div>
+</section>
+
+<section class="slide lt" data-title="만들어진 업무 하네스">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">8장</span></div>
+  <h2 class="s-title sm">만들어진 업무 하네스</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>이름</th><th>모델</th><th>맡는 일</th></tr></thead><tbody><tr><td><b>minutes-extractor</b> · Agent</td><td>sonnet</td><td>get_meeting 으로 원문 읽기 · 할 일 표 · 초안 3줄 · 쓰기 도구 없음</td></tr><tr><td><b>minutes-reviewer</b> · Agent</td><td>opus</td><td>원문을 다시 읽고 대조 · 누락 · 근거 없음 · 고객 정보 · 고치지 않음</td></tr><tr><td><b>minutes-extract</b> · Skill</td><td>공통</td><td>판단 기준 · 기한 미정 · 담당 미정 · 원문 인용 · 검수 체크리스트</td></tr><tr><td><b>minutes-weekly</b> · Skill</td><td>메인</td><td>추출 → 검수 → 1회 재추출 → out/ 저장 · 발송은 사람</td></tr></tbody></table><div class="dbnote"><span>실행 모드</span> 서브에이전트 순차 · 순서가 고정이고 Agent 끼리 대화할 필요 없음</div></div></div>
+</section>
+
+<section class="slide lt" data-title="업무 하네스 실행">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">8장</span></div>
+  <h2 class="s-title sm">업무 하네스 실행</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="v3dT"><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Claude Code · 실제 실행</span></div><div class="tx"><div class="rq">&gt; 11/10 회의록 정리해 줘</div><div class="l dot" style="animation-delay:0.18s">● Skill(minutes-weekly)<u>Skill</u></div><div class="l tool" style="animation-delay:0.36s">● Agent(minutes-extractor) ⎿ get_meeting(3) · 11/10 주간 회의<u>추출</u></div><div class="l tool" style="animation-delay:0.54s">  ⎿ Write _workspace/01_extractor_tasks.md · 할 일 4 · 초안 3줄</div><div class="l tool" style="animation-delay:0.72s">● Agent(minutes-reviewer) ⎿ 원문 다시 읽고 대조<u>검수</u></div><div class="l done" style="animation-delay:0.90s">  ⎿ 통과 · 권장 3건 (근거 보강 · 날짜 표기 · 초안)</div><div class="l tool" style="animation-delay:1.08s">● Write out/회의록_정리_2026-11-10.md<u>저장</u></div><div class="l done" style="animation-delay:1.26s">✓ 초안 확인 후 직접 발송 · 메일은 보내지 않음</div></div></div><div class="v3dK"><b>결과 · 할 일 4</b><span>보안팀 미팅 · 준호 · 기한 미정</span><span>메일 서버 수정 배포 · 담당 미정 · 11/12</span><span>인증 방식 검토 · 담당 미정 · 기한 미정</span><b>함정</b><span>기한을 지어내지 않음 · 줄마다 원문 인용</span></div></div></div></div>
+</section>
+
+<section class="slide lt" data-title="같은 Harness · 다른 팀">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">8장</span></div>
+  <h2 class="s-title sm">같은 Harness · 다른 팀</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th></th><th>개발 하네스</th><th>업무 하네스</th></tr></thead><tbody><tr><td>입력 문서</td><td>피드백.md · 불편 3개</td><td>설계서.md · 7칸</td></tr><tr><td>팀</td><td>backend · frontend · qa-tester</td><td>extractor · reviewer</td></tr><tr><td>실행 모드</td><td>지속형 · SendMessage 로 결함 주고받음</td><td>서브에이전트 순차</td></tr><tr><td>검증</td><td>Playwright E2E</td><td>원문 대조 검수</td></tr><tr><td>사람</td><td>명세 승인 · 화면 확인</td><td>초안 확인 · 발송</td></tr></tbody></table><div class="dbnote"><span>메타 하네스</span> 사람은 입력 문서만 · 팀 구성 · 순서 · 검증은 Harness 가 설계 · 고칠 땐 하네스 회고해줘</div></div></div>
 </section>
 
 <section id="u-9장" class="slide dk divider" data-title="[09] 오픈소스 하네스">

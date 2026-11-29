@@ -3,9 +3,10 @@
 업무를 입력 → 판단 → 처리 → 산출물로 쪼개고, Agent와 사람의 일을 나눈 뒤 설계서로 정리한다.
 예시는 labs/team_board/원본 회의록 3개에서 실제로 확인한 내용만 쓴다.
 """
+import bg1
 import viz2
 from deck import ba, divider, flow, lab, light
-from hx import code, esc, note
+from hx import code, esc, note, table as hx_table
 from v3kit import F, brief, how_to_ask, pick
 
 T = "2장"
@@ -82,6 +83,25 @@ CSS = """
   @keyframes v32in{to{opacity:1}}
   @media print{.v32g .bd em,.v32g .bd span{opacity:1; animation:none}}
 """
+
+sp = bg1._sp()
+
+H8_BUILD = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
+                      (.6, "tool", "  ⎿ out/설계서.md · MCP_도구.md · .mcp.json 읽기", "분석"),
+                      (.9, "tool", "  ⎿ Write agents/ minutes-extractor · minutes-reviewer", "Agent"),
+                      (1.2, "tool", "  ⎿ Write skills/ minutes-extract · minutes-weekly", "Skill"),
+                      (1.5, "tool", "  ⎿ Write CLAUDE.md · 호출 조건 · 절대 안 됨", ""),
+                      (1.8, "done", "✓ 파일 5개 · 44초", "")], sp,
+                     head="Claude Code · 실제 실행", req="out/설계서.md 대로 회의록 정리 업무 하네스 구성해줘")
+H8_RUN = bg1._term([(.3, "dot", "● Skill(minutes-weekly)", "Skill"),
+                    (.6, "tool", "● Agent(minutes-extractor) ⎿ get_meeting(3) · 11/10 주간 회의", "추출"),
+                    (.9, "tool", "  ⎿ Write _workspace/01_extractor_tasks.md · 할 일 4 · 초안 3줄", ""),
+                    (1.2, "tool", "● Agent(minutes-reviewer) ⎿ 원문 다시 읽고 대조", "검수"),
+                    (1.5, "done", "  ⎿ 통과 · 권장 3건 (근거 보강 · 날짜 표기 · 초안)", ""),
+                    (1.8, "tool", "● Write out/회의록_정리_2026-11-10.md", "저장"),
+                    (2.1, "done", "✓ 초안 확인 후 직접 발송 · 메일은 보내지 않음", "")], sp,
+                   head="Claude Code · 실제 실행", req="11/10 회의록 정리해 줘")
+
 
 def slides():
     return [divider("02", "업무 분석 · 에이전트 설계", "")] + [
@@ -183,9 +203,10 @@ def slides():
              "빠지면 Claude가 추측으로 채움",
              ("보안팀 미팅 · 11/17", "원본 끝줄 「다음 회의: 11/17」을 기한으로 씀"), ("보안팀 미팅 · 기한 미정", "근거: 「언제까지인지 정하지 않음」")),
         # ── 실습
-        lab("2", "회의록 정리 에이전트 설계서", T, "업무 하나를 입력 · 판단 · 산출물 · 막을 것으로 쪼개 설계서로",
-            ["설계 질문 7칸을 내가 먼저 채우기", "빈 칸만 Claude에게 묻기", "설계서로 정리", "내 업무로 한 번 더"],
-            ["<code>out/설계서.md</code>", "막을 것 1개 이상"], files=F, mine="내 반복 업무 하나로 같은 설계서"),
+        lab("2", "설계서 → 업무 하네스", T, "업무를 설계서로 쪼개고, 그 설계서를 Harness 에 줘 업무 하네스를 만든다",
+            ["설계 질문 7칸을 내가 먼저 채우기", "빈 칸만 Claude에게 묻기 · 설계서로 저장", "설계서 대로 업무 하네스 구성 요청",
+             "만들어진 Agent · Skill 확인", "11/10 회의록 정리 실행 · 결과 확인"],
+            ["<code>out/설계서.md</code>", ".claude/agents/ · skills/ 생성", "기한 미정 · 원문 근거 · 발송 안 함"], files=F, mine="내 반복 업무 하나로 같은 흐름"),
         brief("2", T,
               ["협업 툴 회의록 3개 훑어보기", "설계 질문 7칸을 메모에 직접 채우기", "요청 쓰기 · 빈 칸만 묻게", "답하고 설계서로 저장"],
               [("목표", "어떤 업무를 맡기려는지"), ("입력", "내가 채운 7칸 메모"), ("산출물", "설계서 파일 · 저장 위치"), ("하지 말 것", "내 답을 바꾸지 않기 · 빈 칸만 질문")],
@@ -199,4 +220,24 @@ def slides():
                                                  "✓ 5. 절대 안 됨 — 원본 수정 · 메일 발송\n"
                                                  "✗ 6. 사람이 볼 곳 — 적절히 확인   → 누가 · 언제: 「발송 전 사람」\n"
                                                  "✗ 7. 잘했다 기준 — 정리가 잘 됨   → 셀 수 있게: 「빠진 할 일 0건」")), T),
+        # ── 설계서 → 메타 하네스
+        light("설계서로 업무 하네스 만들기", '<div class="v3dT">' + H8_BUILD
+              + '<div class="v3dK"><b>입력</b><span>out/설계서.md 7칸</span><b>설계서 칸 → 부품</b><span>② 입력 → MCP 읽기 도구만</span>'
+                '<span>⑤ 절대 안 됨 → 쓰기 도구 뺌 · CLAUDE.md</span><span>⑦ 잘했다 기준 → 검수 Agent</span></div></div>', T),
+        light("만들어진 업무 하네스", hx_table(["이름", "모델", "맡는 일"], [
+            ["<b>minutes-extractor</b> · Agent", "sonnet", "get_meeting 으로 원문 읽기 · 할 일 표 · 초안 3줄 · 쓰기 도구 없음"],
+            ["<b>minutes-reviewer</b> · Agent", "opus", "원문을 다시 읽고 대조 · 누락 · 근거 없음 · 고객 정보 · 고치지 않음"],
+            ["<b>minutes-extract</b> · Skill", "공통", "판단 기준 · 기한 미정 · 담당 미정 · 원문 인용 · 검수 체크리스트"],
+            ["<b>minutes-weekly</b> · Skill", "메인", "추출 → 검수 → 1회 재추출 → out/ 저장 · 발송은 사람"]])
+              + note("실행 모드", "서브에이전트 순차 · 순서가 고정이고 Agent 끼리 대화할 필요 없음"), T),
+        light("업무 하네스 실행", '<div class="v3dT">' + H8_RUN
+              + '<div class="v3dK"><b>결과 · 할 일 4</b><span>보안팀 미팅 · 준호 · 기한 미정</span><span>메일 서버 수정 배포 · 담당 미정 · 11/12</span>'
+                '<span>인증 방식 검토 · 담당 미정 · 기한 미정</span><b>함정</b><span>기한을 지어내지 않음 · 줄마다 원문 인용</span></div></div>', T),
+        light("같은 Harness · 다른 팀", hx_table(["", "개발 하네스", "업무 하네스"], [
+            ["입력 문서", "피드백.md · 불편 3개", "설계서.md · 7칸"],
+            ["팀", "backend · frontend · qa-tester", "extractor · reviewer"],
+            ["실행 모드", "지속형 · SendMessage 로 결함 주고받음", "서브에이전트 순차"],
+            ["검증", "Playwright E2E", "원문 대조 검수"],
+            ["사람", "명세 승인 · 화면 확인", "초안 확인 · 발송"]])
+              + note("메타 하네스", "사람은 입력 문서만 · 팀 구성 · 순서 · 검증은 Harness 가 설계 · 고칠 땐 하네스 회고해줘"), T),
     ]
