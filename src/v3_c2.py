@@ -87,12 +87,12 @@ CSS = """
 sp = bg1._sp()
 
 H8_BUILD = bg1._term([(.3, "dot", "● Skill(harness)", "Skill"),
-                      (.6, "tool", "  ⎿ out/설계서.md · MCP_도구.md · .mcp.json 읽기", "분석"),
+                      (.6, "tool", "  ⎿ 설계서.md · MCP_도구.md · .mcp.json 읽기", "분석"),
                       (.9, "tool", "  ⎿ Write agents/ minutes-extractor · minutes-reviewer", "Agent"),
                       (1.2, "tool", "  ⎿ Write skills/ minutes-extract · minutes-weekly", "Skill"),
                       (1.5, "tool", "  ⎿ Write CLAUDE.md · 호출 조건 · 절대 안 됨", ""),
                       (1.8, "done", "✓ 파일 5개 · 44초", "")], sp,
-                     head="Claude Code · 실제 실행", req="out/설계서.md 대로 회의록 정리 업무 하네스 구성해줘")
+                     head="Claude Code · 실제 실행", req="설계서.md 대로 회의록 정리 업무 하네스 구성해줘")
 H8_RUN = bg1._term([(.3, "dot", "● Skill(minutes-weekly)", "Skill"),
                     (.6, "tool", "● Agent(minutes-extractor) ⎿ get_meeting(3) · 11/10 주간 회의", "추출"),
                     (.9, "tool", "  ⎿ Write _workspace/01_extractor_tasks.md · 할 일 4 · 초안 3줄", ""),
@@ -203,10 +203,9 @@ def slides():
              "빠지면 Claude가 추측으로 채움",
              ("보안팀 미팅 · 11/17", "원본 끝줄 「다음 회의: 11/17」을 기한으로 씀"), ("보안팀 미팅 · 기한 미정", "근거: 「언제까지인지 정하지 않음」")),
         # ── 실습
-        lab("2", "설계서 → 업무 하네스", T, "업무를 설계서로 쪼개고, 그 설계서를 Harness 에 줘 업무 하네스를 만든다",
-            ["설계 질문 7칸을 내가 먼저 채우기", "빈 칸만 Claude에게 묻기 · 설계서로 저장", "설계서 대로 업무 하네스 구성 요청",
-             "만들어진 Agent · Skill 확인", "11/10 회의록 정리 실행 · 결과 확인"],
-            ["<code>out/설계서.md</code>", ".claude/agents/ · skills/ 생성", "기한 미정 · 원문 근거 · 발송 안 함"], files=F, mine="내 반복 업무 하나로 같은 흐름"),
+        lab("2", "설계서 → 업무 하네스", T, "설계서 두 칸을 채우고, Harness 로 회의록 정리 업무 하네스를 만든다",
+            ["설계서.md 의 판단 기준 · 절대 안 됨 두 칸 채우기", "설계서 대로 업무 하네스 구성 요청", "11/10 회의록 정리 실행 · 결과 확인"],
+            ["설계서.md 두 칸", ".claude/agents/ · skills/ 생성", "기한 미정 · 원문 근거 · 발송 안 함"], files="team_board 폴더 · 설계서.md"),
         brief("2", T,
               ["협업 툴 회의록 3개 훑어보기", "설계 질문 7칸을 메모에 직접 채우기", "요청 쓰기 · 빈 칸만 묻게", "답하고 설계서로 저장"],
               [("목표", "어떤 업무를 맡기려는지"), ("입력", "내가 채운 7칸 메모"), ("산출물", "설계서 파일 · 저장 위치"), ("하지 말 것", "내 답을 바꾸지 않기 · 빈 칸만 질문")],
@@ -222,7 +221,7 @@ def slides():
                                                  "✗ 7. 잘했다 기준 — 정리가 잘 됨   → 셀 수 있게: 「빠진 할 일 0건」")), T),
         # ── 설계서 → 메타 하네스
         light("설계서로 업무 하네스 만들기", '<div class="v3dT">' + H8_BUILD
-              + '<div class="v3dK"><b>입력</b><span>out/설계서.md 7칸</span><b>설계서 칸 → 부품</b><span>② 입력 → MCP 읽기 도구만</span>'
+              + '<div class="v3dK"><b>만들어진 것</b><span>minutes-extractor · 추출 · 쓰기 도구 없음</span><span>minutes-reviewer · 원문 대조 검수</span><span>Skill · minutes-extract · minutes-weekly</span><b>설계서 칸 → 부품</b><span>② 입력 → MCP 읽기 도구만</span>'
                 '<span>⑤ 절대 안 됨 → 쓰기 도구 뺌 · CLAUDE.md</span><span>⑦ 잘했다 기준 → 검수 Agent</span></div></div>', T),
         light("만들어진 업무 하네스", hx_table(["이름", "모델", "맡는 일"], [
             ["<b>minutes-extractor</b> · Agent", "sonnet", "get_meeting 으로 원문 읽기 · 할 일 표 · 초안 3줄 · 쓰기 도구 없음"],
