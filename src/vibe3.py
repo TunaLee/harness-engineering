@@ -75,7 +75,7 @@ OUTLINE = [
     ["업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교",
      "[실습 4-1] 회의 브리핑 → Skill", "브리핑 프롬프트", "프롬프트 → Skill", "meeting-brief Skill",
      "[실습 4-2] 내 반복 업무 → Skill", "내 반복 업무 후보"],
-    ["Replit 운영 DB 삭제 사고", "프롬프트 주입", "3중 차단 장치", "허용 · 확인 · 차단 목록", "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서",
+    ["Replit 운영 DB 삭제 사고", "프롬프트 주입", "3중 차단 장치", "허용 · 확인 · 차단 목록", "부탁 · 절차 · 강제 · 다시 보기", "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서",
      "[실습 5-1] DB 쓰기 막기 → Hook", "DB 쓰기 막기 · Hook", "민감정보 · 외부 공유 가드레일"],
     ["Sub Agent의 흐름", "Sub Agent 정의 파일", "[실습 6-1] 동시에 여러 일 → Sub Agent", "동시에 여러 일 · Sub Agent",
      "기자와 데스크 비유", "검증 루프", "검증 기준", "[실습 6-2] 내 업무 → Sub Agent", "Sub Agent 후보 업무"],

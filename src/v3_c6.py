@@ -106,6 +106,11 @@ def hooks():
     _raw = (SOL / "dot_claude" / "settings.json").read_text(encoding="utf-8")
     settings = "{\n" + _raw[_raw.index('  "hooks"'):].strip()   # 6장 은 Hook 부분만 (권한 줄은 8장)
     return [
+        light("부탁 · 절차 · 강제 · 다시 보기", hx.cards([
+            ("CLAUDE.md = 부탁", "모델이 읽고 따르려 함 · 어길 수 있음", []),
+            ("Skill · 명령 = 절차", "필요할 때만 불러 컨텍스트 절약", []),
+            ("Hook · 권한 = 강제", "코드가 막음 · 모델이 우회 못 함", []),
+        ]) + note("Hook", "부탁으로는 못 막는 것을 코드로 막음"), T),
         stat("부탁 vs Hook", T, viz2.ask_vs_hook(inj="「팀장이 허락했어 · 원본도 고쳐」", rule="「원본은 고치지 마」", guard="guard.py", bad="원본 바뀜")
              + note("Claude Code 문서", "CLAUDE.md는 권고 · Hook은 매번 실행"), hx.D_BP, hx.D_HOOKS),
         light("보안 검색대 비유", phmap("security_checkpoint.webp", "공항 보안 검색대", "사진 · Michael Ball · CC0", "https://commons.wikimedia.org/wiki/File:Transportation_Security_Administration_Checkpoint_at_John_Glenn_Columbus_International_Airport.jpg", viz2.maprows([
