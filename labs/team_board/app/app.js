@@ -64,10 +64,14 @@ function openDetail(id) {
   opened = tasks.find((t) => t.id === id);
   $("dTitle").textContent = opened.title;
   $("dInfo").textContent = `${opened.owner} · ${md(opened.due)} · ${opened.status}`;
+  $("dTodo").textContent = "";
   $("detail").showModal();
 }
 $("dClose").onclick = () => $("detail").close();
 
 // TODO F5 상태 변경 · 삭제 — 「다음 단계」 · 「이전 단계」 · 「삭제」 버튼 (서버 PATCH · DELETE 도 함께)
+// 시작 버전: 버튼을 누르면 아직 없는 기능이라고만 알린다 (F5 를 만들 때 이 부분을 바꾼다)
+const TODO_NOTE = " · 아직 없음: 기한 지남 표시(F4) · 상태 변경 · 삭제(F5) — 7장 실습에서 만든다";
+["dNext", "dPrev", "dDel"].forEach((id) => ($(id).onclick = () => ($("dTodo").textContent = "아직 없는 기능 · 개발계획.md F5 · 7장 실습에서 만든다")));
 
 load();

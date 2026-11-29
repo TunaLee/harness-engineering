@@ -3,9 +3,20 @@ const $$ = (s) => document.querySelectorAll(s);
 const get = (p) => fetch(p).then((r) => r.json());
 const mmdd = (d) => d.slice(5).replace("-", "/");
 
+// 탭마다 무엇을 보는 화면인지 한 줄
+const HINT = {
+  board: "팀 할 일 · 할 일 → 진행 중 → 완료 · 카드 클릭 = 상세 · 「+ 할 일」 = 추가",
+  meetings: "회의 기록 원본 · 읽기 전용 · 왼쪽에서 회의를 고르면 본문",
+  events: "팀 일정 · 읽기 전용",
+  messages: "팀 메신저 대화 · 읽기 전용",
+};
+const hint = (v) => (document.getElementById("hint").textContent = HINT[v] + (v === "board" && typeof TODO_NOTE !== "undefined" ? TODO_NOTE : ""));
+hint("board");
+
 $$("#tabs button").forEach((b) => (b.onclick = () => {
   $$("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
   ["board", "meetings", "events", "messages"].forEach((v) => (document.getElementById("v-" + v).hidden = v !== b.dataset.v));
+  hint(b.dataset.v);
   document.querySelector(".tools").style.visibility = b.dataset.v === "board" ? "visible" : "hidden";
   const show = { meetings: showMeetings, events: showEvents, messages: showMessages }[b.dataset.v];
   if (show) show();
