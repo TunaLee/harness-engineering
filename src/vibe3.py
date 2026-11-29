@@ -70,7 +70,7 @@ OUTLINE = [
     None,                                                                            # 1장 = v3_c1 그대로
     ["[실습 2] 실습 환경 준비", "실습 2 · 1단계 VS Code 설치", "실습 2 · 2단계 Claude Code 확장", "실습 2 · 3단계 Claude Code 로그인", "Claude Code 설치 · Windows", "설치 문제 해결 · Windows", "실습 2 · 4단계 실습 파일 받기", "실습 2 · 5단계 폴더 열기 · 신뢰", "실습 2 · 6단계 협업 툴 켜기", "실습 앱 · 팀 업무 협업 툴", "실습 앱 폴더"] + PICKS + ["컨텍스트의 구성", "압축 뒤에 남는 하네스"],
     ["규격 없는 연결", "USB-C 비유", "MCP 호출 순서", "노션 MCP", "Gmail MCP", "구글 드라이브 MCP",
-     "필요한 도구만 열기", "[실습 3-1] MCP 도구 만들기", "도구 없는 DB 조회", "MCP 도구 정하기", "MCP 도구 DB 조회", "도구 없이 vs MCP 도구",
+     "필요한 도구만 열기", "[실습 3-1] MCP 도구 만들기", "기본 도구 DB 조회", "MCP 도구 정하기", "MCP 도구 DB 조회", "기본 도구 vs MCP 도구",
      "[실습 3-2] 공개 MCP 연결 · Microsoft Learn", "공개 MCP로 공식 문서 찾기"],
     ["업무 매뉴얼 비유", "Skill의 정의", "Skill 폴더 구조", "frontmatter 필수 항목", "Skill 호출 시점", "description 비교", "좋은 Skill의 요소",
      "[실습 4-1] 반복 업무 → Skill", "반복 업무 → Skill", "meeting-to-tasks Skill", "SKILL.md 수정 루프",

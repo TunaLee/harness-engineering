@@ -17,7 +17,7 @@
 
 | 실습 | 무엇을 | 생기는 것 |
 |---|---|---|
-| 3-1 · MCP 만들기 | 도구 없이 이준호 할 일 · 11/17 일정 물어보기 → 필요한 읽기 · 쓰기 도구를 함께 정해 `MCP_도구.md` 에 채움 → MCP 서버 만들고 연결 → 다시 켜기 · 승인 → 같은 질문 | `mcp_server.py` · `.mcp.json` · 도구 없을 때 · 있을 때 차이 |
+| 3-1 · MCP 만들기 | MCP 없이 이준호 할 일 · 11/17 일정 물어보기 → 필요한 읽기 · 쓰기 도구를 함께 정해 `MCP_도구.md` 에 채움 → MCP 서버 만들고 연결 → 다시 켜기 · 승인 → 같은 질문 | `mcp_server.py` · `.mcp.json` · MCP 전후 차이 |
 | 3-2 · 공개 MCP | "Microsoft Learn MCP 서버 연결해 줘" → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
 | 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
