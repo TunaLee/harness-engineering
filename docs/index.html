@@ -2198,26 +2198,6 @@ sys.exit(0)</code></pre></div></div><div class="dbnote"><span>CLAUDE.md 와 차�
 - 공유(메일 발송)는 사람이 한다 · 초안까지만</code></pre></div><div class="dbnote"><span>글로 쓰고 도구로 막기</span> CLAUDE.md 는 기준 · 발송 · .env 는 권한으로 한 번 더</div></div></div>
 </section>
 
-<section class="slide lt labs" data-title="[실습 5-2] 내 규칙 → Hook">
-  <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">5장</span><span class="labtag">실습 5-2</span></div>
-  <h2 class="s-title sm">내 규칙 → Hook</h2>
-  <div class="rule"></div>
-  <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>부탁으로는 불안한 규칙 하나를 골라 Claude 에게 Hook 으로 만들어 달라고 한다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div><div class="mine"><span>내 업무 적용</span>CLAUDE.md 에 써도 가끔 어기는 규칙 하나</div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>후보 넷 중 하나 고르기</li><li>Hook 없이 일부러 어기게 시켜 보기</li><li>언제 · 무엇을 · 막을지 확인할지 · 돌려줄 이유 정하기</li><li>「방금 정한 대로 Hook 으로 만들어 줘」</li><li>새 대화에서 같은 요청 · 전후 비교</li></ol></div>
-    <div class="lc done"><div class="lh">완료 기준</div><ul><li>hooks/<내가 정한 이름>.py · settings.json 에 등록</li><li>같은 요청이 막히거나 확인 창이 뜸</li><li>막힌 이유가 Claude 에게 전달됨</li></ul></div>
-  </div></div>
-</section>
-
-<section class="slide lt" data-title="Hook 후보 규칙">
-  <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">5장</span></div>
-  <h2 class="s-title sm">Hook 후보 규칙</h2>
-  <div class="rule"></div>
-  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>규칙</th><th>언제 · 이벤트</th><th>Hook 이 하는 일</th></tr></thead><tbody><tr><td>out/ 결과에 전화번호 금지</td><td>저장 직전 · PreToolUse</td><td>010- 패턴이 있으면 저장 거부 · 이유 전달</td></tr><tr><td>완료 처리는 사람이 확인</td><td>상태 바꾸기 직전 · PreToolUse</td><td>「완료」로 바꿀 때만 확인 창</td></tr><tr><td>결과 표에 근거 열 필수</td><td>저장 직후 · PostToolUse</td><td>근거 열이 없으면 Claude 에게 돌려보냄</td></tr><tr><td>작업이 끝나면 알림</td><td>응답 끝 · Stop</td><td>소리 · 알림 한 번</td></tr></tbody></table><div class="dbnote"><span>정할 네 가지</span> 언제 · 무엇을 보고 · 막기 / 확인 / 알림 · 막혔을 때 돌려줄 이유 → 스크립트는 Claude 가 씀</div><div class="dbnote"><span>확인 방법</span> Hook 없이 한 번 · 만든 뒤 새 대화에서 같은 요청</div></div></div>
-</section>
-
 <section id="u-6장" class="slide dk divider" data-title="[06] Sub Agent · 검증">
   <div class="ghost">06</div>
   <div class="kick">06</div>

@@ -22,13 +22,12 @@
 | 4-1 · Skill | 할 일 · 최근 회의록을 한 화면으로 보는 브리핑 프롬프트를 쓰고 다듬기 → 회의마다 붙여 넣던 프롬프트를 Skill 로 | `out/회의-브리핑.html` · `.claude/skills/meeting-brief/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
 | 5-1 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
-| 5-2 · 내 Hook | 전화번호 저장 거부 · 완료 처리 확인 · 근거 열 점검 · 끝 알림 중 하나 → 언제 · 무엇을 · 막을지 정해 Hook 으로 | `.claude/hooks/<내가 정한 이름>.py` |
 | 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
 | 7 · 멀티에이전트 오케스트레이션 | 팀장 메시지 → 니즈 정리(개발계획.md 5번) → 기획자 · 리더 · 개발자 Agent · 순서 Skill(dev-flow) 직접 만들기 → 기획 → 작업 나누기 → 개발 → E2E 검토 | `.claude/agents/planner · leader · developer.md` · `skills/dev-flow/` · `tests/e2e/` |
 | 8 · 설계서 | 협업 툴 회의록 3개를 보고 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 | `out/설계서.md` |
 
-5-2 예시 답 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
+더 해 볼 Hook 예 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
 4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-to-tasks` · `channel-digest` · `due-check` Skill
 6-2 예시 답 (solution 에 있음) — `notes-checker` · `owner-status` · `event-prep` · `privacy-checker` Agent
 더 해 볼 것 — `code-reviewer` Agent (7장 뒤)

@@ -14,7 +14,7 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 | 2 | .claude 폴더 — 구조 · 위치 · 로드 시점 · CLAUDE.md | |
 | 3 | MCP 연결 | 3-1 · MCP 로 협업 툴 DB 보기 · MCP 서버 테스트 · 3-2 · 공개 MCP(Microsoft Learn) |
 | 4 | Skill | 4-1 · 반복 업무(회의록 → 할 일) → Skill · 4-2 · 내 반복 업무 → Skill |
-| 5 | 통제 · Hook | 5-1 · DB 쓰기 막기 → Hook · 5-2 · 내 규칙 → Hook |
+| 5 | 통제 · Hook | 5-1 · DB 쓰기 막기 → Hook |
 | 6 | Sub Agent · 검증 | 6-1 · 회의록 셋을 동시에 → Sub Agent · 6-2 · 내 업무 → Sub Agent |
 | 7 | 멀티에이전트 오케스트레이션 | 7 · 기획자 · 리더 · 개발자 Agent + dev-flow Skill → 팀장 요청 개발 · E2E 검토 |
 | 8 | 업무 분석 · 내 업무 하네스 | 8 · 회의록 정리 에이전트 설계서 |
