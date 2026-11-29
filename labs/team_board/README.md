@@ -19,12 +19,14 @@
 |---|---|---|
 | 3-1 · MCP | Claude Code 에서 team-board 승인 → 할 일 · 일정 · 회의록 물어보기 · `python3 tests/mcp/test_mcp_server.py` | 대화로 DB 조회 · 테스트 10개 OK |
 | 3-2 · 공개 MCP | 「Microsoft Learn MCP 서버 연결해 줘」 → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
-| 4 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
+| 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
+| 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
 | 5 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
 | 6 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 7 · 빈 기능 · E2E | F4 · F5 개발 → 완료 기준을 E2E 로 → 테스트 Skill → 고칠 때마다 E2E Hook | `tests/e2e/` · `skills/e2e-test/` · `hooks/run_e2e.py` |
 
-더 해 볼 것 (solution 에 있음) — `weekly-report` · `meeting-prep` Skill, `notes-checker` · `code-reviewer` Agent
+4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-prep` · `channel-digest` · `due-check` Skill
+더 해 볼 것 — `notes-checker` · `code-reviewer` Agent
 
 ## 일부러 심은 함정
 

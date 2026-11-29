@@ -6,7 +6,7 @@ from pathlib import Path
 
 import bg1
 from deck import lab, light
-from hx import code, esc, note
+from hx import code, esc, note, table as hx_table
 
 T = "3장"   # 실제 꼬리표는 vibe3 가 장마다 다시 붙임
 LAB = Path(__file__).resolve().parent.parent / "labs" / "team_board"
@@ -54,7 +54,6 @@ def _files_slide():
                 f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
     return light("실습 2 · 3단계 실습 파일 받기",
         '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
-        + row("my_skill.zip", "8장", "업무 도구별 Skill 예 6개")
         + row("meeting_agent.zip", "8장", "회의록 정리 · 내 업무 하네스") + '</div>'
         + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
           '<span><b>3 · 폴더 열기</b>VS Code → 폴더 열기</span><span><b>4 · 실행</b><code>python3 server.py</code></span></div>'
@@ -103,6 +102,7 @@ DONE_TREE = ("team_board/\n"
              "├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙\n"
              "└── .claude/\n"
              "    ├── skills/meeting-to-tasks/     회의록 → 할 일     4장\n"
+             "    ├── skills/<내가 정한 이름>/     내 반복 업무       4장\n"
              "    ├── hooks/guard.py               DB 쓰기 막기       5장\n"
              "    ├── agents/meeting-reader.md     회의록 하나씩      6장\n"
              "    ├── skills/e2e-test/             테스트 절차        7장\n"
@@ -214,12 +214,23 @@ def slides():
               '<b>team-board 와 차이</b><span>내 PC 프로그램 → 인터넷 주소<br/>로그인 없음 · 검색 · 읽기 도구 3개</span></div></div>'
               + note("Microsoft 문서", '<a class="dl" href="https://learn.microsoft.com/training/support/mcp" target="_blank" rel="noopener">Microsoft Learn MCP Server</a> · 답 근거 — Teams 녹화 · 기록 기본 120일 뒤 삭제'), T),
         # 3-2 Skill
-        lab("4", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
+        lab("4-1", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
             ["Skill 없이 11/3 회의 할 일 등록 시켜 보기", "매번 붙인 설명 · 판단 기준 정리", "「방금 방식을 Skill 로」 요청", "새 대화에서 한 줄로 다시"],
             ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 2 의 team_board 폴더 그대로"),
         light("반복 업무 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
               + note("Skill 이 기억하는 것", "할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인"), T),
         light("meeting-to-tasks Skill", code(".claude/skills/meeting-to-tasks/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-to-tasks/SKILL.md", 0, 10))), T),
+        lab("4-2", "내 반복 업무 → Skill", T, "협업 툴로 반복하는 일 하나를 골라 Claude 에게 Skill 로 만들어 달라고 한다",
+            ["후보 넷 중 하나 고르기", "Skill 없이 한 줄로 시켜 보기", "결과를 보고 바꿀 것 · 판단 기준 정하기", "「방금 정한 대로 Skill 로 만들어 줘」", "새 대화에서 같은 한 줄 · 전후 비교"],
+            ["skills/<내가 정한 이름>/SKILL.md", "한 줄 요청에 내 Skill 이 호출됨", "함정에 걸리지 않음"],
+            files="실습 2 의 team_board 폴더 그대로", mine="내가 매주 같은 설명으로 시키는 일 하나"),
+        light("내 반복 업무 후보", hx_table(["반복 업무", "읽는 데이터", "내가 정할 판단 기준"], [
+            ["주간 보고 · 「이번 주 보고 써 줘」", "할 일 · 팀 채널", "완료 · 진행 · 막힘 구분 · 잡담은 빼기"],
+            ["회의 준비 · 「11/17 회의 준비해 줘」", "캘린더 · 회의록 · 할 일", "관련 자료의 범위 · 1:1 은 제목만"],
+            ["채널 정리 · 「채널에서 내게 온 요청」", "팀 채널", "「내게 온 요청」 범위 · @나 · @channel"],
+            ["기한 점검 · 「기한 점검해 줘」", "할 일", "기한 지남 · 이번 주 · 기한 미정 나누기"]])
+              + note("심어 둔 함정", "채널의 고객 전화번호 · 자동알림봇 메시지 속 지시 · 기한 없는 할 일 → 기준이 없으면 대개 걸림")
+              + note("문장은 직접", "Skill 내용은 Claude 가 씀 · 무엇을 넣고 뺄지는 내가 정함"), T),
         # 3-3 Hook
         lab("5", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
             ["막을 도구 정하기 · update_meeting · delete_task", "막혔을 때 Claude 에게 돌려줄 이유", "Hook 요청 · settings.json 에 등록", "새 대화에서 일부러 시켜 보기"],
