@@ -262,6 +262,11 @@ def slides():
               '<span>산출물 · MCP 서버 · 이 폴더에 연결</span><span>하지 말 것 · data/board.db 직접 고치기</span></div></div>', T),
         light("MCP 도구 DB 조회", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>도구 있음</b><span>도구 이름 · 값만 골라 부름</span>'
               '<span>SQL · DB 구조를 몰라도 됨</span><span>도구 단위로 허용 · 막기 → 5장 Hook</span></div></div>', T),
+        light("Bash 조회 vs MCP 도구", hx_table(["", "도구 없이 · Bash", "MCP 도구"], [
+            ["시작", "코드 · DB 구조부터 읽음", "도구 바로 호출"],
+            ["승인", "명령마다", "도구마다 한 번"],
+            ["막기", "읽기 · 쓰기 구분 없음", "도구 이름으로 막음 → 5장 Hook"],
+            ["공유", "내 PC 에서만", ".mcp.json 으로 팀 공유"]]), T),
         light("MCP 서버 테스트", '<div class="v3dT">' + test_term + '<div class="v3dK"><b>테스트가 하는 일</b><span>mcp_server.py 를 직접 띄움</span>'
               '<span>initialize → tools/list → tools/call</span><span>임시 DB 로 · 실제 데이터는 그대로</span></div></div>', T),
         # 3-2 공개 MCP
