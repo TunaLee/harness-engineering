@@ -252,7 +252,7 @@ def skill_trigger():
     참고: Claude Code Skills 문서 · Claude 「What are skills?」 · IBM 「What AI Agent Skills Are and How They Work」."""
     d = _D("sk", 14)
     BAND = "#FFF3E6"
-    cards = [("weekly-report", "주간 보고서를 쓸 때"), ("meeting-notes", "회의록을 할 일 · 결정으로 정리할 때"), ("mail-draft", "고객 메일 답장 초안을 쓸 때")]
+    cards = [("weekly-report", "주간 보고서를 쓸 때"), ("meeting-to-tasks", "회의록 할 일을 보드에 올릴 때"), ("mail-draft", "고객 메일 답장 초안을 쓸 때")]
     s = _t(230, 20, "Skill 폴더 · 디스크", "tn")
     s += f'<rect x="560" y="10" width="580" height="410" rx="16" fill="{BG}" stroke="{N}" stroke-width="3"/>' + _t(850, 34, "컨텍스트", "tt")
     for i, (n, desc) in enumerate(cards):
@@ -271,7 +271,7 @@ def skill_trigger():
               f'<rect x="600" y="{cy}" width="400" height="22" rx="6" fill="{BAND}"/>' + _t(612, cy + 11, f"{n} · {desc}", "tm", "start", 'style="font-size:12.5px"') + "</g>")
     s += f'<g {d.show(3)}>' + _t(580, 66, "① 시작할 때 — 이름 · 설명만", "tn", "start", 'style="font-size:14px"') + "</g>"
     # 요청 → 맞는 설명 고름
-    s += f'<g {d.show(22)}><rect x="600" y="160" width="300" height="32" rx="16" fill="{N}"/>' + _t(750, 176, "「11/10 회의록 정리해 줘」", "tw", extra='style="font-size:14px"') + "</g>"
+    s += f'<g {d.show(22)}><rect x="600" y="160" width="300" height="32" rx="16" fill="{N}"/>' + _t(750, 176, "「11/10 회의 할 일 등록해 줘」", "tw", extra='style="font-size:14px"') + "</g>"
     s += f'<rect x="596" y="100" width="408" height="30" rx="8" fill="none" stroke="{O}" stroke-width="3" {d.show(30)}/>'
     s += f'<rect x="27" y="162" width="406" height="111" rx="14" fill="none" stroke="{O}" stroke-width="3.5" {d.show(32)}/>'
     s += f'<g {d.show(32)}>' + _t(1012, 115, "← 요청과 맞음", "to", "start", 'style="font-size:13.5px"') + "</g>"
@@ -280,7 +280,7 @@ def skill_trigger():
     s += f'<g {d.show(38)}>' + _t(580, 214, "② 요청과 맞으면 — 본문", "tn", "start", 'style="font-size:14px"') + "</g>"
     s += (f'<rect x="600" y="226" width="520" rx="12" fill="#FFF8F1" stroke="{O}" stroke-width="2.5" '
           + d.a([(0, "height:0px;opacity:0"), (40, "height:0px;opacity:1"), (48, "height:104px;opacity:1"), (100, "height:104px;opacity:1")]) + "/>")
-    for k, line in enumerate(["SKILL.md 본문 · meeting-notes", "1. 결정 · 할 일 · 열린 질문으로 나누기", "2. 형식은 양식.md · 다 쓰면 check.py 로 확인"]):
+    for k, line in enumerate(["SKILL.md 본문 · meeting-to-tasks", "1. 할 일만 · 담당 · 기한 · 근거", "2. 형식은 양식.md · 다 쓰면 check.py 로 확인"]):
         s += f'<g {d.show(46 + k * 3)}>' + _t(616, 248 + k * 30, line, "tn" if k else "tt", "start", 'style="font-size:15px"' if k else 'style="font-size:16px"') + "</g>"
     # ③ 부속 파일 · 스크립트
     s += f'<g {d.show(58)}>' + _t(580, 350, "③ 본문이 가리킬 때만 — 부속", "tn", "start", 'style="font-size:14px"') + "</g>"
@@ -294,7 +294,7 @@ def skill_trigger():
 
 # ── 4 Hook 이 끼어드는 시점 ───────────────────────────
 def hook_gate():
-    """이벤트 시간축 중 「실행 직전(PreToolUse)」에 관문 → 원본/ 수정은 deny 로 막고 이유를 Claude 에게 · out/ 쓰기는 통과. 14초 · 한 번.
+    """이벤트 시간축 중 「실행 직전(PreToolUse)」에 관문 → 회의록 수정은 deny 로 막고 이유를 Claude 에게 · out/ 쓰기는 통과. 14초 · 한 번.
     참고: Claude Code Hooks 문서 · Claude 「Hooks in Claude Code」 · Agentic Lab 「Claude Code Hooks, Explained Simply」."""
     d = _D("hk", 14)
     MO = "#FFF3E6"
@@ -311,13 +311,13 @@ def hook_gate():
     s += _box(20, 150, 200, 190, "Claude", "도구 호출", fill=MO, stroke=O)
     s += f'<rect x="387" y="110" width="26" height="300" rx="8" fill="{K}"/>' + _t(400, 428, "Hook · guard.py", "tn")
     s += _box(500, 240, 190, 90, "도구 실행", "")
-    s += _box(790, 140, 200, 80, "원본/", "회의록 3개", fill=BG, stroke=G)
+    s += _box(790, 140, 200, 80, "회의록", "원본 3개", fill=BG, stroke=G)
     s += _box(790, 245, 200, 80, "out/", "정리 결과", fill=BG, stroke=G)
     for y, segs in ((190, ((220, 383), (417, 786))), (285, ((220, 383), (417, 496), (690, 786)))):
         for a, b in segs:
             s += f'<path d="M{a} {y} H{b}" stroke="{G}" stroke-width="3" stroke-dasharray="6 6"/>'
     # 1) 원본 수정 → 막힘
-    s += f'<g {d.show(8)}>' + _t(230, 172, "Edit 원본/11-03.md", "tm", "start", f'style="fill:{R};font-size:12.5px"') + "</g>"
+    s += f'<g {d.show(8)}>' + _t(230, 172, "update_meeting 11/3", "tm", "start", f'style="fill:{R};font-size:12.5px"') + "</g>"
     s += _path_dot(d, [(232, 190), (375, 190)], 10, 20, R, 11)
     s += (f'<rect x="381" y="110" width="38" height="300" rx="10" fill="none" stroke="{R}" stroke-width="5" '
           + d.a([(0, "opacity:0"), (20, "opacity:0"), (21, "opacity:1"), (30, "opacity:1"), (33, "opacity:0"), (100, "opacity:0")]) + "/>")
@@ -327,7 +327,7 @@ def hook_gate():
     ret = [(381, 214), (330, 238), (226, 236)]
     s += f'<path d="M381 214 Q330 246 226 236" fill="none" stroke="{R}" stroke-width="3" marker-end="url(#{d.id("r")})" {d.show(28)}/>'
     s += _path_dot(d, ret, 28, 34, R, 8)
-    s += f'<g {d.show(32)}>' + _t(120, 368, "이유가 Claude에게", "tn", extra=f'style="fill:{R};font-size:15px"') + _t(120, 392, "「원본/은 수정 금지 · out/ 에 쓰기」", "ts", extra='style="font-size:13.5px"') + "</g>"
+    s += f'<g {d.show(32)}>' + _t(120, 368, "이유가 Claude에게", "tn", extra=f'style="fill:{R};font-size:15px"') + _t(120, 392, "「회의록 원본은 고치지 않는다 · out/ 에」", "ts", extra='style="font-size:13.5px"') + "</g>"
     # 2) out/ 쓰기 → 통과
     s += f'<g {d.show(44)}>' + _t(230, 267, "Write out/정리.md", "tm", "start", f'style="fill:{OK};font-size:12.5px"') + "</g>"
     s += _path_dot(d, [(232, 285), (375, 285)], 46, 56, OK, 11)

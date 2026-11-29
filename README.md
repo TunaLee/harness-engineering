@@ -12,12 +12,12 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 |---|---|---|
 | 1 | 하네스 엔지니어링 — LLM · 도구 → 프롬프트 → 컨텍스트 → 에이전트 → 하네스 · 멀티에이전트 | |
 | 2 | .claude 폴더 — 구조 · 위치 · 로드 시점 · CLAUDE.md | |
-| 3 | MCP 연결 | 3 · MCP 로 협업 툴 DB 보기 · MCP 서버 테스트 |
-| 4 | Skill | 4 · 반복 업무(회의록 → 할 일) → Skill |
-| 5 | 통제 · Hook | 5 · DB 쓰기 막기 → Hook |
-| 6 | Sub Agent · 검증 | 6 · 회의록 셋을 동시에 → Sub Agent |
+| 3 | MCP 연결 | 3-1 · MCP 로 협업 툴 DB 보기 · MCP 서버 테스트 · 3-2 · 공개 MCP(Microsoft Learn) |
+| 4 | Skill | 4-1 · 반복 업무(회의록 → 할 일) → Skill · 4-2 · 내 반복 업무 → Skill |
+| 5 | 통제 · Hook | 5-1 · DB 쓰기 막기 → Hook · 5-2 · 내 규칙 → Hook |
+| 6 | Sub Agent · 검증 | 6-1 · 회의록 셋을 동시에 → Sub Agent · 6-2 · 내 업무 → Sub Agent |
 | 7 | 빈 기능 · E2E 테스트 | 7 · F4 · F5 개발 → E2E → 테스트 Skill → 자동 E2E Hook |
-| 8 | 업무 분석 · 내 업무 하네스 | 8 · 설계서 (`meeting_agent`) · 내 업무 Skill (`my_skill`) |
+| 8 | 업무 분석 · 내 업무 하네스 | 8 · 회의록 정리 에이전트 설계서 |
 | 9 | 오픈소스 하네스 — 개발 하네스 · 플러그인 · Superpowers · gstack · 설치 전 점검 | |
 | 10 | 하네스 키우기 — 수정 요청 → 하네스 한 줄 · 마무리 | |
 
@@ -25,11 +25,9 @@ Claude Code(CLAUDE.md · Skills · Hooks · 권한 설정 · 서브에이전트)
 
 | 폴더 | 내용 |
 |---|---|
-| `team_board/` | 1 ~ 3장 · 업무 협업 툴(할 일 · 회의록 · 캘린더 · 채널 · SQLite) · MCP 서버 · MCP 테스트 · E2E · 강사용 완성본 |
-| `meeting_agent/` | 공통 실습 · 회의록 정리 에이전트 · 원본 회의록 3개 · 강사용 완성본(`solution/`) |
-| `my_skill/` | 5장 「내 업무 Skill」 · 업무 도구별 여섯 가지 (주간 보고 · 슬랙 요약 · 메일 정리 · 회의 준비 · 문서 비교 · 규정 문의) · 폴더마다 함정 · 강사용 정답 |
+| `team_board/` | 모든 실습 · 업무 협업 툴(할 일 · 회의록 · 캘린더 · 채널 · SQLite) · MCP 서버 · MCP 테스트 · E2E · 강사용 완성본(`solution/` · Skill · Hook · Agent 예시 답) |
 
-수강생용 묶음: `docs/dl/team_board.zip` · `docs/dl/meeting_agent.zip` · `docs/dl/my_skill.zip` (solution 제외).
+수강생용 묶음: `docs/dl/team_board.zip` 하나 (solution 제외).
 
 ## 출처
 

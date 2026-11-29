@@ -1,7 +1,7 @@
 """5장 Skill 제작 (35분) — 배경 → 비유 → 구조 → 호출 → 좋은 Skill 네 요소 → 실습 → 고치기.
 
 사실 출처: code.claude.com/docs/en/skills · github.com/anthropics/skills · Anthropic 엔지니어링 블로그(매뉴얼 비유).
-예시는 labs/meeting_agent 의 원본 회의록 · solution SKILL.md 에서만 가져온다.
+예시는 labs/team_board 의 원본 회의록 · solution SKILL.md 에서만 가져온다.
 """
 import anim
 import viz2
@@ -10,10 +10,10 @@ from hx import code, esc, note
 from v3kit import phmap, F, SOL, brief, pick
 
 T = "5장"
-SK = (SOL / "dot_claude" / "skills" / "meeting-notes" / "SKILL.md").read_text(encoding="utf-8").strip()
+SK = (SOL / "dot_claude" / "skills" / "meeting-to-tasks" / "SKILL.md").read_text(encoding="utf-8").strip()
 FRONT = "\n".join(SK.split("\n")[:4])
-STEPS = SK[SK.index("1. "):SK.index("## 형식")].strip()
-FORM = SK[SK.index("## 형식"):].strip()
+STEPS = SK[SK.index("1. "):SK.index("## 하지 않는 것")].strip()
+FORM = SK[SK.index("## 하지 않는 것"):].strip()
 
 
 def side(title, src, rows, cols=1):
@@ -43,10 +43,10 @@ def background():
 
 
 def structure():
-    tree = ("meeting_agent/\n"
+    tree = ("team_board/\n"
             "└── .claude/\n"
             "    └── skills/\n"
-            "        └── meeting-notes/      ← 폴더 이름 = Skill 이름\n"
+            "        └── meeting-to-tasks/   ← 폴더 이름 = Skill 이름\n"
             "            ├── SKILL.md        ← 필수 · 설명 + 절차\n"
             "            ├── 양식.md          ← 선택 · 본문이 가리킬 때 읽음\n"
             "            └── check.py        ← 선택 · 실행만 · 결과만 올라감")
@@ -56,10 +56,10 @@ def structure():
             ("플러그인", "플러그인/skills/이름/SKILL.md · 설치한 묶음")], 3)
               + code("위치 예", esc(
                   "~/.claude/skills/mail-draft/SKILL.md                       개인\n"
-                  "meeting_agent/.claude/skills/meeting-notes/SKILL.md        프로젝트\n"
+                  "team_board/.claude/skills/meeting-to-tasks/SKILL.md        프로젝트\n"
                   "/document-skills:docx                                      플러그인 · 이름 앞에 플러그인"))
               + note("이름이 같으면", "개인이 프로젝트보다 먼저 · 플러그인은 <code>/플러그인:이름</code> 이라 겹치지 않음")
-              + note("회의록 실습", "프로젝트 위치 · <code>labs/meeting_agent/.claude/skills/</code>"), T),
+              + note("회의록 실습", "프로젝트 위치 · <code>team_board/.claude/skills/</code>"), T),
         light("Skill 폴더 구조", code("폴더", esc(tree))
               + note("SKILL.md 하나면 시작", "양식 · 스크립트는 필요해질 때 추가"), T),
         light("frontmatter 필수 항목", side("SKILL.md 맨 위", FRONT, [
@@ -94,7 +94,7 @@ def calling():
 , T),
         light("자동 호출과 직접 호출", viz2.pair(
             "자동", [("언제", "요청이 description 과 맞을 때"), ("예", "「11/10 회의록 정리해 줘」")],
-            "직접", [("언제", "/ 뒤에 Skill 이름"), ("예", "<code>/meeting-notes 11/10</code> → 11/10 이 인자로")], hl="r")
+            "직접", [("언제", "/ 뒤에 Skill 이름"), ("예", "<code>/meeting-to-tasks 11/10</code> → 11/10 이 인자로")], hl="r")
               + note("인자", "본문의 <code>$ARGUMENTS</code> 자리에 / 뒤의 말이 들어감"), T),
         light("직접 호출 전용 Skill", side("SKILL.md 맨 위", "---\nname: send-summary\ndescription: 정리본을 메일로 보낼 때\ndisable-model-invocation: true\n---", [
             ("자동 호출 꺼짐", "Claude가 스스로 부르지 않음"), ("/send-summary 로만", "사람이 시작"),
@@ -103,7 +103,7 @@ def calling():
         light("CLAUDE.md vs Skill", '<div class="twocol"><div>'
               + code("나쁜 예 · CLAUDE.md 에 절차까지", esc("- 원본은 읽기만 · 결과는 out/\n1. 회의록 고르기\n2. 결정 · 할 일 · 열린 질문\n3. 담당 · 기한 · 근거\n4. 지난 할 일 · 메일 초안\n| 할 일 | 담당 | 기한 | 상태 | 근거 |"))
               + "</div><div>"
-              + code("좋은 예 · 규칙만 · 절차는 Skill", esc("- 원본은 읽기만 · 결과는 out/\n- 기한이 없으면 「기한 미정」\n- 외부 발송은 사람이\n절차 · 형식 → meeting-notes Skill"))
+              + code("좋은 예 · 규칙만 · 절차는 Skill", esc("- 원본은 읽기만 · 결과는 out/\n- 기한이 없으면 「기한 미정」\n- 외부 발송은 사람이\n절차 · 형식 → meeting-to-tasks Skill"))
               + "</div></div>"
               + note("차이", "CLAUDE.md 는 요청마다 읽힘 · Skill 본문은 회의록 요청 때만"), T),
     ]
@@ -118,17 +118,17 @@ def good_skill():
             ("① 언제 쓰는지", "description · 요청 예문"), ("② 단계별 절차", "번호 · 한 줄에 한 동작"),
             ("③ 산출물 형식", "표 머리 · 저장 위치"), ("④ 예시", "잘 된 결과 한 줄")], 4)
               + viz2.maprows([
-                  ("① 언제 쓰는지", "맨 위 --- 사이 description", "「회의록 정리해 줘」 「할 일 뽑아 줘」"),
-                  ("② 단계별 절차", "본문 1~6 번호", "「세 가지로 나눈다 — 결정 · 할 일 · 열린 질문」"),
-                  ("③ 산출물 형식", "## 형식", "| 할 일 | 담당 | 기한 | 상태 | 근거 |"),
-                  ("④ 예시", "## 예시 · 실습에서 추가", "원본 11/10 의 기한 없는 할 일 한 줄")], "요소", "meeting-notes SKILL.md 위치"), T),
-        light("① 언제 쓰는지", side("meeting-notes · description", FRONT, [
+                  ("① 언제 쓰는지", "맨 위 --- 사이 description", "「회의록 할 일 보드에 올려 줘」 「11/10 회의 할 일 등록」"),
+                  ("② 단계별 절차", "본문 1~5 번호", "「할 일만 뽑는다 — 할 일 · 담당 · 기한 · 근거」"),
+                  ("③ 산출물 형식", "4 · 5번 줄", "표로 먼저 보여 줌 · 「올림 N · 건너뜀 N」"),
+                  ("④ 예시", "## 예시 · 실습에서 추가", "11/10 회의의 기한 없는 할 일 한 줄")], "요소", "meeting-to-tasks SKILL.md 위치"), T),
+        light("① 언제 쓰는지", side("meeting-to-tasks · description", FRONT, [
             ("하는 일", "할 일 · 결정 · 공유 초안으로 정리"), ("요청 예문", "「회의록 정리해 줘」 「할 일 뽑아 줘」"),
             ("빠지면", "요청과 맞춰 볼 근거가 없음")]), T),
-        light("② 단계별 절차", side("meeting-notes · 절차", STEPS, [
+        light("② 단계별 절차", side("meeting-to-tasks · 절차", STEPS, [
             ("순서가 있음", "고르기 → 나누기 → 붙이기 → 확인 → 초안 → 저장"), ("판단 기준 포함", "기한 없으면 「기한 미정」"),
             ("멈출 곳", "발송은 하지 않음")]), T),
-        light("③ 산출물 형식", side("meeting-notes · 형식", FORM, [
+        light("③ 산출물 형식", side("meeting-to-tasks · 형식", FORM, [
             ("표 머리 고정", "할 일 · 담당 · 기한 · 상태 · 근거"), ("맨 위 한 줄", "결정 · 할 일 · 기한 미정 개수"),
             ("하지 않는 것", "원본 수정 · 외부 발송 · 개인정보")]), T),
         light("④ 예시", side("SKILL.md 에 붙이는 예시", ex, [
@@ -159,17 +159,17 @@ def practice():
                                        ("Skill로", "「반영해서 Skill로 만들어 줘」"), ("새 대화", "같은 요청 · 비교")], hl=1)
               + viz2.pair(
                   "사람이 정함", [("바꿀 것", "결과에서 고를 3개"), ("판단 기준", "기한이 없으면 「기한 미정」"), ("하지 않을 것", "발송 · 원본 수정")],
-                  "Claude가 씀", [("폴더 · 파일", ".claude/skills/meeting-notes/SKILL.md"), ("description 문장", "하는 일 + 요청 예문"), ("절차 · 형식 줄", "번호 · 표 머리")], hl="l"), T),
+                  "Claude가 씀", [("폴더 · 파일", ".claude/skills/meeting-to-tasks/SKILL.md"), ("description 문장", "하는 일 + 요청 예문"), ("절차 · 형식 줄", "번호 · 표 머리")], hl="l"), T),
         lab("5", "회의록 정리 Skill", T, "Skill 없이 받은 결과를 보고 말로 다듬어 Skill로 고정",
             ["Skill 없이 정리 요청", "바꿀 것 · 규칙을 내가 정하기", "Skill로 만들게 요청", "새 대화에서 비교"],
-            ["<code>.claude/skills/meeting-notes/</code>", "매번 같은 형식"], files=F, mine="내 반복 업무 절차 하나"),
+            ["<code>.claude/skills/meeting-to-tasks/</code>", "매번 같은 형식"], files=F, mine="내 반복 업무 절차 하나"),
         brief("5", T,
               ["Skill 없이 11/10 정리 요청", "결과에서 바꿀 것 3개 고르기", "Skill 요청 쓰기", "새 대화 · 짧은 요청으로 비교"],
               [("목표", "매번 같은 형식으로 정리"), ("내가 정한 규칙", "기한 없는 할 일 · 지난 할 일 확인 · 공유 초안"),
                ("산출물", "회의록 정리 Skill"), ("하지 말 것", "내가 정하지 않은 규칙 추가")],
               ["Skill", "방금 결과 반영", "description · 언제 쓰는지", "기한 미정"],
               ["기한 미정: 준호 · 보안팀 미팅", "11/3 할 일: 이탈 수치 완료 · 메일 건 진행 · 배너 확인 필요", "메일 공유 초안 세 줄", "Skill 이름이 호출 표시에"],
-              "<code>solution/dot_claude/skills/meeting-notes/</code>"),
+              "<code>solution/dot_claude/skills/meeting-to-tasks/</code>"),
         light("Skill 없이 받은 결과 예", side("대화창 · 11/10 정리", without, [
             ("기한 표시 없음", "보안팀 미팅 · 기한 미정이 안 보임"), ("근거 없음", "원문 어느 줄인지 모름"),
             ("지난 할 일 없음", "11/3 배너 시안 확인이 빠짐"), ("저장 안 됨", "대화창에만 · 매번 형식이 다름")]), T),

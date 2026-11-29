@@ -2,7 +2,7 @@
 
 장 모듈(v3_c1 … v3_c8 · v3_dev)이 만든 장을 제목으로 모아 OUTLINE 순서로 다시 엮는다.
 옮겨 간 장은 꼬리표 · 실습 번호 · 「N장」 참조를 새 장 번호로 바꾼다 (옛 2~8장 → 새 번호 OLD).
-실습: 1 ~ 3장 · 팀 업무 협업 툴(labs/team_board) · 4장부터 회의록(labs/meeting_agent)
+실습: 모두 팀 업무 협업 툴(labs/team_board) 하나
 """
 import importlib
 import os
@@ -76,7 +76,8 @@ OUTLINE = [
      "[실습 4-1] 반복 업무 → Skill", "반복 업무 → Skill", "meeting-to-tasks Skill", "SKILL.md 수정 루프",
      "[실습 4-2] 내 반복 업무 → Skill", "내 반복 업무 후보"],
     ["Replit 운영 DB 삭제 사고", "프롬프트 주입", "3중 차단 장치", "허용 · 확인 · 차단 목록", "부탁 vs Hook", "보안 검색대 비유", "Hook 동작 순서",
-     "[실습 5] DB 쓰기 막기 → Hook", "DB 쓰기 막기 · Hook", "민감정보 · 외부 공유 가드레일"],
+     "[실습 5-1] DB 쓰기 막기 → Hook", "DB 쓰기 막기 · Hook", "민감정보 · 외부 공유 가드레일",
+     "[실습 5-2] 내 규칙 → Hook", "Hook 후보 규칙"],
     ["Sub Agent의 흐름", "Sub Agent 정의 파일", "[실습 6-1] 동시에 여러 일 → Sub Agent", "동시에 여러 일 · Sub Agent",
      "기자와 데스크 비유", "검증 루프", "검증 기준", "[실습 6-2] 내 업무 → Sub Agent", "Sub Agent 후보 업무"],
     ["[실습 7] 빈 기능 개발 · E2E 테스트", "빈 기능 · F4 · F5", "E2E 테스트", "고칠 때마다 E2E · Hook", "완성된 .claude 폴더"],

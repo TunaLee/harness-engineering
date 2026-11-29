@@ -30,7 +30,7 @@ def verify_loop():
     s = ""
     # 원본
     s += (f'<g {d.show(1)}>' + "".join(f'<rect x="{30 + k * 8}" y="{252 - k * 8}" width="130" height="92" rx="8" fill="{W}" stroke="{G}" stroke-width="2"/>' for k in range(3))
-          + _t(111, 290, "원본/", "tt") + _t(111, 314, "회의록 3개", "ts") + "</g>")
+          + _t(111, 290, "회의록", "tt") + _t(111, 314, "원본 3개", "ts") + "</g>")
     s += f'<g {d.show(2)}><path d="M100 236 V120 H194" fill="none" stroke="{G}" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#{d.id("k")})"/></g>'
     # 정리 Agent
     s += (f'<g {d.show(3)}><rect x="200" y="60" width="240" height="120" rx="16" fill="{K}"/>' + _t(320, 102, "정리", "tw", extra='style="font-size:21px"')
@@ -119,7 +119,7 @@ def slides():
                   "- 민재: 비밀번호 재설정 메일 건, 정우님 확인 결과 메일 발송 서버 설정 문제였음. 11/12 수정 배포 예정."))
               + note("공식 문서", "확인 수단이 없으면 사람이 테스트 역할 · 실수는 누가 볼 때까지 남는다"), T),
         light("기자와 데스크 비유", phmap("copy_desk.webp", "신문사 데스크 (1942)", "사진 · Marjory Collins (미 의회도서관) · 퍼블릭 도메인", "https://commons.wikimedia.org/wiki/File:Financial_desk_copy_reader_on_the_New_York_Times_newspaper_8d22687v.jpg", viz2.maprows([
-            ("기자가 쓴 기사", "정리 결과", "out/11-10_정리.md"), ("취재 원본", "원본 회의록", "원본/ 3개"),
+            ("기자가 쓴 기사", "정리 결과", "out/11-10_정리.md"), ("취재 원본", "원본 회의록", "협업 툴 회의록 3개"),
             ("데스크의 확인 항목", "검증 기준", "체크리스트 · 정답 예시 · 자동 테스트"), ("데스크", "검토 Agent", "기사를 쓰지 않은 사람"),
             ("「이 숫자 출처는?」 반려", "문제 줄 + 근거를 돌려보냄", "고치는 건 기자")], "신문사", "검증 루프")), T),
         light("검증 루프", verify_loop() + note("참고", "Claude Code 문서 「How Claude Code works」 · 「Best practices」 — 통과 · 실패로 답하는 확인"), T),

@@ -53,7 +53,7 @@ def background():
                                      ("가드레일", "민감정보 · 외부 공유 규칙")], hl=1)
               + hx.table(["겹", "회의록 실습에서 막는 것", "파일"], [
                   ("권한", "노션 쓰기 도구 · 메일 발송 · .env 읽기", "<code>.claude/settings.json</code> · permissions"),
-                  ("Hook", "원본/ 회의록 수정", "<code>.claude/hooks/guard.py</code>"),
+                  ("Hook", "회의록 원본 수정 · update_meeting", "<code>.claude/hooks/guard.py</code>"),
                   ("가드레일", "고객 명단 옮기기 · 읽은 글 속 지시", "<code>CLAUDE.md</code>")])
               + note("겹쳐 쓰는 이유", "한 겹이 뚫려도 다음 겹에서 막힘"), T),
     ]
@@ -110,7 +110,7 @@ def hooks():
              + note("Claude Code 문서", "CLAUDE.md는 권고 · Hook은 매번 실행"), hx.D_BP, hx.D_HOOKS),
         light("보안 검색대 비유", phmap("security_checkpoint.webp", "공항 보안 검색대", "사진 · Michael Ball · CC0", "https://commons.wikimedia.org/wiki/File:Transportation_Security_Administration_Checkpoint_at_John_Glenn_Columbus_International_Airport.jpg", viz2.maprows([
             ("「칼은 가져오지 마세요」 안내문", "CLAUDE.md", "대부분 지킴"), ("검색대", "Hook", "도구 실행 직전 · 매번"),
-            ("금지 물품 목록", "guard.py 규칙", "원본/ 수정 금지"), ("반입 불가 · 사유 안내", "막고 이유를 Claude에게", "다른 방법으로 다시"),
+            ("금지 물품 목록", "guard.py 규칙", "회의록 수정 금지"), ("반입 불가 · 사유 안내", "막고 이유를 Claude에게", "다른 방법으로 다시"),
             ("통과 → 탑승", "도구 실행", "")], "공항", "Hook")), T),
         light("Hook 동작 순서", anim.hook_gate()
               + note("참고", "Claude Code 문서 「Hooks」 · Claude 「Hooks in Claude Code」 · Agentic Lab 「Claude Code Hooks, Explained Simply」"), T),
@@ -119,8 +119,8 @@ def hooks():
             ("PreToolUse", "도구 실행 직전 · 막을 수 있음"), ("PostToolUse", "도구 실행 성공 직후"),
             ("Stop", "응답 끝"), ("PreCompact", "자동 요약 직전")], 3)
              + code("PreToolUse 가 guard.py 에 넘기는 입력 · 예", esc(
-                 '{"hook_event_name": "PreToolUse", "tool_name": "Edit", "cwd": "…/meeting_agent",\n'
-                 ' "tool_input": {"file_path": "…/원본/2026-11-03_주간회의.md", …}}')), hx.D_HOOKS),
+                 '{"hook_event_name": "PreToolUse", "tool_name": "mcp__team-board__update_meeting",\n'
+                 ' "cwd": "…/team_board", "tool_input": {"id": 1, "body": "…"}}')), hx.D_HOOKS),
         light("settings.json 의 Hook 설정", '<div class="twocol"><div>' + code(".claude/settings.json · hooks 부분", esc(settings)) + "</div><div>"
               + viz2.tiles([("PreToolUse", "도구 실행 직전에"), ("matcher", "Edit · Write 도구일 때만"), ("command", "guard.py 를 실행")], 1)
               + "</div></div>", T),

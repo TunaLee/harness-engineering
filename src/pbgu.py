@@ -1,5 +1,5 @@
 """평택대 교안(pyeongtaek-univ src/pai.py) 도입 장 — AI 활용 방식의 변화 · 컨텍스트 엔지니어링 · 컨텍스트만의 한계.
-사과 예시를 회의록 업무(labs/meeting_agent)로 바꿔 옮김. 11/10 결과 숫자는 solution 결과(할 일 2 · 기한 미정 1).
+사과 예시를 회의록 업무(labs/team_board)로 바꿔 옮김. 11/10 결과 숫자는 solution 결과(할 일 2 · 기한 미정 1).
 """
 from anim import BG, K, N, O, OK, R, S, W, _D, _t
 

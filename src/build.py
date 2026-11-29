@@ -3,7 +3,7 @@
 
 사용: python3 src/build.py
   docs/index.html   표지 · 목차 · 차시 간지(1장 ~ 8장) · 본문
-  docs/dl/meeting_agent.zip · my_skill.zip · team_board.zip   실습 자료 (solution 제외)
+  docs/dl/team_board.zip   실습 자료 (solution 제외)
 차시마다 모듈 하나(v3_c1 … v3_c8)가 slides() 를 돌려준다 · 공통 도구 v3kit · 묶음 vibe3.
 """
 import zipfile
@@ -22,10 +22,10 @@ BASE_CSS = intro.CSS + explain.CSS + deck.CSS + deck_gas.CSS + hx.CSS + stats_hx
 
 
 def make_lab_zip():
-    """labs/meeting_agent · labs/my_skill → docs/dl/<이름>.zip · 강사용 solution 폴더는 넣지 않는다."""
+    """labs/team_board → docs/dl/<이름>.zip · 강사용 solution 폴더는 넣지 않는다."""
     dl = ROOT / "docs" / "dl"
     dl.mkdir(exist_ok=True)
-    for name in ("meeting_agent", "my_skill", "team_board"):
+    for name in ("team_board",):
         src = ROOT / "labs" / name
         with zipfile.ZipFile(dl / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(src.rglob("*")):

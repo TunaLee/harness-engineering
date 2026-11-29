@@ -3,7 +3,7 @@
 하네스 엔지니어링 & 내 업무 에이전트.
 
 하네스 덱(hx)의 장 · 그림을 그대로 꺼내 쓰고(pick), 회의록 업무에 맞춰야 하는 장만 같은 그림 함수로 새로 만든다.
-공통 업무: 회의록 → 할 일 정리 → 공유 초안 (labs/meeting_agent)
+공통 업무: 회의록 → 할 일 정리 → 공유 초안 (labs/team_board)
 """
 import re
 from pathlib import Path
@@ -16,9 +16,9 @@ from deck import divider, flow, lab, light
 from hx import code, esc, labdir, note
 from stats_hx import stat
 
-F = labdir("meeting_agent.zip")
-FOLDER = "labs/meeting_agent"
-SOL = Path(__file__).resolve().parent.parent / "labs" / "meeting_agent" / "solution"
+F = "실습 2 의 team_board 폴더 그대로"
+FOLDER = "team_board"
+SOL = Path(__file__).resolve().parent.parent / "labs" / "team_board" / "solution"
 _ALL = {}
 
 
@@ -57,7 +57,7 @@ def how_to_ask(ch="2장"):
     """요청 쓰는 법 — 한 줄 요청 vs 네 칸을 채운 요청."""
     weak = ('<div class="ha weak"><div class="bh">한 줄 요청</div><p class="hq">「회의록 정리해 줘」</p>'
             '<ul><li>어느 회의록 → 추측</li><li>어떤 형식 · 어디에 저장 → 추측</li><li>기한 없는 할 일 → 지어냄</li></ul></div>')
-    rows = [("목표", "11/10 회의의 할 일만"), ("입력", "원본/2026-11-10_주간회의.md"),
+    rows = [("목표", "11/10 회의의 할 일만"), ("입력", "협업 툴 · 11/10 주간회의"),
             ("산출물", "담당 · 기한 표 → out/"), ("하지 말 것", "원본 수정 · 없는 기한 채우기")]
     good = ('<div class="ha good"><div class="bh">네 칸을 채운 요청</div>'
             + "".join(f'<div class="bs"><b>{k}</b><span>{v}</span></div>' for k, v in rows) + "</div>")

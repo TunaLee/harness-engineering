@@ -2,7 +2,7 @@
 
 앞 차시(3장 ~ 7장)가 만든 파일을 모아 완성 에이전트로 보여 주고, 정리 결과를 Gmail 초안으로 공유(발송은 사람)한 뒤,
 결과 → 사람의 수정 요청 → 하네스 반영 루프로 닫는다.
-파일 내용은 labs/meeting_agent/solution 에서 그대로 읽는다.
+파일 내용은 labs/team_board/solution 에서 그대로 읽는다.
 """
 import anim
 import viz2

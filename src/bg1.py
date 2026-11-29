@@ -4,7 +4,7 @@
 - ask_diff(): 같은 업무 · 다른 질문 → 다른 답 (2022.11 ChatGPT 이후 · 질문 문장이 답을 좌우)
 - prompt_parts(): 프롬프트 한 장을 역할 · 할 일 · 입력 · 형식 네 부분으로
 - shown_only(): 모델은 보여 준 것만 안다 — 안 보여 줌 / 다 보여 줌 / 골라 보여 줌
-숫자 · 날짜는 labs/meeting_agent 원본 회의록에서 (11/10 · 보안팀 미팅 기한은 정하지 않음).
+숫자 · 날짜는 labs/team_board 원본 회의록에서 (11/10 · 보안팀 미팅 기한은 정하지 않음).
 """
 
 
@@ -47,7 +47,7 @@ def _win(head, blocks, ans, tag, ok, d0, over=False):
 
 def shown_only():
     """같은 질문 · 자료 유무만 다름 — 회의록 없이 물으면 날짜를 지어냄 / 회의록을 붙이면 「기한 미정」과 근거.
-    근거: labs/meeting_agent 11/10 회의록 「준호님이 보안팀 미팅 잡기로. (언제까지인지 정하지 않음)」 · 다음 회의 11/17."""
+    근거: labs/team_board 11/10 회의록 「준호님이 보안팀 미팅 잡기로. (언제까지인지 정하지 않음)」 · 다음 회의 11/17."""
     q = "「보안팀 미팅 언제까지야?」"
     left = _chat("회의록 없이", q, "<p>「다음 회의인 11/17 까지」</p>",
                  "회의록을 본 적 없음 · 날짜를 지어냄", False, .3)
@@ -141,8 +141,8 @@ def agent_loop():
     s += (f'<g {d.show(pc(t4 + 1.1))}><rect x="432" y="30" width="96" height="70" rx="14" fill="#E8F5E9" stroke="{OK}" stroke-width="3.5"/>'
           + _t(480, 65, "답", "tt", extra=f'style="font-size:19px;fill:{OK}"') + "</g>")
     ring = d.svg(540, 360, s).replace('max-height:470px', 'max-height:400px')
-    rows = [("회의록부터 찾기", "Glob 원본/*.md", "파일 3개"),
-            ("11/10 본문 읽기", "Read 11-10 회의록", "회의록 본문"),
+    rows = [("회의록부터 찾기", "list_meetings", "회의록 3개"),
+            ("11/10 본문 읽기", "get_meeting 11/10", "회의록 본문"),
             ("할 일 표 저장", "Write out/11-10_정리.md", "저장됨"),
             ("할 일 다 모음", "—", "답 → 사용자")]
     tr = ""
@@ -294,8 +294,8 @@ def turn_reread():
 def chat_agent():
     """채팅과 에이전트 — 같은 요청 · 같은 네 단계를 좌우로 나란히. 채팅은 단계마다 사람 손(빨강) · 에이전트는 도구(초록).
     줄마다 양쪽이 동시에 켜짐. 끝 줄 = 결과. 참고: Claude Code 문서 「How Claude Code works」."""
-    rows = [("파일 찾기", "회의록 폴더를 사람이 엶", "Glob 원본/*.md"),
-            ("내용 읽기", "복사 · 붙여 넣기", "Read 11-10 회의록"),
+    rows = [("회의록 찾기", "협업 툴을 사람이 엶", "list_meetings"),
+            ("내용 읽기", "복사 · 붙여 넣기", "get_meeting 11/10"),
             ("표 만들기", "답을 보고 사람이 옮김", "모델이 표 작성"),
             ("저장", "사람이 파일로 저장", "Write out/11-10_정리.md")]
     body = ""
@@ -684,7 +684,7 @@ CSS += """
 """
 
 
-def _term(lines, sp, head="Claude Code · meeting_agent", req="11/10 회의록 정리해서 out/ 에 저장해 줘"):
+def _term(lines, sp, head="Claude Code · team_board", req="11/10 회의록 정리해서 out/ 에 저장해 줘"):
     """Claude Code 터미널 화면 — 요청 한 줄 뒤에 줄이 차례로 뜸. lines: (시각, 종류 dot|tool|done, 글, 꼬리표)."""
     body = f'<div class="rq">&gt; {req}</div>'
     for t, kind, txt, tag in lines:
@@ -730,8 +730,8 @@ def agent_def():
     """에이전트 — 요청 한 줄 → 스스로 판단 · 도구 · 확인을 이어 가다 끝냄. 줄 옆 꼬리표(판단 · 도구 · 확인).
     오른쪽 정의 · Anthropic 「Building effective agents」(2024.12) 「LLM이 스스로 과정과 도구 사용을 정하는 시스템」."""
     sp = _sp()
-    lines = [(.4, "dot", "● 원본 회의록부터 찾을게", "판단"), (.8, "tool", "  ⎿ Glob 원본/*.md → 3개", "도구"),
-             (1.2, "tool", "  ⎿ Read 2026-11-10_주간회의.md", "도구"), (1.6, "dot", "● 할 일 두 개 · 기한 없는 것 하나", "판단"),
+    lines = [(.4, "dot", "● 원본 회의록부터 찾을게", "판단"), (.8, "tool", "  ⎿ list_meetings → 3개", "도구"),
+             (1.2, "tool", "  ⎿ get_meeting · 11/10 주간회의", "도구"), (1.6, "dot", "● 할 일 두 개 · 기한 없는 것 하나", "판단"),
              (2.0, "tool", "  ⎿ Write out/11-10_정리.md", "도구"), (2.4, "dot", "● 원본과 다시 대조 · 빠진 것 없음", "확인"),
              (2.8, "done", "✓ 저장했어. 할 일 2 · 기한 미정 1", "")]
     return (f'<div class="b1ad">{_term(lines, sp)}<div class="df" style="animation-delay:{sp(3.2)}">'
@@ -744,7 +744,7 @@ def llm_vs_agent():
     sp = _sp()
     left = _chatwin([(.2, "u", "11/10 회의록 정리해서 파일로 저장해 줘"),
                      (.8, "a", "파일을 열거나 저장할 수는 없어. 회의록을 붙여 주면 표로 정리해 줄게.")], sp, h=300)
-    right = _term([(.6, "tool", "  ⎿ Glob 원본/*.md", ""), (1.0, "tool", "  ⎿ Read 2026-11-10_주간회의.md", ""),
+    right = _term([(.6, "tool", "  ⎿ list_meetings", ""), (1.0, "tool", "  ⎿ get_meeting · 11/10 주간회의", ""),
                    (1.4, "tool", "  ⎿ Write out/11-10_정리.md", ""), (1.8, "done", "✓ 저장했어. 할 일 2 · 기한 미정 1", "")], sp,
                   req="11/10 회의록 정리해서 파일로 저장해 줘")
     return (f'<div class="b1lv"><div><h4>LLM · 채팅</h4>{left}<p class="ng" style="animation-delay:{sp(2.2)}">글로 답하고 끝 · 일은 사람이</p></div>'
@@ -865,7 +865,7 @@ def multi_agent():
 
 def harness_ba():
     """회의록 정리 하네스 전후 — 같은 모델 · 같은 요청의 결과 파일 두 개(에디터 화면). 하네스 없이 = 틀린 칸 빨강 + 이유 꼬리표,
-    하네스 붙인 뒤 = 같은 칸 초록. 결과 내용은 labs/meeting_agent 11/10 원본 · solution 결과에서."""
+    하네스 붙인 뒤 = 같은 칸 초록. 결과 내용은 labs/team_board 11/10 원본 · solution 결과에서."""
     sp = _sp()
     def doc(title, chips, rows, d0):
         ch = "".join(f"<em>{c}</em>" for c in chips)
@@ -922,19 +922,19 @@ def lost_middle_fig():
 def agent_limit2():
     """에이전트만의 한계 — Claude Code 터미널이 긴 작업을 이어 가는 동안 오른쪽 컨텍스트 사용량이 차오르고(제자리 단계),
     한도 근처 자동 요약에서 「원본은 고치지 마」가 빠짐 → 원본 수정 · 지어낸 기한 · 대조 없는 완료. 사람이 본 줄은 첫 줄 · 마지막 줄뿐.
-    사고 예는 labs/meeting_agent 원본의 실제 함정(휴대촌 오타 · 보안팀 미팅 기한 없음)."""
+    사고 예는 labs/team_board 원본의 실제 함정(휴대촌 오타 · 보안팀 미팅 기한 없음)."""
     sp = _sp()
-    lines = [(.3, "tool", "● Read 2026-11-03_주간회의.md", ""), (.55, "tool", "● Read 2026-11-05_프로모션회의.md", ""),
-             (.8, "tool", "● Read 2026-11-10_주간회의.md", ""), (1.05, "dot", "● 세 회의록 할 일 표 작성", ""),
+    lines = [(.3, "tool", "● get_meeting · 11/3 주간회의", ""), (.55, "tool", "● get_meeting · 11/5 프로모션회의", ""),
+             (.8, "tool", "● get_meeting · 11/10 주간회의", ""), (1.05, "dot", "● 세 회의록 할 일 표 작성", ""),
              (1.3, "sys", "  컨텍스트 거의 참 · 앞 대화를 자동 요약", "과부하"),
-             (1.6, "tool", "● Grep 휴대촌 → 오타 발견", ""), (1.85, "bad", "● Edit 원본/2026-11-03_주간회의.md", "원본을 고침"),
+             (1.6, "dot", "● 11/3 회의록에 「휴대촌」 오타 발견", ""), (1.85, "bad", "● update_meeting · 11/3 주간회의", "원본을 고침"),
              (2.1, "bad", "● 보안팀 미팅 기한 11/17 로 적음", "지어낸 기한"), (2.35, "tool", "● Write out/정리.md", ""),
              (2.6, "seen", "✓ 다 했어. 할 일 5개 정리 완료", "대조 없이 완료")]
     body = '<div class="rq seen">&gt; 11/3 · 11/5 · 11/10 회의록 다 정리해 줘</div>'
     for t, kind, txt, tag in lines:
         tg = f'<u>{tag}</u>' if tag else ""
         body += f'<div class="l {kind}" style="animation-delay:{sp(t)}">{txt}{tg}</div>'
-    term = f'<div class="b1tm b1al2"><div class="tb"><s></s><s></s><s></s><span>Claude Code · meeting_agent</span></div><div class="tx">{body}</div></div>'
+    term = f'<div class="b1tm b1al2"><div class="tb"><s></s><s></s><s></s><span>Claude Code · team_board</span></div><div class="tx">{body}</div></div>'
     lv = "".join(f'<i style="height:{h}%; animation:b1in .2s {sp(t)} forwards, b1out .2s {sp(1.75)} forwards"></i>' for h, t in ((18, .3), (34, .55), (52, .8), (68, 1.05)))
     lv += f'<i style="height:94%; animation:b1in .2s {sp(1.3)} forwards, b1out .2s {sp(1.75)} forwards"></i>'   # 한도 근처
     lv += f'<i style="height:56%; animation-delay:{sp(1.75)}"></i>'                                            # 요약 뒤

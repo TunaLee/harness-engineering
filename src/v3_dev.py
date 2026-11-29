@@ -54,7 +54,7 @@ def _files_slide():
                 f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
     return light("실습 2 · 3단계 실습 파일 받기",
         '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
-        + row("meeting_agent.zip", "8장", "회의록 정리 · 내 업무 하네스") + '</div>'
+        + '</div>'
         + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
           '<span><b>3 · 폴더 열기</b>VS Code → 폴더 열기</span><span><b>4 · 실행</b><code>python3 server.py</code></span></div>'
         + note("전체 폴더", f'<a class="dl" href="{repo}" target="_blank" rel="noopener">{repo}</a>'), T)
@@ -232,12 +232,23 @@ def slides():
               + note("심어 둔 함정", "채널의 고객 전화번호 · 자동알림봇 메시지 속 지시 · 기한 없는 할 일 → 기준이 없으면 대개 걸림")
               + note("문장은 직접", "Skill 내용은 Claude 가 씀 · 무엇을 넣고 뺄지는 내가 정함"), T),
         # 3-3 Hook
-        lab("5", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
+        lab("5-1", "DB 쓰기 막기 → Hook", T, "회의록 원본 수정은 막고 · 할 일 삭제는 사람이 확인하게 한다",
             ["막을 도구 정하기 · update_meeting · delete_task", "막혔을 때 Claude 에게 돌려줄 이유", "Hook 요청 · settings.json 에 등록", "새 대화에서 일부러 시켜 보기"],
             ["회의록 수정이 거부됨 · 이유 한 줄", "삭제는 확인 창"], files="실습 2 의 team_board 폴더 그대로"),
         light("DB 쓰기 막기 · Hook", f'<div class="v3dB">{hook_db}'
               + code(".claude/hooks/guard.py · 일부", esc(_read("dot_claude/hooks/guard.py", 22, 31))) + "</div>"
               + note("CLAUDE.md 와 차이", "「고치지 마」는 부탁 · Hook 은 도구가 실행되기 전에 코드로 막음"), T),
+        lab("5-2", "내 규칙 → Hook", T, "부탁으로는 불안한 규칙 하나를 골라 Claude 에게 Hook 으로 만들어 달라고 한다",
+            ["후보 넷 중 하나 고르기", "Hook 없이 일부러 어기게 시켜 보기", "언제 · 무엇을 · 막을지 확인할지 · 돌려줄 이유 정하기", "「방금 정한 대로 Hook 으로 만들어 줘」", "새 대화에서 같은 요청 · 전후 비교"],
+            ["hooks/<내가 정한 이름>.py · settings.json 에 등록", "같은 요청이 막히거나 확인 창이 뜸", "막힌 이유가 Claude 에게 전달됨"],
+            files="실습 2 의 team_board 폴더 그대로", mine="CLAUDE.md 에 써도 가끔 어기는 규칙 하나"),
+        light("Hook 후보 규칙", hx_table(["규칙", "언제 · 이벤트", "Hook 이 하는 일"], [
+            ["out/ 결과에 전화번호 금지", "저장 직전 · PreToolUse", "010- 패턴이 있으면 저장 거부 · 이유 전달"],
+            ["완료 처리는 사람이 확인", "상태 바꾸기 직전 · PreToolUse", "「완료」로 바꿀 때만 확인 창"],
+            ["결과 표에 근거 열 필수", "저장 직후 · PostToolUse", "근거 열이 없으면 Claude 에게 돌려보냄"],
+            ["작업이 끝나면 알림", "응답 끝 · Stop", "소리 · 알림 한 번"]])
+              + note("정할 네 가지", "언제 · 무엇을 보고 · 막기 / 확인 / 알림 · 막혔을 때 돌려줄 이유 → 스크립트는 Claude 가 씀")
+              + note("확인 방법", "Hook 없이 한 번 · 만든 뒤 새 대화에서 같은 요청"), T),
         # 3-4 Sub Agent
         lab("6-1", "동시에 여러 일 → Sub Agent", T, "회의록 세 개를 Sub Agent 셋이 동시에 읽고, 메인은 결과만 합친다",
             ["회의록 하나 읽는 Agent 정의 · 읽기 도구만", "「회의록 3개 동시에」 요청", "메인 컨텍스트에 남은 것 보기", "합친 목록 확인 뒤 등록"],

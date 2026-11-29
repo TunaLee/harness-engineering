@@ -107,7 +107,7 @@ def slides():
                   ["노션", "<code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code> → <code>/mcp</code> 로그인"],
                   ["Gmail", "Cloud 콘솔 「개인용 빠른 설정」으로 OAuth 클라이언트 → 등록"],
                   ["구글 드라이브", "Cloud 콘솔에서 OAuth 클라이언트를 만든 뒤 등록"]])
-              + note("실습", "가장 가벼운 노션으로 · 막히면 <code>labs/meeting_agent/원본/</code>"), t),
+              + note("실습", "가장 가벼운 노션으로 · 막히면 <code>labs/team_board/원본/</code>"), t),
         # ── 등록 · 확인 ──
         light("노션 MCP 등록 순서", code("터미널 · 한 번만", esc("claude mcp add --transport http notion https://mcp.notion.com/mcp"))
               + viz2.tiles([("① 등록", "위 명령 한 줄 · 또는 Claude에게 요청"), ("② 로그인", "/mcp → notion → 브라우저 로그인"),
@@ -123,7 +123,7 @@ def slides():
         light("회사 계정 연결 제한", viz2.tiles([
             ("관리자 허용 요청", "워크스페이스의 외부 연결 허용"), ("개인 공간으로 복제", "읽을 페이지만 복제해 연결"), ("내보내기 파일", "Markdown으로 받아 폴더에")], 3)
               + code("막혔을 때 쓰는 폴더 · 같은 회의록", esc(
-                  "labs/meeting_agent/원본/\n"
+                  "labs/team_board/원본/\n"
                   "├── 2026-11-03_주간회의.md\n"
                   "├── 2026-11-05_프로모션회의.md\n"
                   "└── 2026-11-10_주간회의.md"))
@@ -151,7 +151,7 @@ def slides():
               [("목표", "노션의 회의록을 읽어 할 일 뽑기"), ("입력", "어느 페이지인지 · 제목 · 날짜"), ("산출물", "할 일 · 담당 · 기한"), ("하지 말 것", "노션에 쓰기 · 페이지 수정")],
               ["노션 MCP", "읽기만", "쓰기 도구 막기", "/mcp"],
               ["<code>/mcp</code> 에 notion 연결 표시", "답 위 노션 호출 표시", "쓰기 도구가 막혔는가", "페이지를 바꾸지 않았는가"],
-              "회사 노션이 막혔으면 <code>labs/meeting_agent/원본/</code> 으로 계속"),
+              "회사 노션이 막혔으면 <code>labs/team_board/원본/</code> 으로 계속"),
         _ba("실습 3 결과 비교", t,
            "회의록 내용을 복사해 대화창에 붙여 넣음\n노션 쓰기 도구도 열려 있음",
            "「11/10 회의록 정리해 줘」 → notion-search · notion-fetch 호출\n쓰기 요청 → deny 규칙으로 거부",
