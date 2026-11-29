@@ -78,7 +78,7 @@ def _files_slide():
         return (f'<a class="v3dLf" href="{site}{f}" target="_blank" rel="noopener" download>{f}</a>'
                 f'<span class="v3dLw">{where}</span><span>{what}</span>'
                 f'<a class="v3dLu" href="{site}{f}" target="_blank" rel="noopener">{site}{f}</a>')
-    return light("실습 2 · 3단계 실습 파일 받기",
+    return light("실습 2 · 4단계 실습 파일 받기",
         '<div class="v3dL">' + row("team_board.zip", "3 ~ 7장", "팀 업무 협업 툴 · MCP 서버 · 테스트")
         + '</div>'
         + '<div class="v3dF"><span><b>1 · 받기</b>파일 이름 클릭</span><span><b>2 · 압축 풀기</b>바탕화면 등 아무 곳</span>'
@@ -95,7 +95,7 @@ def setup_slides():
                     req="이 폴더 실행에 필요한 것 세팅하고 켜 줘")
     return [
         lab("2", "실습 환경 준비", T, "VS Code 에서 실습 폴더를 열고 Claude Code 와 협업 툴을 켠다",
-            [_go("VS Code", VSURL) + " 설치 · " + _go("Claude Code 확장", EXTURL), _go("team_board.zip", DLURL) + " 받기 · 압축 풀기",
+            [_go("VS Code", VSURL) + " 설치 · " + _go("Claude Code 확장", EXTURL), "Claude Code 로그인 · Claude.ai 구독", _go("team_board.zip", DLURL) + " 받기 · 압축 풀기",
              "VS Code 로 폴더 열기 · 신뢰", "협업 툴 켜기 · Claude 에게 부탁 또는 터미널"],
             ["브라우저에 협업 툴 화면", "Claude Code 패널이 열림"], files=_go("team_board.zip", DLURL)),
         _step(1, "VS Code 설치", _annot("lab12_vscode_dl.webp", "VS Code 다운로드 화면", [("①", 25, 36, 30, 23), ("②", 57, 36, 30, 23)]),
@@ -104,12 +104,16 @@ def setup_slides():
         _step(2, "Claude Code 확장", _annot("lab12_market.webp", "Marketplace · Claude Code for VS Code", [("①", 20, 46, 14, 13)]),
               [("확장 보기", "macOS ⇧⌘X · Windows Ctrl+Shift+X"), ("검색", _go("Claude Code · Anthropic", EXTURL)), ("① 설치", "Install")],
               "VS Marketplace · Claude Code"),
+        _step(3, "Claude Code 로그인", _annot("lab12_login.webp", "Claude Code 로그인 화면", [("①", 5.4, 26.1, 86.2, 7.6)]),
+              [("열기", "편집기 오른쪽 위 Spark 아이콘"), ("① Claude.ai Subscription", "Pro · Max · Team · Enterprise 계정 → 브라우저에서 승인"),
+               ("Anthropic Console", "API 사용량만큼 과금 · 회사 API 계정"), ("무료 플랜", "로그인 불가")],
+              "처음 한 번 · 로그인 뒤 패널에 입력창"),
         *_win_slides(),
         _files_slide(),
-        _step(4, "폴더 열기 · 신뢰", _annot("lab12_trust.webp", "폴더 신뢰 확인 창", [("①", 17, 80, 40, 8)]),
+        _step(5, "폴더 열기 · 신뢰", _annot("lab12_trust.webp", "폴더 신뢰 확인 창", [("①", 17, 80, 40, 8)]),
               [("열기", "File → Open Folder → team_board<br/>macOS ⌘O · Windows Ctrl+K → Ctrl+O"), ("① 신뢰", "Yes, I trust the authors"),
                ("확인", "왼쪽 탐색기에 app · server.py · .mcp.json")], "VS Code 문서 (Microsoft) · CC BY 3.0"),
-        _step(5, "협업 툴 켜기", run,
+        _step(6, "협업 툴 켜기", run,
               [("방법 ① Claude 에게", "「실행에 필요한 것 세팅하고 켜 줘」 → 설치 · 실행 허용"),
                ("Python 이 없으면", "Claude 가 확인 · 내 PC 에 맞는 설치 명령 · 허용은 사람이"),
                ("방법 ② 터미널", "Terminal → New Terminal → <code>python3 server.py</code>"),
