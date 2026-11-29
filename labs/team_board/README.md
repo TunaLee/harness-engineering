@@ -25,7 +25,7 @@
 | 6-1 · Sub Agent | 회의록 셋을 Sub Agent 셋이 동시에 읽고 메인은 표만 합침 | `.claude/agents/meeting-reader.md` |
 | 6-2 · 내 Agent | 결과 검토 · 담당자별 현황 · 회의 준비 · 개인정보 점검 중 하나 → 맡길 단위 · 도구 · 돌려받을 것을 정해 Agent 로 | `.claude/agents/<내가 정한 이름>.md` |
 | 7 · 멀티에이전트 오케스트레이션 | 피드백.md 읽기 → Harness(revfactory/harness) skills 를 프로젝트에 설치 → 피드백.md 반영할 개발팀 하네스 구성 요청 → 만들어진 Agent · Skill 확인 → 개발 실행 · 계획 승인 · E2E | `.claude/agents/` · `.claude/skills/` (Harness 생성) · `tests/e2e/` |
-| 8 · 설계서 → 업무 하네스 | 설계서.md 의 판단 기준 · 절대 안 됨 두 칸 채우기 → 설계서 대로 업무 하네스 구성 요청(Harness) → 11/10 회의록 정리 실행 | `.claude/agents/` · `skills/` · `out/회의록_정리_*.md` |
+| 8 · 회의록 업무 하네스 | 매주 회의록을 정리하는 업무 하네스를 구성해줘(Harness) → 만들어진 Agent · Skill · 규칙 읽기 → 11/10 회의록 정리 실행 | `.claude/agents/` · `skills/` · `out/회의록_정리_*.md` |
 
 더 해 볼 Hook 예 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
 4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-to-tasks` · `channel-digest` · `due-check` Skill
