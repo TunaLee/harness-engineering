@@ -126,6 +126,11 @@ code = explain.prompt
 REPO = "https://github.com/TunaLee/posco-dx/tree/main/labs"
 
 
+def _gh(u):
+    """GitHub 저장소 링크 · 공개 하네스 마켓플레이스."""
+    return f'<a class="dl" href="https://github.com/{u}" target="_blank" rel="noopener">github.com/{u}</a>'
+
+
 def table(head, rows):
     th = "".join(f"<th>{h}</th>" for h in head)
     tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -930,7 +935,7 @@ def ch4():
             ("하네스 입은 모델", "규칙 · 역할 · 절차 · 강제로 품질 고정", []),
             ("플러그인", "Skill · 명령 · Agent · Hook 묶음을 한 줄 설치", []),
         ]), "Ch3"),
-        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제'), ('Everything Claude Code', 'Agent · Skill · Hook 묶음'), ('wshobson/agents', '여러 도구 공용 마켓'), ('claude-flow', '코드로 짜는 다수 Agent'), ('공식 플러그인 마켓', 'Anthropic 공식')], 3)
+        light("많이 쓰는 공개 하네스", viz2.tiles([('Superpowers', '설계 → 계획 → TDD → 리뷰 강제<br/>' + _gh('obra/superpowers')), ('Harness', 'Agent 팀 · Skill 설계 · 메타 하네스<br/>' + _gh('revfactory/harness')), ('Everything Claude Code', 'Agent · Skill · Hook 묶음<br/>' + _gh('affaan-m/ECC')), ('wshobson/agents', '여러 도구 공용 마켓<br/>' + _gh('wshobson/agents')), ('ruflo · 옛 claude-flow', '코드로 짜는 다수 Agent<br/>' + _gh('ruvnet/ruflo')), ('공식 플러그인 마켓', 'Anthropic 공식<br/>' + _gh('anthropics/claude-plugins-official'))], 3)
               + note("고르는 기준", "내 업무 흐름과 맞는가 · 강제 vs 선택 · 토큰 비용"), "Ch3"),
         light("Superpowers 설치와 Skill", code("Claude Code", sp), "Ch3"),
         light("TDD (테스트 주도 개발)", two(
