@@ -62,9 +62,11 @@ def _files_slide():
 
 def setup_slides():
     """2장 실습 환경 — VS Code · 확장 · 실습 파일 · 폴더 열기 · Claude Code · 앱 실행."""
-    run = bg1._term([(.3, "dot", "● 협업 툴 서버를 켤게", "판단"), (.7, "tool", "  ⎿ Bash python3 server.py · 백그라운드", "도구"),
-                     (1.1, "tool", "  ⎿ 팀 업무 협업 툴 · http://127.0.0.1:8800", ""),
-                     (1.5, "done", "✓ 켜 뒀어. 브라우저에서 http://127.0.0.1:8800", "")], sp, head="Claude Code · team_board", req="협업 툴 서버 켜 줘")
+    run = bg1._term([(.3, "dot", "● 먼저 Python 이 있는지 볼게", "판단"), (.6, "tool", "  ⎿ Bash python3 --version → 없음", "도구"),
+                     (.9, "dot", "● Python 3.12 설치 · 명령은 허용 뒤 실행", "확인"), (1.2, "tool", "  ⎿ 설치 끝 · Python 3.12", "도구"),
+                     (1.5, "tool", "  ⎿ Bash python3 server.py · 백그라운드", "도구"),
+                     (1.8, "done", "✓ 켜 뒀어. 브라우저에서 http://127.0.0.1:8800", "")], sp, head="Claude Code · team_board",
+                    req="이 폴더 실행에 필요한 것 세팅하고 켜 줘")
     return [
         lab("2", "실습 환경 준비", T, "VS Code 에서 실습 폴더를 열고 Claude Code 와 협업 툴을 켠다",
             [_go("VS Code", VSURL) + " 설치 · " + _go("Claude Code 확장", EXTURL), _go("team_board.zip", DLURL) + " 받기 · 압축 풀기",
@@ -84,8 +86,10 @@ def setup_slides():
               [("① 열기", "편집기 오른쪽 위 Spark 아이콘"), ("로그인", "Claude 계정 · 브라우저 인증 · 처음 한 번"), ("요금제", "Pro 이상 · Free 는 로그인에서 막힘")],
               "Claude Code 문서 · VS Code"),
         _step(6, "협업 툴 켜기", run,
-              [("방법 ① Claude 에게", "「협업 툴 서버 켜 줘」 → 명령 실행 허용"), ("방법 ② 터미널", "Terminal → New Terminal → <code>python3 server.py</code>"),
-               ("브라우저", _go("http://127.0.0.1:8800", "http://127.0.0.1:8800")), ("준비물", "Python 3.10 이상 · Node.js 18 이상(7장)")],
+              [("방법 ① Claude 에게", "「실행에 필요한 것 세팅하고 켜 줘」 → 설치 · 실행 허용"),
+               ("Python 이 없으면", "Claude 가 확인 · 내 PC 에 맞는 설치 명령 · 허용은 사람이"),
+               ("방법 ② 터미널", "Terminal → New Terminal → <code>python3 server.py</code>"),
+               ("브라우저", _go("http://127.0.0.1:8800", "http://127.0.0.1:8800"))],
               "Claude 가 켠 서버는 Claude Code 를 닫으면 함께 꺼짐 · 다시 부탁", "주의"),
     ]
 

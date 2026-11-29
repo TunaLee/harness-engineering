@@ -10,6 +10,7 @@
 
 1. Python 3.10 이상 · Node.js 18 이상 · Claude Code
 2. 이 폴더를 VS Code 로 열고 `python3 server.py` (Windows 는 `python`) → http://127.0.0.1:8800
+   - 터미널이 낯설거나 Python 이 없으면 Claude Code 에 「이 폴더 실행에 필요한 것 세팅하고 켜 줘」 → 설치 · 실행 명령은 확인하고 허용
 3. Claude Code 를 이 폴더에서 켜면 `.mcp.json` 의 `team-board` 서버를 쓸지 묻는다 → 승인 → `/mcp` 에 보이면 연결됨
 4. E2E 테스트용: `npm install` · `npx playwright install chromium`
 
