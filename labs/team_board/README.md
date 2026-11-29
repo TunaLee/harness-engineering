@@ -19,7 +19,7 @@
 |---|---|---|
 | 3-1 · MCP 만들기 | MCP 없이 이준호 할 일 · 11/17 일정 물어보기 → 필요한 읽기 · 쓰기 도구를 함께 정해 `MCP_도구.md` 에 채움 → MCP 서버 만들고 연결 → 다시 켜기 · 승인 → 같은 질문 | `mcp_server.py` · `.mcp.json` · MCP 전후 차이 |
 | 3-2 · 공개 MCP | "Microsoft Learn MCP 서버 연결해 줘" → 다시 켜기 · 승인 → Teams 녹화 삭제 기한 물어보기 | `/mcp` 에 microsoft-learn · 답 120일 + 출처 링크 |
-| 4-1 · Skill | 반복 업무(회의록 → 할 일 등록)를 Skill 없이 한 번 → 매번 붙인 설명을 Skill 로 | `.claude/skills/meeting-to-tasks/` |
+| 4-1 · Skill | 할 일 · 최근 회의록을 한 화면으로 보는 브리핑 프롬프트를 쓰고 다듬기 → 회의마다 붙여 넣던 프롬프트를 Skill 로 | `out/회의-브리핑.html` · `.claude/skills/meeting-brief/` |
 | 4-2 · 내 Skill | 주간 보고 · 회의 준비 · 채널 정리 · 기한 점검 중 하나 → Skill 없이 한 번 → 판단 기준을 정해 Skill 로 | `.claude/skills/<내가 정한 이름>/` |
 | 5-1 · Hook | DB 쓰기 막기 — 회의록 수정 거부 · 할 일 삭제는 확인 | `.claude/settings.json` · `hooks/guard.py` |
 | 5-2 · 내 Hook | 전화번호 저장 거부 · 완료 처리 확인 · 근거 열 점검 · 끝 알림 중 하나 → 언제 · 무엇을 · 막을지 정해 Hook 으로 | `.claude/hooks/<내가 정한 이름>.py` |
@@ -29,7 +29,7 @@
 | 8 · 설계서 | 협업 툴 회의록 3개를 보고 설계 질문 7칸을 먼저 채움 → 빈 칸만 Claude 에게 → 설계서 | `out/설계서.md` |
 
 5-2 예시 답 (solution/dot_claude/hooks/ 에 있음 · 파일 맨 위에 settings.json 등록 예) — `no_phone.py` · `done_ask.py` · `check_table.py` · `notify.py`
-4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-prep` · `channel-digest` · `due-check` Skill
+4-2 예시 답 (solution 에 있음) — `weekly-report` · `meeting-to-tasks` · `channel-digest` · `due-check` Skill
 6-2 예시 답 (solution 에 있음) — `notes-checker` · `owner-status` · `event-prep` · `privacy-checker` Agent
 더 해 볼 것 — `code-reviewer` Agent (7장 뒤)
 

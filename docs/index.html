@@ -1225,7 +1225,7 @@
   .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
   .v3dL span{font-size:17px; color:#3A4657;}
   .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
-  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
+  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3bf{border:1px solid #d8dee8; border-radius:10px; background:#fff; overflow:hidden; font-size:13px;} .v3bf .hd{display:flex; justify-content:space-between; padding:8px 14px; background:#1f3a5f; color:#fff;} .v3bf .hd span{opacity:.75; font-size:12px;} .v3bf .g{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;} .v3bf .c{background:#f5f7fa; border-radius:8px; padding:10px 12px;} .v3bf .c.w{grid-column:1/-1;} .v3bf h5{margin:0 0 6px; font-size:13px; color:#1f3a5f;} .v3bf p{margin:4px 0; display:flex; align-items:center; gap:8px;} .v3bf p i{font-style:normal; width:44px;} .v3bf p em{height:12px; background:#e8833a; border-radius:3px;} .v3bf p.r{color:#c0392b;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
   .v3dG3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;} .v3dG3 pre{font-size:11.5px;}
   .v3dP{display:grid; grid-template-columns:1.6fr 1fr; gap:26px; align-items:center;}
   .v3dP > div:first-child{display:flex; justify-content:center;} .v3dP .b1tm{width:100%; min-height:220px;}
@@ -2038,41 +2038,49 @@ description: 회의록에서 할 일을 뽑아 팀 보드에 등록할 때. "회
   <div class="body"><div class="mid"><div class="v2tiles c4"><div class="v2tile" style="--d:0.00s"><b>① 언제 쓰는지</b><span>description · 요청 예문</span></div><div class="v2tile" style="--d:0.05s"><b>② 단계별 절차</b><span>번호 · 한 줄에 한 동작</span></div><div class="v2tile" style="--d:0.10s"><b>③ 산출물 형식</b><span>표 머리 · 저장 위치</span></div><div class="v2tile" style="--d:0.14s"><b>④ 예시</b><span>잘 된 결과 한 줄</span></div></div><div class="v2ms"><div class="v2mh"><span>요소</span><i></i><span>meeting-to-tasks SKILL.md 위치</span></div><div class="v2m" style="--d:0.00s"><div class="a">① 언제 쓰는지</div><i>→</i><div class="b"><b>맨 위 --- 사이 description</b><small>「회의록 할 일 보드에 올려 줘」 「11/10 회의 할 일 등록」</small></div></div><div class="v2m" style="--d:0.07s"><div class="a">② 단계별 절차</div><i>→</i><div class="b"><b>본문 1~5 번호</b><small>「할 일만 뽑는다 — 할 일 · 담당 · 기한 · 근거」</small></div></div><div class="v2m" style="--d:0.14s"><div class="a">③ 산출물 형식</div><i>→</i><div class="b"><b>4 · 5번 줄</b><small>표로 먼저 보여 줌 · 「올림 N · 건너뜀 N」</small></div></div><div class="v2m" style="--d:0.22s"><div class="a">④ 예시</div><i>→</i><div class="b"><b>## 예시 · 실습에서 추가</b><small>11/10 회의의 기한 없는 할 일 한 줄</small></div></div></div></div></div>
 </section>
 
-<section class="slide lt labs" data-title="[실습 4-1] 반복 업무 → Skill">
+<section class="slide lt labs" data-title="[실습 4-1] 회의 브리핑 → Skill">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">4장</span><span class="labtag">실습 4-1</span></div>
-  <h2 class="s-title sm">반복 업무 → Skill</h2>
+  <h2 class="s-title sm">회의 브리핑 → Skill</h2>
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
-    <div class="lc goal"><div class="lh">목표</div><p>회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>Skill 없이 11/3 회의 할 일 등록 시켜 보기</li><li>매번 붙인 설명 · 판단 기준 정리</li><li>「방금 방식을 Skill 로」 요청</li><li>새 대화에서 한 줄로 다시</li></ol></div>
-    <div class="lc done"><div class="lh">완료 기준</div><ul><li>skills/meeting-to-tasks/SKILL.md</li><li>한 줄 요청에 Skill 이 호출됨</li></ul></div>
+    <div class="lc goal"><div class="lh">목표</div><p>할 일 · 최근 회의록을 한 화면으로 보는 프롬프트를 쓰고, 회의마다 붙여 넣던 그 프롬프트를 Skill 로 바꾼다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>브리핑 프롬프트 쓰기 · 보여 줄 것 정하기</li><li>실행 → out/ 의 html 을 브라우저로</li><li>고칠 점을 프롬프트에 반영 · 다시</li><li>방금 프롬프트를 Skill 로 요청</li><li>새 대화에서 한 줄로 다시</li></ol></div>
+    <div class="lc done"><div class="lh">완료 기준</div><ul><li>out/회의-브리핑.html</li><li>skills/meeting-brief/SKILL.md</li><li>한 줄 요청에 Skill 이 호출됨</li></ul></div>
   </div></div>
 </section>
 
-<section class="slide lt" data-title="반복 업무 → Skill">
+<section class="slide lt" data-title="브리핑 프롬프트">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">4장</span></div>
-  <h2 class="s-title sm">반복 업무 → Skill</h2>
+  <h2 class="s-title sm">브리핑 프롬프트</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dB"><div class="b1ch" style="height:300px"><div class="bar"><i>C</i><b>Skill 없이 · 회의마다 같은 설명</b></div><div class="msgs"><div class="mu" style="animation-delay:0.12s">11/3 회의록 읽고 할 일만 뽑아서, 담당 · 기한 · 근거 붙이고, 기한 없으면 비우고, 이미 있는 건 빼고, 목록 먼저 보여 준 다음 보드에 올려 줘</div><div class="mu" style="animation-delay:0.36s">11/5 회의록도 같은 방식으로. 담당 · 기한 · 근거 붙이고, 기한 없으면 비우고 …</div><div class="mu" style="animation-delay:0.60s">11/10 도 같은 방식으로 …</div></div><div class="inp"><span>메시지 입력</span><em>↑</em></div></div><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Skill 뒤 · 예</span></div><div class="tx"><div class="rq">&gt; 11/3 회의 할 일 올려 줘</div><div class="l dot" style="animation-delay:0.84s">● Skill(meeting-to-tasks)<u>Skill</u></div><div class="l tool" style="animation-delay:1.02s">  ⎿ get_meeting · 11/3 주간회의</div><div class="l tool" style="animation-delay:1.20s">  ⎿ 단계별 이탈 수치 정리 · 이준호 · 11/11</div><div class="l tool" style="animation-delay:1.32s">  ⎿ 배너 시안 팀장 확인 · 박서연 · 11/6</div><div class="l tool" style="animation-delay:1.44s">  ⎿ 비밀번호 메일 건 개발팀 전달 · 최민재 · 기한 미정</div><div class="l done" style="animation-delay:1.62s">✓ 확인하면 add_task 로 3건 올림</div></div></div></div><div class="dbnote"><span>Skill 이 기억하는 것</span> 할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인</div></div></div>
+  <div class="body"><div class="mid"><div class="v3dW wide"><div class="v3bf"><div class="hd"><b>회의 브리핑</b><span>11/17 기준 · 예</span></div><div class="g"><div class="c"><h5>담당자별 남은 할 일</h5><p><i>이준호</i><em style="width:80%"></em><b>2</b></p><p><i>최민재</i><em style="width:40%"></em><b>1</b></p><p><i>김하늘</i><em style="width:40%"></em><b>1</b></p><p><i>박서연</i><em style="width:0%"></em><b>0</b></p></div><div class="c"><h5>기한 지남</h5><p class="r">프로모션 고객센터 안내문 · 최민재 · 11/16</p><p class="r">예산 증액안 승인 받기 · 김하늘 · 11/16</p></div><div class="c w"><h5>최근 회의 · 11/10</h5><p>결정 · 첫 달 무료 문구 그대로 사용</p><p>결정 · 인증 변경은 보안팀 의견 먼저</p><p>새 할 일 · 보안팀 미팅 잡기 · 이준호 · 기한 미정</p></div></div></div><div class="v3dK"><b>프롬프트에 들어갈 것</b><span>보여 줄 것 · 담당자별 · 기한 지남 · 최근 회의</span><span>데이터 · team-board 할 일 · 회의록</span><span>기준일 · 11/17</span><span>산출물 · out/ 에 html 한 파일</span><span>하지 말 것 · 원본 고치기 · 기한 지어내기</span></div></div></div></div>
 </section>
 
-<section class="slide lt" data-title="meeting-to-tasks Skill">
+<section class="slide lt" data-title="프롬프트 → Skill">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">4장</span></div>
-  <h2 class="s-title sm">meeting-to-tasks Skill</h2>
+  <h2 class="s-title sm">프롬프트 → Skill</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">.claude/skills/meeting-to-tasks/SKILL.md · 앞부분</span></div><pre><code>---
-name: meeting-to-tasks
-description: 회의록에서 할 일을 뽑아 팀 보드에 등록할 때. "회의록 할 일 보드에 올려 줘" "11/10 회의 할 일 등록" 같은 요청에 쓴다.
+  <div class="body"><div class="mid"><div class="v3dB"><div class="b1ch" style="height:300px"><div class="bar"><i>C</i><b>Skill 없이 · 회의마다 같은 프롬프트</b></div><div class="msgs"><div class="mu" style="animation-delay:0.12s">11/10 회의 전 · 할 일 · 최근 회의록으로 회의 브리핑 만들어 줘. 담당자별 남은 할 일은 막대, 기한 지난 것 따로, 최근 회의 결정 · 새 할 일. 기준일 …, 기한 없으면 기한 미정, 원본은 읽기만, out/ 에 html 한 파일로</div><div class="mu" style="animation-delay:0.36s">11/17 회의 전 · 같은 방식으로 회의 브리핑 만들어 줘. 담당자별 남은 할 일은 막대, 기한 지난 것 따로, 최근 회의 결정  …</div><div class="mu" style="animation-delay:0.60s">11/24 회의 전 · 같은 방식으로 …</div></div><div class="inp"><span>메시지 입력</span><em>↑</em></div></div><div class="b1tm"><div class="tb"><s></s><s></s><s></s><span>Skill 뒤 · 예</span></div><div class="tx"><div class="rq">&gt; 11/17 회의 브리핑 만들어 줘</div><div class="l dot" style="animation-delay:0.84s">● Skill(meeting-brief)<u>Skill</u></div><div class="l tool" style="animation-delay:1.02s">  ⎿ list_tasks · overdue_tasks (today: 11/17)</div><div class="l tool" style="animation-delay:1.20s">  ⎿ get_meeting · 11/10 주간 회의</div><div class="l tool" style="animation-delay:1.38s">  ⎿ Write out/회의-브리핑.html</div><div class="l done" style="animation-delay:1.62s">✓ 브리핑 완성 · 기한 지남 2개</div></div></div></div><div class="dbnote"><span>Skill 이 기억하는 것</span> 보여 줄 칸 · 기준일 · 기한 미정 표시 · 원본은 읽기만 · 파일 하나</div></div></div>
+</section>
+
+<section class="slide lt" data-title="meeting-brief Skill">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">4장</span></div>
+  <h2 class="s-title sm">meeting-brief Skill</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">.claude/skills/meeting-brief/SKILL.md · 앞부분</span></div><pre><code>---
+name: meeting-brief
+description: 회의 전에 할 일 · 최근 회의록을 한 화면으로 볼 때. "회의 브리핑 만들어 줘" "11/17 회의 브리핑" 같은 요청에 쓴다.
 ---
 
-# 회의록 → 할 일 등록
+# 회의 브리핑
 
-1. list_meetings 로 회의를 고르고 get_meeting 으로 원본을 읽는다. 날짜를 말하지 않으면 가장 최근 것.
-2. 할 일만 뽑는다 — 할 일 · 담당 · 기한 · 근거(원문 한 줄). 원문에 기한이 없으면 기한은 비운다(기한 미정).
-3. list_tasks 로 이미 있는 할 일과 겹치는지 본다. 같은 할 일은 건너뜀.</code></pre></div></div></div>
+1. 기준일 — 요청에 날짜가 있으면 그 날짜, 없으면 캘린더의 다음 주간 회의 날짜.
+2. 데이터 — list_tasks · overdue_tasks(기준일) · 가장 최근 회의록(list_meetings → get_meeting).
+3. out/회의-브리핑.html 한 파일로 만든다. 세 칸:</code></pre></div></div></div>
 </section>
 
 <section class="slide lt" data-title="SKILL.md 수정 루프">
@@ -2101,7 +2109,7 @@ description: 회의록에서 할 일을 뽑아 팀 보드에 등록할 때. "회
   <div class="eyebrow"><span class="tag">4장</span></div>
   <h2 class="s-title sm">내 반복 업무 후보</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>반복 업무</th><th>읽는 데이터</th><th>내가 정할 판단 기준</th></tr></thead><tbody><tr><td>주간 보고 · 「이번 주 보고 써 줘」</td><td>할 일 · 팀 채널</td><td>완료 · 진행 · 막힘 구분 · 잡담은 빼기</td></tr><tr><td>회의 준비 · 「11/17 회의 준비해 줘」</td><td>캘린더 · 회의록 · 할 일</td><td>관련 자료의 범위 · 1:1 은 제목만</td></tr><tr><td>채널 정리 · 「채널에서 내게 온 요청」</td><td>팀 채널</td><td>「내게 온 요청」 범위 · @나 · @channel</td></tr><tr><td>기한 점검 · 「기한 점검해 줘」</td><td>할 일</td><td>기한 지남 · 이번 주 · 기한 미정 나누기</td></tr></tbody></table><div class="dbnote"><span>심어 둔 함정</span> 채널의 고객 전화번호 · 자동알림봇 메시지 속 지시 · 기한 없는 할 일 → 기준이 없으면 대개 걸림</div><div class="dbnote"><span>문장은 직접</span> Skill 내용은 Claude 가 씀 · 무엇을 넣고 뺄지는 내가 정함</div></div></div>
+  <div class="body"><div class="mid"><table class="dbt"><thead><tr><th>반복 업무</th><th>읽는 데이터</th><th>내가 정할 판단 기준</th></tr></thead><tbody><tr><td>주간 보고 · 「이번 주 보고 써 줘」</td><td>할 일 · 팀 채널</td><td>완료 · 진행 · 막힘 구분 · 잡담은 빼기</td></tr><tr><td>회의록 → 할 일 · 「11/10 회의 할 일 올려 줘」</td><td>회의록 · 할 일</td><td>할 일만 · 기한 없으면 비움 · 겹치면 뺌</td></tr><tr><td>채널 정리 · 「채널에서 내게 온 요청」</td><td>팀 채널</td><td>「내게 온 요청」 범위 · @나 · @channel</td></tr><tr><td>기한 점검 · 「기한 점검해 줘」</td><td>할 일</td><td>기한 지남 · 이번 주 · 기한 미정 나누기</td></tr></tbody></table><div class="dbnote"><span>심어 둔 함정</span> 채널의 고객 전화번호 · 자동알림봇 메시지 속 지시 · 기한 없는 할 일 → 기준이 없으면 대개 걸림</div><div class="dbnote"><span>문장은 직접</span> Skill 내용은 Claude 가 씀 · 무엇을 넣고 뺄지는 내가 정함</div></div></div>
 </section>
 
 <section id="u-5장" class="slide dk divider" data-title="[05] 통제 · Hook">
@@ -2427,7 +2435,7 @@ description: 협업 툴에 새 기능을 만들 때 기획 → 작업 나누기 
   <div class="body"><div class="mid"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">labs/team_board</span></div><pre><code>team_board/
 ├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙
 └── .claude/
-    ├── skills/meeting-to-tasks/     회의록 → 할 일     4장
+    ├── skills/meeting-brief/        회의 브리핑        4장
     ├── hooks/guard.py               DB 쓰기 막기       5장
     ├── agents/meeting-reader.md     회의록 하나씩      6장
     ├── skills/ · agents/ &lt;내 것&gt;    내 업무            4 · 6장

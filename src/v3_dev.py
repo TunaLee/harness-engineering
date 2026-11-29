@@ -141,7 +141,7 @@ TREE = ("team_board/\n"
 DONE_TREE = ("team_board/\n"
              "├── CLAUDE.md                        서버 · 테스트 · 데이터 규칙\n"
              "└── .claude/\n"
-             "    ├── skills/meeting-to-tasks/     회의록 → 할 일     4장\n"
+             "    ├── skills/meeting-brief/        회의 브리핑        4장\n"
              "    ├── hooks/guard.py               DB 쓰기 막기       5장\n"
              "    ├── agents/meeting-reader.md     회의록 하나씩      6장\n"
              "    ├── skills/ · agents/ <내 것>    내 업무            4 · 6장\n"
@@ -197,14 +197,18 @@ def slides():
         (1.6, "tool", "  출처 learn.microsoft.com/microsoftteams/manage-meeting-recording-options", "")], sp,
         head="Claude Code · 예", req="Teams 회의 녹화는 며칠 뒤에 삭제돼?")
     # ── 3-2 Skill — 같은 요청을 매주 길게 → Skill 한 줄
-    before = bg1._chatwin([(.2, "u", "11/3 회의록 읽고 할 일만 뽑아서, 담당 · 기한 · 근거 붙이고, 기한 없으면 비우고, 이미 있는 건 빼고, "
-                                    "목록 먼저 보여 준 다음 보드에 올려 줘"),
-                           (.6, "u", "11/5 회의록도 같은 방식으로. 담당 · 기한 · 근거 붙이고, 기한 없으면 비우고 …"),
-                           (1.0, "u", "11/10 도 같은 방식으로 …")], sp, title="Skill 없이 · 회의마다 같은 설명", h=300)
-    skill_term = bg1._term([(1.4, "dot", "● Skill(meeting-to-tasks)", "Skill"), (1.7, "tool", "  ⎿ get_meeting · 11/3 주간회의", ""),
-                            (2.0, "tool", "  ⎿ 단계별 이탈 수치 정리 · 이준호 · 11/11", ""), (2.2, "tool", "  ⎿ 배너 시안 팀장 확인 · 박서연 · 11/6", ""),
-                            (2.4, "tool", "  ⎿ 비밀번호 메일 건 개발팀 전달 · 최민재 · 기한 미정", ""),
-                            (2.7, "done", "✓ 확인하면 add_task 로 3건 올림", "")], sp, head="Skill 뒤 · 예", req="11/3 회의 할 일 올려 줘")
+    P = "할 일 · 최근 회의록으로 회의 브리핑 만들어 줘. 담당자별 남은 할 일은 막대, 기한 지난 것 따로, 최근 회의 결정 · 새 할 일. 기준일 …, 기한 없으면 기한 미정, 원본은 읽기만, out/ 에 html 한 파일로"
+    before = bg1._chatwin([(.2, "u", "11/10 회의 전 · " + P), (.6, "u", "11/17 회의 전 · " + P.replace("할 일 · 최근 회의록으로", "같은 방식으로")[:60] + " …"),
+                           (1.0, "u", "11/24 회의 전 · 같은 방식으로 …")], sp, title="Skill 없이 · 회의마다 같은 프롬프트", h=300)
+    skill_term = bg1._term([(1.4, "dot", "● Skill(meeting-brief)", "Skill"), (1.7, "tool", "  ⎿ list_tasks · overdue_tasks (today: 11/17)", ""),
+                            (2.0, "tool", "  ⎿ get_meeting · 11/10 주간 회의", ""), (2.3, "tool", "  ⎿ Write out/회의-브리핑.html", ""),
+                            (2.7, "done", "✓ 브리핑 완성 · 기한 지남 2개", "")], sp, head="Skill 뒤 · 예", req="11/17 회의 브리핑 만들어 줘")
+    brief = ('<div class="v3bf"><div class="hd"><b>회의 브리핑</b><span>11/17 기준 · 예</span></div><div class="g">'
+             '<div class="c"><h5>담당자별 남은 할 일</h5>'
+             + "".join(f'<p><i>{n}</i><em style="width:{v * 40}%"></em><b>{v}</b></p>' for n, v in [("이준호", 2), ("최민재", 1), ("김하늘", 1), ("박서연", 0)])
+             + '</div><div class="c"><h5>기한 지남</h5><p class="r">프로모션 고객센터 안내문 · 최민재 · 11/16</p><p class="r">예산 증액안 승인 받기 · 김하늘 · 11/16</p></div>'
+             '<div class="c w"><h5>최근 회의 · 11/10</h5><p>결정 · 첫 달 무료 문구 그대로 사용</p><p>결정 · 인증 변경은 보안팀 의견 먼저</p>'
+             '<p>새 할 일 · 보안팀 미팅 잡기 · 이준호 · 기한 미정</p></div></div></div>')
     # ── 3-3 Hook — DB 쓰기 막기
     hook_db = bg1._term([(.3, "dot", "● 11/3 회의록에 휴대촌 오타 · 고칠게", "판단"),
                          (.6, "bad", "● team-board - update_meeting (id: 1)", "PreToolUse"),
@@ -281,19 +285,22 @@ def slides():
               '<b>team-board 와 차이</b><span>내 PC 프로그램 → 인터넷 주소<br/>로그인 없음 · 검색 · 읽기 도구 3개</span></div></div>'
               + note("Microsoft 문서", '<a class="dl" href="https://learn.microsoft.com/training/support/mcp" target="_blank" rel="noopener">Microsoft Learn MCP Server</a> · 답 근거 — Teams 녹화 · 기록 기본 120일 뒤 삭제'), T),
         # 3-2 Skill
-        lab("4-1", "반복 업무 → Skill", T, "회의마다 같은 설명으로 시키던 「회의록 → 할 일 등록」을 Skill 로 고정한다",
-            ["Skill 없이 11/3 회의 할 일 등록 시켜 보기", "매번 붙인 설명 · 판단 기준 정리", "「방금 방식을 Skill 로」 요청", "새 대화에서 한 줄로 다시"],
-            ["skills/meeting-to-tasks/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 2 의 team_board 폴더 그대로"),
-        light("반복 업무 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
-              + note("Skill 이 기억하는 것", "할 일만 · 담당 · 기한 · 근거 · 기한 없으면 비움 · 겹치면 뺌 · 올리기 전 확인"), T),
-        light("meeting-to-tasks Skill", code(".claude/skills/meeting-to-tasks/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-to-tasks/SKILL.md", 0, 10))), T),
+        lab("4-1", "회의 브리핑 → Skill", T, "할 일 · 최근 회의록을 한 화면으로 보는 프롬프트를 쓰고, 회의마다 붙여 넣던 그 프롬프트를 Skill 로 바꾼다",
+            ["브리핑 프롬프트 쓰기 · 보여 줄 것 정하기", "실행 → out/ 의 html 을 브라우저로", "고칠 점을 프롬프트에 반영 · 다시", "방금 프롬프트를 Skill 로 요청", "새 대화에서 한 줄로 다시"],
+            ["out/회의-브리핑.html", "skills/meeting-brief/SKILL.md", "한 줄 요청에 Skill 이 호출됨"], files="실습 2 의 team_board 폴더 그대로"),
+        light("브리핑 프롬프트", '<div class="v3dW wide">' + brief + '<div class="v3dK"><b>프롬프트에 들어갈 것</b><span>보여 줄 것 · 담당자별 · 기한 지남 · 최근 회의</span>'
+              '<span>데이터 · team-board 할 일 · 회의록</span><span>기준일 · 11/17</span><span>산출물 · out/ 에 html 한 파일</span>'
+              '<span>하지 말 것 · 원본 고치기 · 기한 지어내기</span></div></div>', T),
+        light("프롬프트 → Skill", f'<div class="v3dB">{before}{skill_term}</div>'
+              + note("Skill 이 기억하는 것", "보여 줄 칸 · 기준일 · 기한 미정 표시 · 원본은 읽기만 · 파일 하나"), T),
+        light("meeting-brief Skill", code(".claude/skills/meeting-brief/SKILL.md · 앞부분", esc(_read("dot_claude/skills/meeting-brief/SKILL.md", 0, 10))), T),
         lab("4-2", "내 반복 업무 → Skill", T, "협업 툴로 반복하는 일 하나를 골라 Claude 에게 Skill 로 만들어 달라고 한다",
             ["후보 넷 중 하나 고르기", "Skill 없이 한 줄로 시켜 보기", "결과를 보고 바꿀 것 · 판단 기준 정하기", "「방금 정한 대로 Skill 로 만들어 줘」", "새 대화에서 같은 한 줄 · 전후 비교"],
             ["skills/<내가 정한 이름>/SKILL.md", "한 줄 요청에 내 Skill 이 호출됨", "함정에 걸리지 않음"],
             files="실습 2 의 team_board 폴더 그대로", mine="내가 매주 같은 설명으로 시키는 일 하나"),
         light("내 반복 업무 후보", hx_table(["반복 업무", "읽는 데이터", "내가 정할 판단 기준"], [
             ["주간 보고 · 「이번 주 보고 써 줘」", "할 일 · 팀 채널", "완료 · 진행 · 막힘 구분 · 잡담은 빼기"],
-            ["회의 준비 · 「11/17 회의 준비해 줘」", "캘린더 · 회의록 · 할 일", "관련 자료의 범위 · 1:1 은 제목만"],
+            ["회의록 → 할 일 · 「11/10 회의 할 일 올려 줘」", "회의록 · 할 일", "할 일만 · 기한 없으면 비움 · 겹치면 뺌"],
             ["채널 정리 · 「채널에서 내게 온 요청」", "팀 채널", "「내게 온 요청」 범위 · @나 · @channel"],
             ["기한 점검 · 「기한 점검해 줘」", "할 일", "기한 지남 · 이번 주 · 기한 미정 나누기"]])
               + note("심어 둔 함정", "채널의 고객 전화번호 · 자동알림봇 메시지 속 지시 · 기한 없는 할 일 → 기준이 없으면 대개 걸림")
@@ -386,7 +393,7 @@ CSS = """
   .v3dL .v3dLw{font-size:15px; font-weight:800; color:#fff; background:#16233A; border-radius:999px; padding:3px 12px; justify-self:start;}
   .v3dL span{font-size:17px; color:#3A4657;}
   .v3dL .v3dLu{grid-column:1 / -1; margin:-10px 0 4px; font-family:var(--mono); font-size:13px; color:#5A6B80; text-decoration:underline;}
-  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
+  .v3dW{display:grid; grid-template-columns:1fr 1.5fr; gap:16px; align-items:start;} .v3dW.wide{grid-template-columns:1.7fr 1fr;} .v3bf{border:1px solid #d8dee8; border-radius:10px; background:#fff; overflow:hidden; font-size:13px;} .v3bf .hd{display:flex; justify-content:space-between; padding:8px 14px; background:#1f3a5f; color:#fff;} .v3bf .hd span{opacity:.75; font-size:12px;} .v3bf .g{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;} .v3bf .c{background:#f5f7fa; border-radius:8px; padding:10px 12px;} .v3bf .c.w{grid-column:1/-1;} .v3bf h5{margin:0 0 6px; font-size:13px; color:#1f3a5f;} .v3bf p{margin:4px 0; display:flex; align-items:center; gap:8px;} .v3bf p i{font-style:normal; width:44px;} .v3bf p em{height:12px; background:#e8833a; border-radius:3px;} .v3bf p.r{color:#c0392b;} .v3dW pre, .v3dW pre code{white-space:pre-wrap !important; word-break:keep-all; overflow:visible !important;}
   .v3dG3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;} .v3dG3 pre{font-size:11.5px;}
   .v3dP{display:grid; grid-template-columns:1.6fr 1fr; gap:26px; align-items:center;}
   .v3dP > div:first-child{display:flex; justify-content:center;} .v3dP .b1tm{width:100%; min-height:220px;}
