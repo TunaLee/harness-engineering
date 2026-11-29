@@ -1237,6 +1237,46 @@
   @keyframes v3dIn{from{opacity:0; transform:scale(1.04)} to{opacity:1; transform:none}}
   @media print{.v3dB2{opacity:1; animation:none}}
   .v3dK .ng,.v3dK em{color:#C0392B; font-style:normal; font-weight:700;}
+
+  /* 2장 · 하네스 적용 범위 (sc) */
+  .scIn{opacity:0; animation:scIn .45s var(--d) forwards;}
+  @keyframes scIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  @media print{.scIn{opacity:1; animation:none}}
+  .scM{display:flex; flex-direction:column; gap:12px;}
+  .scM code{font-family:var(--mono); font-size:13px; color:#3A4657; background:rgba(255,255,255,.7); border-radius:6px; padding:2px 7px; align-self:flex-start;}
+  .scH{display:flex; align-items:baseline; gap:10px;} .scH b{font-size:16px;} .scH span{font-size:13px; color:#5A6B80;}
+  .scOrg{display:flex; align-items:center; gap:14px; border:2px dashed #9AA3B0; border-radius:12px; padding:9px 16px; background:#F4F6F9;}
+  .scOrg b{font-size:16px; color:#16233A;} .scOrg span{font-size:13px; color:#5A6B80; margin-left:auto;}
+  .scPcs{display:grid; grid-template-columns:1.55fr 70px 1fr; gap:0; align-items:stretch;}
+  .scPc h4{margin:0 0 6px; font-size:15px; color:#16233A;}
+  .scU{display:flex; flex-direction:column; gap:7px; border:2px solid #4A86E8; background:#EEF4FD; border-radius:14px; padding:10px 12px;}
+  .scU > .scH b{color:#2F67C2;} .scU.mate{border-color:#9AA3B0; background:#F4F6F9;} .scU.mate > .scH b{color:#5A6B80;}
+  .scRow{display:grid; grid-template-columns:1fr 150px; gap:10px; margin-top:4px;}
+  .scP{display:flex; flex-direction:column; gap:7px; border:2px solid #F28C28; background:#FFF4E8; border-radius:12px; padding:10px 12px;}
+  .scP > .scH b{color:#C76A12;}
+  .scL{display:flex; flex-direction:column; gap:6px; border:2px solid #1E7B45; background:#EAF6EF; border-radius:10px; padding:8px 10px; margin-top:4px;}
+  .scL > .scH b{color:#1E7B45; font-size:15px;}
+  .scO{display:flex; flex-direction:column; justify-content:center; gap:4px; border:2px dashed #9AB8EC; border-radius:12px; padding:10px; text-align:center;}
+  .scO b{font-size:14px; color:#2F67C2;} .scO span{font-family:var(--mono); font-size:13px; color:#3A4657;} .scO em{font-style:normal; font-size:12.5px; color:#5A6B80;}
+  .scGit{display:flex; align-items:center; justify-content:center; gap:4px; padding-top:150px;}
+  .scGit i{flex:1; border-top:3px dotted #F28C28;} .scGit b{font-family:var(--mono); font-size:13px; color:#fff; background:#F28C28; border-radius:6px; padding:2px 6px;}
+  .scU.mate .scP{margin-top:34px;}
+  .scG{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .scCol h4{margin:0 0 10px; font-size:19px; color:#16233A;}
+  .scCap{font-size:12.5px; font-weight:800; color:#8A94A3; margin-bottom:6px; letter-spacing:.02em;}
+  .scCtx{background:#1E1E1E; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:7px;}
+  .scCtx .scCap{color:#8A8A8A;}
+  .scK{display:flex; flex-direction:column; gap:2px; border-left:4px solid #6B7380; padding:5px 10px; background:#2A2A2A; border-radius:4px;}
+  .scK u{text-decoration:none; font-family:var(--mono); font-size:12.5px; color:#A9A49A;} .scK span{font-size:15.5px; color:#EDEDED;}
+  .scK.x{border-left-color:#FF8A80; background:#3A2626;} .scK.x span{color:#FFB4AC;}
+  .scLad{background:#F4F6F9; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:7px;}
+  .scS{display:flex; justify-content:space-between; align-items:center; border:2px solid #D5DAE1; background:#fff; border-radius:8px; padding:9px 12px;}
+  .scS u{text-decoration:none; font-family:var(--mono); font-size:13px; color:#3A4657;} .scS code{font-family:var(--mono); font-size:14px; color:#16233A;}
+  .scS.none{border-style:dashed; background:transparent;} .scS.none code{color:#8A94A3;}
+  .scS.win{border-color:#1E7B45; background:#EAF6EF;} .scS.win code{color:#1E7B45; font-weight:800;}
+  .scS.lose code{color:#8A94A3; text-decoration:line-through;}
+  .scV{margin-top:9px; font-size:15.5px; font-weight:700; border-radius:8px; padding:8px 12px;}
+  .scV.bad{color:#B3261E; background:#FDECEA;} .scV.ok{color:#1E7B45; background:#EAF6EF;} .scV.mid{color:#3A4657; background:#F4F6F9;}
 </style>
 </head>
 <body>
@@ -1681,12 +1721,47 @@
     └── hooks/&lt;이름&gt;.py           Hook 스크립트 · 정해진 때마다 실행</code></pre></div><div class="v3dF"><span><b>CLAUDE.md</b>부탁 · 항상</span><span><b>Skill</b>절차 · 필요할 때</span><span><b>Agent</b>분업 · 따로 컨텍스트</span><span><b>Hook · 권한</b>강제 · 매번</span></div><div class="dbnote"><span>팀 공유</span> 폴더째 git 에 올리면 팀원도 같은 하네스</div></div></div>
 </section>
 
-<section class="slide lt" data-title="전역 · 프로젝트 하네스 위치">
+<section class="slide lt" data-title="하네스 적용 범위">
   <div class="coord"><b></b> / <span class="tot"></span></div>
   <div class="eyebrow"><span class="tag">2장</span></div>
-  <h2 class="s-title sm">전역 · 프로젝트 하네스 위치</h2>
+  <h2 class="s-title sm">하네스 적용 범위</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="scp"><div class="scp-c " style="--d:0.00s"><div class="scp-h"><b>전역</b><code>~/.claude/</code><span>내 모든 프로젝트</span></div><div class="scp-r"><b>CLAUDE.md</b><code>~/.claude/CLAUDE.md</code></div><div class="scp-r"><b>Skill · Agent</b><code>~/.claude/skills/ · agents/</code></div><div class="scp-r"><b>Hook · 권한</b><code>~/.claude/settings.json</code></div><div class="scp-r"><b>MCP</b><code>claude mcp add -s user</code></div><div class="scp-r"><b>플러그인</b><code>/plugin 설치 → ~/.claude/plugins/</code></div></div><div class="scp-c on" style="--d:0.15s"><div class="scp-h"><b>프로젝트</b><code>./.claude/</code><span>git으로 팀 공유</span></div><div class="scp-r"><b>CLAUDE.md</b><code>./CLAUDE.md</code></div><div class="scp-r"><b>Skill · Agent</b><code>./.claude/skills/ · agents/</code></div><div class="scp-r"><b>Hook · 권한</b><code>./.claude/settings.json</code></div><div class="scp-r"><b>MCP</b><code>claude mcp add -s project → ./.mcp.json</code></div><div class="scp-r"><b>팀원</b><code>clone 하면 그대로 · MCP는 처음 한 번 승인</code></div></div><div class="scp-c " style="--d:0.30s"><div class="scp-h"><b>내 PC만</b><code>이 프로젝트 · 나만</code><span>git에 안 올림</span></div><div class="scp-r"><b>Hook · 권한</b><code>./.claude/settings.local.json</code></div><div class="scp-r"><b>MCP</b><code>claude mcp add (기본 범위)</code></div><div class="scp-r"><b>쓰는 때</b><code>개인 키 · 실험 · 내 취향</code></div></div></div><div class="dbnote"><span>겹치면</span> 내 PC만 &gt; 프로젝트 &gt; 전역 순으로 우선 · 팀 규칙은 프로젝트에, 내 습관은 전역에</div></div></div>
+  <div class="body"><div class="mid"><div class="scM">
+  <div class="scOrg scIn" style="--d:0.12s"><b>회사 · 관리 정책</b><code>CLAUDE.md · managed-settings.json</code><span>IT 부서가 배포 · 모든 PC · 개인이 못 바꿈</span></div>
+  <div class="scPcs">
+    <div class="scPc"><h4>내 PC</h4>
+      <div class="scU scIn" style="--d:0.42s"><div class="scH"><b>전역 · ~/.claude/</b><span>내 모든 프로젝트</span></div><code>CLAUDE.md · settings.json · skills/ · agents/</code>
+        <div class="scRow">
+          <div class="scP scIn" style="--d:0.72s"><div class="scH"><b>프로젝트 · team_board/</b><span>git 으로 팀 공유</span></div><code>CLAUDE.md · .claude/ · .mcp.json</code>
+            <div class="scL scIn" style="--d:1.02s"><div class="scH"><b>나만 · 이 프로젝트</b><span>git 에 안 올림</span></div><code>CLAUDE.local.md · .claude/settings.local.json</code></div>
+          </div>
+          <div class="scO scIn" style="--d:1.26s"><b>다른 프로젝트</b><span>website/</span><em>전역만 적용</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="scGit scIn" style="--d:1.50s"><i></i><b>git</b><i></i></div>
+    <div class="scPc"><h4>팀원 PC</h4>
+      <div class="scU mate scIn" style="--d:1.50s"><div class="scH"><b>팀원 ~/.claude/</b><span>팀원 것 · 나와 다름</span></div>
+        <div class="scP scIn" style="--d:1.68s"><div class="scH"><b>team_board/ · clone</b><span>나와 같은 내용</span></div><code>CLAUDE.md · .claude/ · .mcp.json</code></div>
+      </div>
+    </div>
+  </div>
+</div><div class="dbnote"><span>두는 곳</span> 팀 규칙 → 프로젝트 · 내 습관 → 전역 · 개인 키 · 실험 → 나만</div><div class="src">출처 · <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code 문서 · settings</a> · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code 문서 · memory</a></div></div></div>
+</section>
+
+<section class="slide lt" data-title="범위 충돌 처리">
+  <div class="coord"><b></b> / <span class="tot"></span></div>
+  <div class="eyebrow"><span class="tag">2장</span></div>
+  <h2 class="s-title sm">범위 충돌 처리</h2>
+  <div class="rule"></div>
+  <div class="body"><div class="mid"><div class="scG">
+  <div class="scCol"><h4>CLAUDE.md · 모두 읽음</h4><div class="scCtx"><div class="scCap">컨텍스트 · 읽는 순서</div><div class="scK  scIn" style="--d:0.18s"><u>회사 CLAUDE.md</u><span>고객 정보는 밖으로 보내지 않는다</span></div><div class="scK x scIn" style="--d:0.42s"><u>~/.claude/CLAUDE.md</u><span>결과는 바탕화면에 저장</span></div><div class="scK x scIn" style="--d:0.66s"><u>team_board/CLAUDE.md</u><span>결과는 out/ 에 저장</span></div><div class="scK  scIn" style="--d:0.90s"><u>CLAUDE.local.md</u><span>답은 짧게</span></div></div>
+    <div class="scV bad scIn" style="--d:1.26s">전역 · 프로젝트 두 줄이 어긋남 → 어느 쪽을 따를지 모름</div>
+    <div class="scV ok scIn" style="--d:1.56s">저장 위치는 프로젝트 한 곳에만</div></div>
+  <div class="scCol"><h4>settings.json · 위가 이김</h4><div class="scLad"><div class="scCap">위일수록 우선</div><div class="scS none scIn" style="--d:0.18s"><u>회사 · managed</u><code>설정 없음</code></div><div class="scS win scIn" style="--d:0.42s"><u>나만 · settings.local.json</u><code>"model": "opus"</code></div><div class="scS lose scIn" style="--d:0.66s"><u>프로젝트 · .claude/settings.json</u><code>"model": "sonnet"</code></div><div class="scS lose scIn" style="--d:0.90s"><u>전역 · ~/.claude/settings.json</u><code>"model": "haiku"</code></div></div>
+    <div class="scV ok scIn" style="--d:1.26s">적용 · "model": "opus" (나만)</div>
+    <div class="scV mid scIn" style="--d:1.56s">allow · deny 목록은 합쳐짐</div></div>
+</div><div class="src">출처 · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code 문서 · memory</a> · <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code 문서 · settings</a></div></div></div>
 </section>
 
 <section class="slide lt" data-title="부품별 로드 · 실행 시점">
@@ -1719,25 +1794,6 @@
   <h2 class="s-title sm">압축 때 하네스는 어떻게 되나</h2>
   <div class="rule"></div>
   <div class="body"><div class="mid"><div class="v2fit"><div class="ok"><div class="v2fh">압축 뒤에도 남는 것</div><ul><li style="--d:0.00s"><b>✓</b><span>CLAUDE.md · 자동 메모리</span><small>디스크에서 다시 읽음</small></li><li style="--d:0.06s"><b>✓</b><span>호출된 Skill</span><small>앞 5,000토큰씩 다시 붙음</small></li><li style="--d:0.12s"><b>✓</b><span>Hook · 권한</span><small>모델 밖 코드 · 그대로</small></li><li style="--d:0.18s"><b>✓</b><span>최근 파일 5개</span><small>다시 읽음</small></li></ul></div><div class="no"><div class="v2fh">빠질 수 있는 것</div><ul><li style="--d:0.30s"><b>✕</b><span>대화로만 준 지시</span><small>요약되며 빠질 수 있음</small></li></ul></div></div><div class="dbnote"><span>결과</span> 계속 지킬 규칙은 CLAUDE.md · 꼭 막을 것은 Hook</div><div class="src">출처 · <a href="https://code.claude.com/docs/en/context-window.md" target="_blank" rel="noopener">Claude Code 문서 · Context window (What survives compaction)</a> · <a href="https://code.claude.com/docs/en/memory.md" target="_blank" rel="noopener">Claude Code 문서 · Memory</a></div></div></div>
-</section>
-
-<section class="slide lt" data-title="CLAUDE.md 적용 범위">
-  <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">2장</span></div>
-  <h2 class="s-title sm">CLAUDE.md 적용 범위</h2>
-  <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v2tiles c3"><div class="v2tile" style="--d:0.00s"><b>Project · ./CLAUDE.md</b><span>이 프로젝트 · git으로 팀 공유</span></div><div class="v2tile" style="--d:0.05s"><b>User · ~/.claude/CLAUDE.md</b><span>내 모든 프로젝트 · 나만</span></div><div class="v2tile" style="--d:0.10s"><b>Local · ./CLAUDE.local.md</b><span>이 프로젝트 · 나만 · .gitignore 에 추가</span></div></div><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">파일 위치</span></div><pre><code>~/.claude/CLAUDE.md            User
-meeting_agent/
-├── CLAUDE.md                  Project
-└── CLAUDE.local.md            Local</code></pre></div><div class="dbnote"><span>회사 단위</span> IT 부서가 까는 관리 정책(Managed policy) CLAUDE.md 도 있음</div></div></div>
-</section>
-
-<section class="slide lt" data-title="범위가 겹칠 때의 우선순위">
-  <div class="coord"><b></b> / <span class="tot"></span></div>
-  <div class="eyebrow"><span class="tag">2장</span></div>
-  <h2 class="s-title sm">범위가 겹칠 때의 우선순위</h2>
-  <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="flow"><div class="fs"><b>관리 정책</b><span>회사</span></div><div class="fa">→</div><div class="fs"><b>User</b><span>~/.claude/</span></div><div class="fa">→</div><div class="fs hl"><b>Project</b><span>./CLAUDE.md</span></div><div class="fa">→</div><div class="fs"><b>Local</b><span>./CLAUDE.local.md</span></div></div><div class="v2pair"><div class="v2p"><div class="v2ph">어긋난 예</div><div class="v2pc" style="--d:0.00s"><b>User 「결과는 바탕화면에」</b><span>Project 「결과는 out/ 에」</span></div><div class="v2pc" style="--d:0.05s"><b>결과</b><span>어느 쪽에 저장할지 정해지지 않음</span></div></div><div class="v2p on"><div class="v2ph">맞춘 예</div><div class="v2pc" style="--d:0.00s"><b>User 저장 위치 줄을 뺌</b><span>Project 「결과는 out/ 에」 한 곳에만</span></div><div class="v2pc" style="--d:0.05s"><b>결과</b><span>늘 out/</span></div></div></div><div class="dbnote"><span>모두 읽힘</span> 넓은 범위부터 차례로 · 서로 어긋나면 어느 쪽을 따를지 모름 → 문장을 맞춰 두기</div></div></div>
 </section>
 
 <section id="u-3장" class="slide dk divider" data-title="[03] MCP 연결">
