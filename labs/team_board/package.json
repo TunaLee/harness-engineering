@@ -4,8 +4,7 @@
   "description": "팀 업무 협업 툴 — 하네스 엔지니어링 실습",
   "scripts": {
     "start": "python3 server.py",
-    "test:e2e": "playwright test",
-    "test:mcp": "python3 tests/mcp/test_mcp_server.py"
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.49.1"
