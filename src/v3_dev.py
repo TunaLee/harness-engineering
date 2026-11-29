@@ -243,7 +243,7 @@ def slides():
               + note(".claude/", "아직 없음 · 3 ~ 7장에서 Claude 와 하나씩 만든다"), T),
         # 3-1 MCP
         lab("3-1", "MCP 연결 · DB 보기", T, "MCP 서버로 협업 툴의 DB 를 Claude Code 에서 읽는다",
-            ["Claude Code 켜기 · team-board 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
+            ["폴더의 .mcp.json · team-board 등록돼 있음", "Claude Code 켜기 · 사용 승인", "/mcp 에서 도구 11개 확인", "할 일 · 일정 · 회의록 물어보기", "MCP 서버 테스트 실행"],
             ["대화로 DB 내용이 나옴", "MCP 테스트 10개 OK"], files='<a class="dl" href="dl/team_board.zip" download>team_board.zip</a>'),
         light("MCP로 DB 보기", '<div class="v3dT">' + mcp_term + '<div class="v3dK"><b>읽기 7</b><span>list_tasks · get_task · overdue_tasks<br/>'
               'list_meetings · get_meeting<br/>list_events · list_messages</span><b>쓰기 4</b><span>add_task · update_task_status<br/>'
