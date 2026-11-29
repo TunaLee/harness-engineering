@@ -365,7 +365,7 @@ def slides():
         # 7 멀티에이전트 오케스트레이션 — 기획자 · 리더 · 개발자 Agent + 순서 Skill
         light("IT 기업 조직 구성", _org7(), T),
         lab("7", "멀티에이전트 오케스트레이션", T, "피드백 문서를 주고 Harness 로 개발팀 Agent · Skill 을 만들어 개발까지 맡긴다",
-            ["앱을 써 보고 피드백.md 읽기", "Harness 플러그인 설치", "피드백.md 로 개발팀 하네스 구성 요청", "만들어진 Agent · Skill 확인 · 고칠 점 말하기",
+            ["앱을 써 보고 피드백.md 읽기", "Harness 설치 · skills 복사 요청", "피드백.md 로 개발팀 하네스 구성 요청", "만들어진 Agent · Skill 확인 · 고칠 점 말하기",
              "개발 실행 · 계획 승인 · 화면 확인"],
             [".claude/agents/ · skills/ 생성", "피드백 3개가 화면에 반영", "E2E 통과"], files="실습 2 의 team_board 폴더 그대로"),
         light("피드백.md", '<div class="v3dW wide">' + hx_table(["번호", "피드백", "누가"],
@@ -373,8 +373,9 @@ def slides():
                for l in _read_lab("피드백.md", "| 1 ", 3).splitlines()])
               + '<div class="v3dK"><b>준비한 것</b><span>불편한 점 3개 · 기한 11/17</span>'
                 '<b>정하지 않은 것</b><span>기능 명세 · 팀 구성 · 일하는 순서</span><span>→ Harness 가 설계</span></div></div>', T),
-        light("Harness · revfactory", '<div class="v3dW">' + code("Claude Code · 설치", esc(
-              "/plugin marketplace add revfactory/harness\n/plugin install harness@harness-marketplace\n\n# 실행\n하네스 구성해줘"))
+        light("Harness · revfactory", '<div class="v3dW wide">' + code("설치 · 둘 중 하나", esc(
+              "# VS Code 패널 · Claude 에게\nrevfactory/harness 의 skills 를 이 프로젝트에 설치해 줘\n→ .claude/skills/harness/ · evolve/\n\n"
+              "# 터미널 · claude CLI 가 있을 때\nclaude plugin marketplace add revfactory/harness\nclaude plugin install harness@harness-marketplace -s project"))
               + '<div class="v3dK"><b>하는 일</b><span>도메인 분석 → 팀 구조 설계</span><span>Agent 정의 · .claude/agents/</span>'
                 '<span>Skill 생성 · .claude/skills/ · 오케스트레이터</span><span>CLAUDE.md 포인터 · 검증</span>'
                 '<b>팀 구조</b><span>파이프라인 · 팬아웃 · 생산자-검토자 등 6가지</span></div></div>'

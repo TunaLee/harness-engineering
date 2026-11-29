@@ -2308,7 +2308,7 @@ tools: Read, Grep, Glob
   <div class="rule"></div>
   <div class="body"><div class="labgrid">
     <div class="lc goal"><div class="lh">목표</div><p>피드백 문서를 주고 Harness 로 개발팀 Agent · Skill 을 만들어 개발까지 맡긴다</p><div class="lf">사용 파일 · 실습 2 의 team_board 폴더 그대로</div></div>
-    <div class="lc steps"><div class="lh">단계</div><ol><li>앱을 써 보고 피드백.md 읽기</li><li>Harness 플러그인 설치</li><li>피드백.md 로 개발팀 하네스 구성 요청</li><li>만들어진 Agent · Skill 확인 · 고칠 점 말하기</li><li>개발 실행 · 계획 승인 · 화면 확인</li></ol></div>
+    <div class="lc steps"><div class="lh">단계</div><ol><li>앱을 써 보고 피드백.md 읽기</li><li>Harness 설치 · skills 복사 요청</li><li>피드백.md 로 개발팀 하네스 구성 요청</li><li>만들어진 Agent · Skill 확인 · 고칠 점 말하기</li><li>개발 실행 · 계획 승인 · 화면 확인</li></ol></div>
     <div class="lc done"><div class="lh">완료 기준</div><ul><li>.claude/agents/ · skills/ 생성</li><li>피드백 3개가 화면에 반영</li><li>E2E 통과</li></ul></div>
   </div></div>
 </section>
@@ -2326,11 +2326,13 @@ tools: Read, Grep, Glob
   <div class="eyebrow"><span class="tag">7장</span></div>
   <h2 class="s-title sm">Harness · revfactory</h2>
   <div class="rule"></div>
-  <div class="body"><div class="mid"><div class="v3dW"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">Claude Code · 설치</span></div><pre><code>/plugin marketplace add revfactory/harness
-/plugin install harness@harness-marketplace
+  <div class="body"><div class="mid"><div class="v3dW wide"><div class="code sm"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fn">설치 · 둘 중 하나</span></div><pre><code># VS Code 패널 · Claude 에게
+revfactory/harness 의 skills 를 이 프로젝트에 설치해 줘
+→ .claude/skills/harness/ · evolve/
 
-# 실행
-하네스 구성해줘</code></pre></div><div class="v3dK"><b>하는 일</b><span>도메인 분석 → 팀 구조 설계</span><span>Agent 정의 · .claude/agents/</span><span>Skill 생성 · .claude/skills/ · 오케스트레이터</span><span>CLAUDE.md 포인터 · 검증</span><b>팀 구조</b><span>파이프라인 · 팬아웃 · 생산자-검토자 등 6가지</span></div></div><div class="dbnote"><span>GitHub</span> <a class="dl" href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a> · Apache 2.0</div></div></div>
+# 터미널 · claude CLI 가 있을 때
+claude plugin marketplace add revfactory/harness
+claude plugin install harness@harness-marketplace -s project</code></pre></div><div class="v3dK"><b>하는 일</b><span>도메인 분석 → 팀 구조 설계</span><span>Agent 정의 · .claude/agents/</span><span>Skill 생성 · .claude/skills/ · 오케스트레이터</span><span>CLAUDE.md 포인터 · 검증</span><b>팀 구조</b><span>파이프라인 · 팬아웃 · 생산자-검토자 등 6가지</span></div></div><div class="dbnote"><span>GitHub</span> <a class="dl" href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a> · Apache 2.0</div></div></div>
 </section>
 
 <section class="slide lt" data-title="개발팀 하네스 만들기">
