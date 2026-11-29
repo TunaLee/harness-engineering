@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": ["Edit(out/**)", "Write(out/**)"],
-    "ask": ["mcp__slack__*"],
+    "ask": ["mcp__gmail__send_message"],
     "deny": [
       "Read(./.env)",
       "Bash(rm *)",

@@ -369,7 +369,7 @@ def agent_rise():
     숫자는 1장 METR 장 · posco-dx 「주요 3사 컨텍스트 창 크기」 와 같은 출처."""
     cols = [("모델이 좋아짐", "혼자 끝낼 수 있는 작업 길이가 계속 늘어남", "METR 작업 길이 · 다음 장"),
             ("컨텍스트 창이 커짐", "3사 모두 약 100만 토큰 · 책 2~3권", "회의록 · 파일 · 도구 결과를 한 번에"),
-            ("도구 연결이 표준이 됨", "2023.06 도구 호출 → 2024.11 MCP", "파일 · 노션 · 슬랙을 같은 방식으로")]
+            ("도구 연결이 표준이 됨", "2023.06 도구 호출 → 2024.11 MCP", "파일 · 노션 · Gmail 을 같은 방식으로")]
     c = "".join(f'<div class="cl" style="--d:{.3 + .6 * i:.1f}s"><b>{a}</b><span>{b}</span><small>{x}</small></div>'
                 for i, (a, b, x) in enumerate(cols))
     return (f'<div class="b1ar"><div class="cols">{c}</div><div class="join" style="--d:2.2s">↓ ↓ ↓</div>'

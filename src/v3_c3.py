@@ -6,7 +6,7 @@
 - 등록 · 범위 · 상태: code.claude.com/docs/en/mcp
 - 권한 규칙: code.claude.com/docs/en/permissions (deny → ask → allow · mcp__<서버>__<도구>)
 - 노션: developers.notion.com/guides/mcp/get-started-with-mcp · tools-search · tools-pages
-- 슬랙: docs.slack.dev/ai/mcp-server
+- Gmail: developers.google.com/workspace/gmail/api/guides/configure-mcp-server
 - 구글 드라이브: developers.google.com/workspace/drive/api/guides/configure-mcp-server
 """
 import anim
@@ -49,22 +49,22 @@ def slides():
         light("내장 도구와 외부 도구", viz2.pair(
             "Claude Code 내장 도구", [("Read · Write · Edit", "내 PC 파일 읽기 · 쓰기 · 고치기"), ("Glob · Grep", "파일 · 글자 찾기"),
                                    ("Bash · WebFetch", "명령 실행 · 웹 페이지 읽기")],
-            "외부 도구 · MCP로 연결", [("노션", "회의록 · 문서"), ("슬랙", "채널 · 메시지"), ("구글 드라이브", "공유 파일")]), t),
-        light("연결 규격의 부재", mcp_fig.tangle(("노션", "슬랙", "구글 드라이브"))
+            "외부 도구 · MCP로 연결", [("노션", "회의록 · 문서"), ("Gmail", "메일 · 초안"), ("구글 드라이브", "공유 파일")]), t),
+        light("연결 규격의 부재", mcp_fig.tangle(("노션", "Gmail", "구글 드라이브"))
               + note("MCP", "Model Context Protocol · 도구 목록 · 호출 · 결과 전달 형식을 하나로"), t),
         # ── 비유 ──
         light("USB-C 비유", phmap("usbc_port.webp", "노트북의 USB-C 포트", "사진 · Logant547 · CC BY 4.0", "https://commons.wikimedia.org/wiki/File:USB-C_connector_on_a_laptop.jpg", viz2.maprows([
             ("노트북", "Claude Code", "MCP 호스트"), ("USB-C 포트 규격", "MCP", "주고받는 순서 · 형식"),
-            ("모니터 · 외장 디스크", "MCP 서버", "노션 · 슬랙 · 드라이브"), ("꽂으면 할 수 있는 일을 알림", "도구 목록", "notion-search · notion-fetch …"),
+            ("모니터 · 외장 디스크", "MCP 서버", "노션 · Gmail · 드라이브"), ("꽂으면 할 수 있는 일을 알림", "도구 목록", "notion-search · notion-fetch …"),
             ("기기마다 케이블 하나", "서버마다 클라이언트 하나", "")], "USB-C", "MCP"))
               + note("공식 소개", "modelcontextprotocol.io — 「AI 앱을 위한 USB-C 포트」"), t),
         # ── 구조 ──
         light("MCP 서버와 MCP 클라이언트", viz2.tiles([
-            ("MCP 서버", "도구를 내주는 쪽 · 노션 · 슬랙 · 드라이브"), ("MCP", "주고받는 순서 · 형식의 규격"), ("MCP 클라이언트", "도구를 쓰는 쪽 · Claude Code 안")], 3)
+            ("MCP 서버", "도구를 내주는 쪽 · 노션 · Gmail · 드라이브"), ("MCP", "주고받는 순서 · 형식의 규격"), ("MCP 클라이언트", "도구를 쓰는 쪽 · Claude Code 안")], 3)
               + code("연결 구조 · 서버 세 개를 붙이면", esc(
                   "Claude Code (호스트)\n"
                   "├── 클라이언트 ① ──── 노션 MCP 서버\n"
-                  "├── 클라이언트 ② ──── 슬랙 MCP 서버\n"
+                  "├── 클라이언트 ② ──── Gmail MCP 서버\n"
                   "└── 클라이언트 ③ ──── 구글 드라이브 MCP 서버"))
               + note("서버마다 하나", "Claude Code(호스트)가 연결한 서버 수만큼 클라이언트를 만듦"), t),
         light("MCP 도구 목록 예시", code("노션 MCP · 도구 목록 일부", esc(
@@ -78,7 +78,7 @@ def slides():
               + note("참고", "MCP 공식 문서 「Architecture overview」 · IBM Technology 「What is MCP?」 · ByteByteGo 「Why Everyone's Talking About MCP?」"), t),
         light("로컬 서버와 URL 서버", viz2.pair(
             "로컬 · 내 PC에서 실행", [("예", "내 PC 파일 · 사내 DB"), ("등록", "<code>claude mcp add 이름 -- 실행 명령</code>")],
-            "URL · 인터넷 주소로 접속", [("예", "노션 · 슬랙 · 구글 드라이브"), ("등록", "<code>claude mcp add --transport http 이름 주소</code>")])
+            "URL · 인터넷 주소로 접속", [("예", "노션 · Gmail · 구글 드라이브"), ("등록", "<code>claude mcp add --transport http 이름 주소</code>")])
               + note("업무 서비스", "대부분 URL 연결 · 로그인은 /mcp 에서"), t),
         light("MCP 연결 범위", viz2.tiles([
             ("Local · 기본", "이 프로젝트 · 나만 · <code>~/.claude.json</code>"), ("Project", "이 프로젝트 · 팀 공유 · <code>.mcp.json</code>"),
@@ -91,21 +91,21 @@ def slides():
             "읽기 도구", [("notion-search", "제목 · 주제로 찾기"), ("notion-fetch", "페이지 열기"), ("notion-query-meeting-notes", "회의록 찾기")],
             "쓰기 도구", [("notion-create-pages", "새 페이지"), ("notion-update-page", "내용 · 속성 고치기"), ("notion-delete-pages", "휴지통 이동")], hl="l")
               + note("주소 · 로그인", "<code>https://mcp.notion.com/mcp</code> · OAuth 로그인"), t),
-        light("슬랙 MCP", logo("slack_logo.webp", "Slack", "https://commons.wikimedia.org/wiki/File:Slack_icon_2019.svg") + viz2.pair(
-            "읽기", [("검색", "메시지 · 파일 · 채널 · 사용자"), ("읽기", "채널 · 스레드 · 캔버스")],
-            "쓰기", [("보내기", "메시지 보내기 · 예약"), ("만들기", "채널 · 캔버스 · 리액션")], hl="l")
-              + note("주소 · 승인", "<code>https://mcp.slack.com/mcp</code> · 워크스페이스 관리자가 앱 승인"), t),
+        light("Gmail MCP", logo("gmail_logo.webp", "Gmail", "https://commons.wikimedia.org/wiki/File:Gmail_icon_(2020).svg") + viz2.pair(
+            "읽기", [("search_threads", "메일 찾기"), ("get_thread", "스레드 읽기"), ("list_drafts", "초안 목록")],
+            "쓰기 · 보내기", [("create_draft", "초안 만들기"), ("send_message", "메일 보내기"), ("trash_message", "휴지통 이동")], hl="l")
+              + note("주소 · 조건", "<code>https://gmailmcp.googleapis.com/mcp/v1</code> · Cloud 프로젝트에서 Gmail API · Gmail MCP API 켜기 · OAuth 클라이언트"), t),
         light("구글 드라이브 MCP", logo("gdrive_logo.webp", "Google Drive", "https://commons.wikimedia.org/wiki/File:Google_Drive_icon_(2020).svg") + viz2.pair(
             "읽기", [("search_files", "파일 찾기"), ("read_file_content", "파일 내용 읽기"), ("get_file_metadata", "파일 정보")],
             "쓰기 · 동작", [("create_file", "파일 만들기"), ("copy_file", "파일 복사"), ("download_file_content", "내용 내려받기")], hl="l")
               + note("주소 · 조건", "<code>https://drivemcp.googleapis.com/mcp/v1</code> · Developer Preview · Google Cloud 프로젝트와 OAuth 클라이언트 필요"), t),
         light("서비스별 연결 조건", viz2.tiles([
             ("노션", "OAuth 로그인 · 관리자가 MCP 연결을 막을 수 있음 · 게스트는 연결 불가"),
-            ("슬랙", "OAuth 로그인 · 관리자가 앱 승인 · 마켓플레이스 앱 · 사내 앱만"),
+            ("Gmail", "Cloud 프로젝트 · Gmail API · Gmail MCP API 켜기 · OAuth 클라이언트"),
             ("구글 드라이브", "Developer Preview 신청 · Cloud 프로젝트에서 API 켜기 · OAuth 클라이언트")], 3)
               + table(["서비스", "Claude Code 에 붙이는 방법"], [
                   ["노션", "<code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code> → <code>/mcp</code> 로그인"],
-                  ["슬랙", "슬랙 문서가 밝힌 파트너 클라이언트 · 관리자 승인 뒤 로그인"],
+                  ["Gmail", "Cloud 콘솔 「개인용 빠른 설정」으로 OAuth 클라이언트 → 등록"],
                   ["구글 드라이브", "Cloud 콘솔에서 OAuth 클라이언트를 만든 뒤 등록"]])
               + note("실습", "가장 가벼운 노션으로 · 막히면 <code>labs/meeting_agent/원본/</code>"), t),
         # ── 등록 · 확인 ──

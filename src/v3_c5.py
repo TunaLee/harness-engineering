@@ -96,12 +96,12 @@ def calling():
             "자동", [("언제", "요청이 description 과 맞을 때"), ("예", "「11/10 회의록 정리해 줘」")],
             "직접", [("언제", "/ 뒤에 Skill 이름"), ("예", "<code>/meeting-notes 11/10</code> → 11/10 이 인자로")], hl="r")
               + note("인자", "본문의 <code>$ARGUMENTS</code> 자리에 / 뒤의 말이 들어감"), T),
-        light("직접 호출 전용 Skill", side("SKILL.md 맨 위", "---\nname: send-summary\ndescription: 정리본을 슬랙에 보낼 때\ndisable-model-invocation: true\n---", [
+        light("직접 호출 전용 Skill", side("SKILL.md 맨 위", "---\nname: send-summary\ndescription: 정리본을 메일로 보낼 때\ndisable-model-invocation: true\n---", [
             ("자동 호출 꺼짐", "Claude가 스스로 부르지 않음"), ("/send-summary 로만", "사람이 시작"),
             ("맞는 일", "발송 · 배포처럼 시점을 사람이 정할 일")]), T),
         pick("Skill과 command의 차이", T),
         light("CLAUDE.md vs Skill", '<div class="twocol"><div>'
-              + code("나쁜 예 · CLAUDE.md 에 절차까지", esc("- 원본은 읽기만 · 결과는 out/\n1. 회의록 고르기\n2. 결정 · 할 일 · 열린 질문\n3. 담당 · 기한 · 근거\n4. 지난 할 일 · 슬랙 초안\n| 할 일 | 담당 | 기한 | 상태 | 근거 |"))
+              + code("나쁜 예 · CLAUDE.md 에 절차까지", esc("- 원본은 읽기만 · 결과는 out/\n1. 회의록 고르기\n2. 결정 · 할 일 · 열린 질문\n3. 담당 · 기한 · 근거\n4. 지난 할 일 · 메일 초안\n| 할 일 | 담당 | 기한 | 상태 | 근거 |"))
               + "</div><div>"
               + code("좋은 예 · 규칙만 · 절차는 Skill", esc("- 원본은 읽기만 · 결과는 out/\n- 기한이 없으면 「기한 미정」\n- 외부 발송은 사람이\n절차 · 형식 → meeting-notes Skill"))
               + "</div></div>"
@@ -168,7 +168,7 @@ def practice():
               [("목표", "매번 같은 형식으로 정리"), ("내가 정한 규칙", "기한 없는 할 일 · 지난 할 일 확인 · 공유 초안"),
                ("산출물", "회의록 정리 Skill"), ("하지 말 것", "내가 정하지 않은 규칙 추가")],
               ["Skill", "방금 결과 반영", "description · 언제 쓰는지", "기한 미정"],
-              ["기한 미정: 준호 · 보안팀 미팅", "11/3 할 일: 이탈 수치 완료 · 메일 건 진행 · 배너 확인 필요", "슬랙 공유 초안 세 줄", "Skill 이름이 호출 표시에"],
+              ["기한 미정: 준호 · 보안팀 미팅", "11/3 할 일: 이탈 수치 완료 · 메일 건 진행 · 배너 확인 필요", "메일 공유 초안 세 줄", "Skill 이름이 호출 표시에"],
               "<code>solution/dot_claude/skills/meeting-notes/</code>"),
         light("Skill 없이 받은 결과 예", side("대화창 · 11/10 정리", without, [
             ("기한 표시 없음", "보안팀 미팅 · 기한 미정이 안 보임"), ("근거 없음", "원문 어느 줄인지 모름"),
