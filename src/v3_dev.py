@@ -34,10 +34,10 @@ def _go(text, url):
     return f'<a class="dl" href="{url}" target="_blank" rel="noopener">{text}</a>'
 
 
-def _step(i, name, left, rows, src_line=""):
+def _step(i, name, left, rows, src_line="", tag="화면"):
     tiles = "".join(f'<span><b>{k}</b>{v}</span>' for k, v in rows)
     return light(f"실습 2 · {i}단계 {name}", f'<div class="v3dP"><div>{left}</div><div class="v3dPr">{tiles}</div></div>'
-                 + (note("화면", src_line) if src_line else ""), T)
+                 + (note(tag, src_line) if src_line else ""), T)
 
 
 VSURL = "https://code.visualstudio.com/download"
@@ -62,7 +62,9 @@ def _files_slide():
 
 def setup_slides():
     """2장 실습 환경 — VS Code · 확장 · 실습 파일 · 폴더 열기 · Claude Code · 앱 실행."""
-    run = bg1._term([(.3, "tool", "팀 업무 협업 툴 · http://127.0.0.1:8800", "")], sp, head="VS Code 터미널", req="python3 server.py")
+    run = bg1._term([(.3, "dot", "● 협업 툴 서버를 켤게", "판단"), (.7, "tool", "  ⎿ Bash python3 server.py · 백그라운드", "도구"),
+                     (1.1, "tool", "  ⎿ 팀 업무 협업 툴 · http://127.0.0.1:8800", ""),
+                     (1.5, "done", "✓ 켜 뒀어. 브라우저에서 http://127.0.0.1:8800", "")], sp, head="Claude Code · team_board", req="협업 툴 서버 켜 줘")
     return [
         lab("2", "실습 환경 준비", T, "VS Code 에서 실습 폴더를 열고 Claude Code 와 협업 툴을 켠다",
             [_go("VS Code", VSURL) + " 설치 · " + _go("Claude Code 확장", EXTURL), _go("team_board.zip", DLURL) + " 받기 · 압축 풀기",
@@ -82,8 +84,9 @@ def setup_slides():
               [("① 열기", "편집기 오른쪽 위 Spark 아이콘"), ("로그인", "Claude 계정 · 브라우저 인증 · 처음 한 번"), ("요금제", "Pro 이상 · Free 는 로그인에서 막힘")],
               "Claude Code 문서 · VS Code"),
         _step(6, "협업 툴 켜기", run,
-              [("터미널", "VS Code 메뉴 Terminal → New Terminal"), ("Python", "3.10 이상 · Windows 는 <code>python server.py</code>"),
-               ("브라우저", _go("http://127.0.0.1:8800", "http://127.0.0.1:8800")), ("Node.js", "18 이상 · 7장 E2E 테스트 전에")]),
+              [("방법 ① Claude 에게", "「협업 툴 서버 켜 줘」 → 명령 실행 허용"), ("방법 ② 터미널", "Terminal → New Terminal → <code>python3 server.py</code>"),
+               ("브라우저", _go("http://127.0.0.1:8800", "http://127.0.0.1:8800")), ("준비물", "Python 3.10 이상 · Node.js 18 이상(7장)")],
+              "Claude 가 켠 서버는 Claude Code 를 닫으면 함께 꺼짐 · 다시 부탁", "주의"),
     ]
 
 
